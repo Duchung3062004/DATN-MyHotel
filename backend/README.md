@@ -335,6 +335,104 @@ Ngoài các endpoint trên, project còn nhiều nhóm CRUD chuẩn tương tự
 
 ---
 
+## 10) Trợ lý Gemini cho khách đặt phòng
+
+### Cấu hình và API
+
+Backend dùng `fetch` có sẵn từ Node.js 18 trở lên, đã kiểm thử bằng Node.js 22; không cần SDK mới. Thêm vào `.env` backend hoặc Environment của dịch vụ backend trên Render:
+
+```dotenv
+GEMINI_API_KEY=key_thu_nhat,key_thu_hai,key_thu_ba
+```
+
+Hệ thống tự bỏ khoảng trắng, key trống và key trùng. Không thêm các key này vào biến `VITE_*`, source code hoặc Git. Frontend chỉ gọi API My Hotel qua `VITE_API_URL` hiện có.
+
+`POST /api/assistant/chat` nhận câu hỏi mới và các cặp hỏi/đáp trước đó. Khách chưa đăng nhập vẫn hỏi thông tin công khai; header `Authorization: Bearer <JWT>` là cần thiết để tra booking của chính mình.
+
+```json
+{
+  "message": "Nhận 10/10/2026, trả 12/10/2026. Tổng tiền bao nhiêu?",
+  "history": [
+    { "role": "user", "text": "Tìm phòng cho 2 người tối đa 500000 đồng mỗi đêm" },
+    { "role": "model", "text": "Có phòng giá 500000 đồng mỗi đêm. Bạn dự kiến ở ngày nào?" }
+  ]
+}
+```
+
+Response có dạng `{ success: true, data: { message, sources, modelUsed, usage, toolsUsed } }`. Giao diện hiển thị `message` và các thẻ `sources`; metadata phục vụ kiểm thử/chẩn đoán. Khi lỗi, API trả `{ success: false, message, code }` cùng HTTP status phù hợp.
+
+### Luồng xử lý để giải thích khi bảo vệ đồ án
+
+1. `HotelAssistant.jsx` giữ lịch sử trong bộ nhớ, gửi câu hỏi và các cặp `user/model` đã trả lời thành công. Không lưu hội thoại vào localStorage hoặc database. Đổi tài khoản sẽ tạo hội thoại mới.
+2. `assistant.routes.js` xác minh JWT nếu có, kiểm tra đầu vào và giới hạn tần suất. `assistant.validation.js` chỉ nhận văn bản, không chấp nhận role `system` hay tool response do client dựng.
+3. `assistant.service.js` tự tạo system instruction và gửi danh sách công cụ cho Gemini. Lượt đầu dùng chế độ `ANY`, buộc model chọn một công cụ tra cứu trước khi trả lời.
+4. Gemini trả về **function call**, ví dụ `search_rooms` với `{ guests: 2, maxPricePerNight: 500000 }`. Backend kiểm tra tên/tham số, gọi `assistant.tools.js` để query MySQL qua Sequelize và lấy các trường được cho phép.
+5. Backend gửi kết quả đọc dữ liệu bằng `functionResponse`. Gemini diễn đạt kết quả thành câu trả lời cho khách. Toàn bộ content của model, gồm `thoughtSignature` nếu có, được giữ nguyên trong vòng gọi công cụ của cùng model.
+6. API trả câu trả lời và liên kết lấy từ ID trong database. Frontend escape nội dung bằng React và chỉ hiển thị liên kết nội bộ hợp lệ.
+
+**Điểm cốt lõi:** model chọn công cụ và diễn đạt; backend quyết định quyền truy cập, thực thi query và cung cấp dữ liệu thật. Model không có mật khẩu DB, không chạy SQL tự do, không gọi endpoint quản trị.
+
+| Công cụ | Nguồn và mục đích |
+| --- | --- |
+| `list_hotels` | Tên, địa chỉ, liên hệ và bãi đỗ xe từ Hotel |
+| `search_rooms` | Room + RoomType + Hotel; lọc sức chứa, giá/đêm, tiện nghi, địa điểm và ngày |
+| `get_room_details` | Tra một ID phòng đã lấy từ kết quả tìm kiếm |
+| `get_booking_guide` | Hướng dẫn theo chức năng hiện có: đăng nhập, đặt phòng, voucher, VNPAY cọc 50%/toàn bộ/phần còn lại |
+| `get_my_bookings` | Tối đa 5 booking của `req.user.id` đã xác minh; số tiền đã trả trừ các refund thành công |
+
+Các công cụ chỉ đọc dữ liệu. Trợ lý hướng dẫn khách thao tác trên giao diện để tạo booking/thanh toán; không tự tạo, hủy, giữ phòng hoặc ghi nhận tiền.
+
+### Giá và lịch phòng
+
+Giá lấy từ `RoomType.pricePerNight`; tổng ước tính = giá/đêm × số đêm, chưa áp dụng voucher/dịch vụ. Chưa có đủ ngày nhận/trả thì kết quả chỉ là danh mục, không phải xác nhận phòng trống.
+
+Khoảng ngày được tính theo GMT+7. Phòng `AVAILABLE` có booking `PENDING`, `CONFIRMED` hoặc `CHECKED_IN` sẽ bị loại nếu:
+
+```text
+booking.checkinDate < ngày_trả_mới
+VÀ booking.checkoutDate > ngày_nhận_mới
+```
+
+Vì dùng bất đẳng thức nghiêm ngặt, ngày trả cũ trùng ngày nhận mới không tự tạo xung đột. Kết quả là lịch tại thời điểm query, không khóa/giữ phòng. Backend kiểm tra ngày có thật, nhận không trong quá khứ, trả sau nhận và tối đa 90 đêm.
+
+Booking cá nhân luôn lọc `customerId` bằng JWT ở server, bỏ qua mọi `userId` do model/client gửi. Không gửi email cá nhân, ghi chú, mật khẩu, booking của khách khác hay dữ liệu nhân viên vào Gemini. Email liên hệ công khai của khách sạn vẫn có trong công cụ danh sách khách sạn. Các trường booking của chính khách được gửi tới Gemini để diễn đạt khi khách hỏi. Lịch sử là ngữ cảnh văn bản do client gửi, không được coi là chứng cứ về danh tính hoặc dữ liệu DB.
+
+### Fallback và giới hạn
+
+`assistant.config.js` giữ đúng thứ tự model trong yêu cầu:
+
+```text
+gemini-3.1-flash-lite → gemini-3.5-flash-lite → gemini-2.5-flash-lite
+→ gemini-2.5-flash → gemini-3-flash → gemini-3.5-flash
+→ gemini-3.6-flash → gemini-3.7-flash → gemini-3.8-flash
+```
+
+`gemini.client.js` gọi REST `generateContent` bằng header `x-goog-api-key`:
+
+- HTTP 429 hoặc `RESOURCE_EXHAUSTED`: chuyển model kế tiếp; cooldown 60 giây tránh thử lại liên tục.
+- HTTP 404: bỏ qua model chưa khả dụng, cooldown 1 giờ.
+- HTTP 400: dừng, không fallback vì đây là lỗi payload.
+- HTTP 401/403: thử key kế tiếp. Key được luân phiên theo request; mỗi key vẫn duyệt chuỗi model theo đúng thứ tự.
+- Mạng/5xx: thử model kế tiếp trong thời gian còn lại. Hết chuỗi/key hoặc hết thời gian thì trả thông báo quá tải thân thiện.
+
+Nếu lỗi xảy ra giữa các bước gọi công cụ, model mới bắt đầu lại từ lịch sử văn bản ban đầu và đọc lại dữ liệu. Không chuyển thought signature của model cũ sang model mới. Việc đọc lại an toàn vì công cụ không ghi dữ liệu.
+
+Quota được Google áp dụng **theo project**, không phải độc lập theo API key. Nhiều key trong cùng project không nhân quota lên. Các mức RPM/RPD trong prompt tham khảo không được hardcode; kiểm tra hạn mức thực tế trong Google AI Studio. Model chưa mở cho project có thể trả 404. Xem [tài liệu quota](https://ai.google.dev/gemini-api/docs/rate-limits), [generateContent](https://ai.google.dev/api/generate-content) và [thought signatures](https://ai.google.dev/gemini-api/docs/thought-signatures).
+
+Giới hạn hiện tại: câu hỏi 2.000 ký tự; tối đa 10 cặp lịch sử và tổng 24.000 ký tự; 4 vòng công cụ, mỗi vòng tối đa 4 lệnh; mỗi lần gọi Google tối đa 15 giây, toàn request tối đa khoảng 80 giây cộng thời gian query DB. Frontend timeout 95 giây. Chat giới hạn 10 câu/phút/IP, 1 request đang xử lý/IP, tối đa 4 request đồng thời trên một tiến trình. Rate limit/cooldown được lưu trong bộ nhớ và reset khi backend khởi động lại.
+
+### Kiểm thử và demo
+
+```bash
+npm run test:assistant
+```
+
+Bộ kiểm tra dùng HTTP/DB giả lập, không tiêu quota: lịch sử, key dấu phẩy, fallback 429/400/401/404, cách lọc lịch trùng, quyền booking, refund, thought signature, lỗi DB và giới hạn vòng gọi công cụ.
+
+Chạy backend và frontend, mở trang khách hàng, bấm **Hỏi trợ lý**. Có thể demo lần lượt: “Tìm phòng cho 2 người tối đa 500000 đồng/đêm” → bổ sung ngày nhận/trả → hỏi tổng tiền → hỏi cách đặt cọc. Khách đã đăng nhập có thể hỏi “Các phòng tôi đã đặt còn phải thanh toán bao nhiêu?”. Giá và câu trả lời thay đổi theo dữ liệu hiện có.
+
+Trên production cần triển khai code này lên backend/ frontend và cấu hình `GEMINI_API_KEY` trong Environment của Render. File `.env` local không tự được chuyển lên Render. Không cần thêm API key vào Vercel.
+
 ## 📌 Ghi chú thêm
 
 - License: `MIT`

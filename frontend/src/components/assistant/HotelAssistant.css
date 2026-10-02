@@ -1,0 +1,32 @@
+.hotel-assistant { position: fixed; right: 24px; bottom: 24px; z-index: 1000; font-family: inherit; }
+.hotel-assistant button { cursor: pointer; font: inherit; }
+.hotel-assistant button:disabled { cursor: not-allowed; opacity: .5; }
+.hotel-assistant button:focus-visible, .hotel-assistant a:focus-visible, .hotel-assistant textarea:focus-visible { outline: 3px solid #38bdf8; outline-offset: 2px; }
+.hotel-assistant-launcher { display: flex; align-items: center; gap: 10px; border: 0; border-radius: 999px; padding: 14px 20px; background: #4f46e5; color: #fff; font-weight: 600 !important; box-shadow: 0 6px 24px #312e8150; margin-left: auto; }
+.hotel-assistant-panel { width: 410px; height: 590px; max-height: calc(100dvh - 110px); margin-bottom: 14px; display: flex; flex-direction: column; background: #fff; color: #172033; border: 1px solid #e2e8f0; border-radius: 20px; overflow: hidden; box-shadow: 0 12px 55px #0f172a40; }
+.hotel-assistant-header { display: flex; align-items: center; gap: 10px; padding: 16px; background: #4338ca; color: #fff; }
+.hotel-assistant-header > div { flex: 1; }
+.hotel-assistant-header strong { display: block; font-size: 16px; }
+.hotel-assistant-header span { display: block; font-size: 11px; color: #e0e7ff; margin-top: 2px; }
+.hotel-assistant-header button { display: flex; padding: 7px; border: 0; border-radius: 8px; color: #fff; background: transparent; font-size: 20px; }
+.hotel-assistant-header button:hover { background: #ffffff20; }
+.hotel-assistant-messages { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 16px; background: #f8fafc; }
+.hotel-assistant-bubble { max-width: 95%; padding: 12px 14px; margin-bottom: 12px; border-radius: 14px; font-size: 14px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.hotel-assistant-model { background: #fff; border: 1px solid #e2e8f0; }
+.hotel-assistant-user { margin-left: auto; background: #e0e7ff; color: #312e81; }
+.hotel-assistant-suggestions { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-bottom: 16px; }
+.hotel-assistant-suggestions button { background: #fff; border: 1px solid #c7d2fe; border-radius: 12px; padding: 9px 12px; color: #4338ca; text-align: left; font-size: 13px; }
+.hotel-assistant-sources { display: grid; gap: 8px; margin-top: 12px; white-space: normal; }
+.hotel-assistant-sources a { display: block; padding: 10px; background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 10px; color: #3730a3; text-decoration: none; }
+.hotel-assistant-sources a:hover { background: #e0e7ff; }
+.hotel-assistant-sources strong, .hotel-assistant-sources span, .hotel-assistant-sources b { display: block; font-size: 12px; }
+.hotel-assistant-sources span { color: #475569; }
+.hotel-assistant-status { color: #64748b; font-size: 13px; padding: 8px 0 16px; }
+.hotel-assistant-error { background: #fff1f2; color: #9f1239; padding: 12px; border-radius: 12px; font-size: 13px; }
+.hotel-assistant-error span { display: block; margin-top: 5px; }
+.hotel-assistant-form { display: flex; align-items: center; gap: 8px; padding: 12px 14px 8px; border-top: 1px solid #e2e8f0; }
+.hotel-assistant-form textarea { width: 100%; resize: none; border: 1px solid #cbd5e1; border-radius: 12px; padding: 10px; background: #fff; color: #172033; font: inherit; font-size: 13px; }
+.hotel-assistant-form button { display: flex; padding: 12px; background: #4f46e5; color: #fff; border: 0; border-radius: 12px; }
+.hotel-assistant-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.hotel-assistant-note { color: #64748b; font-size: 10px; line-height: 1.5; padding: 0 16px 12px; }
+@media (max-width: 480px) { .hotel-assistant { right: 12px; bottom: 12px; left: 12px; } .hotel-assistant-panel { width: 100%; max-height: calc(100dvh - 95px); } .hotel-assistant-launcher { padding: 12px 16px; } }

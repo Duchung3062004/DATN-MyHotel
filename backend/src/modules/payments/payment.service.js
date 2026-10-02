@@ -146,64 +146,51 @@ class PaymentService {
     });
   }
 
-  async confirmVnpayPayment(transactionRef, gatewayData = {}) {
+  async settleVnpayPayment(transactionRef, gatewayData = {}) {
     const transaction = await sequelize.transaction();
     try {
       const payment = await Payment.findOne({
-        where: { transactionRef },
-        transaction
+        where: { transactionRef, method: 'VNPAY', type: 'CHARGE' },
+        transaction,
+        lock: transaction.LOCK.UPDATE
       });
 
       if (!payment) {
-        throw new Error('Payment not found');
+        throw Object.assign(new Error('Payment not found'), { vnpRspCode: '01' });
       }
 
-      if (payment.status === 'SUCCESS') {
-        throw new Error('Payment already confirmed');
+      if (!Number.isSafeInteger(gatewayData.amount) || gatewayData.amount !== Math.round(Number(payment.amount) * 100)) {
+        throw Object.assign(new Error('Invalid payment amount'), { vnpRspCode: '04' });
+      }
+
+      if (payment.status !== 'PENDING') {
+        await transaction.commit();
+        return { payment, alreadyConfirmed: true };
       }
 
       await payment.update(
         {
-          status: 'SUCCESS',
-          paidAt: new Date(),
+          status: gatewayData.paid ? 'SUCCESS' : 'FAILED',
+          paidAt: gatewayData.paid ? new Date() : null,
           gatewayTransactionId: gatewayData.transactionId || payment.gatewayTransactionId
         },
         { transaction }
       );
 
-      const booking = await Booking.findByPk(payment.bookingId, { transaction });
+      const booking = await Booking.findByPk(payment.bookingId, { transaction, lock: transaction.LOCK.UPDATE });
       if (!booking) {
         throw new Error('Booking not found');
       }
 
-      // await booking.update(
-      //   {
-      //     status: 'CONFIRMED'
-      //   },
-      //   { transaction }
-      // );
-
-      await recalculateBookingAmount(booking.id, transaction);
+      if (gatewayData.paid) await recalculateBookingAmount(booking.id, transaction);
 
       await transaction.commit();
 
-      return { payment, booking };
+      return { payment, booking, alreadyConfirmed: false };
     } catch (error) {
       await transaction.rollback();
       throw error;
     }
-  }
-
-  async markPaymentFailed(transactionRef) {
-    const payment = await Payment.findOne({
-      where: { transactionRef }
-    });
-    if (!payment) {
-      throw new Error('Payment not found');
-    }
-
-    await payment.update({ status: 'FAILED' });
-    return payment;
   }
 
   async refundPayment(bookingId, staffId = null, externalTransaction = null, skipRecalculate = false) {

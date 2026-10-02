@@ -20,6 +20,7 @@ import vnpayRoutes from '../modules/vnpay/vnpay.routes.js';
 import voucherUsageRoutes from '../modules/voucher-usages/voucher-usage.routes.js';
 import roomImageRoutes from '../modules/room-images/room-image.routes.js';
 import dashboardRoutes from '../modules/dashboard/dashboard.routes.js';
+import assistantRoutes from '../modules/assistant/assistant.routes.js';
 
 const router = express.Router();
 
@@ -38,6 +39,7 @@ const api = express.Router();
 
 // Auth routes
 api.use('/auth', authRoutes);
+api.use('/assistant', assistantRoutes);
 
 // User routes
 api.use('/users', userRoutes);

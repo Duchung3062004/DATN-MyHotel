@@ -8,13 +8,15 @@
     "start": "node src/app/start.js",
     "dev": "nodemon src/app/start.js",
     "test": "jest",
+    "test:vnpay": "node --test vnpay.check.js",
+    "test:assistant": "node --test assistant.check.js",
     "migrate": "sequelize-cli db:migrate",
     "migrate:undo": "sequelize-cli db:migrate:undo",
     "db:seed": "node src/database/seeders/run-seed.js",
     "seed:undo": "sequelize-cli db:seed:undo:all",
     "db:create": "sequelize-cli db:create",
     "db:drop": "sequelize-cli db:drop",
-    "db:reset": "yarn db:drop && yarn db:create && yarn migrate && yarn db:seed"
+    "db:reset": "npm run db:drop && npm run db:create && npm run migrate && npm run db:seed"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",

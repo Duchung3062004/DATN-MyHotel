@@ -44,11 +44,21 @@ function createVNPayURL(params) {
   const vnpUrl = process.env.VNP_URL;
   const returnUrl = process.env.VNP_RETURN_URL;
 
-  // Tạo timestamp theo định dạng VNPay: yyyyMMddHHmmss
-  const createDate = moment().format('YYYYMMDDHHmmss');
+  if (![tmnCode, secretKey, vnpUrl, returnUrl].every(value => value?.trim())) {
+    throw new Error('Thiếu cấu hình VNPAY trong backend/.env');
+  }
+  if (!Number.isSafeInteger(amount) || amount <= 0 || amount * 100 > 999999999999) {
+    throw new Error('Số tiền VNPAY phải là số nguyên VND hợp lệ');
+  }
 
-  // vnp_TxnRef phải unique (ghép orderId + timestamp)
-  const txnRef = `${orderId}_${createDate}`;
+  // Tạo timestamp theo định dạng VNPay: yyyyMMddHHmmss
+  const now = moment().utcOffset(7);
+  const createDate = now.format('YYYYMMDDHHmmss');
+  const expireDate = now.clone().add(15, 'minutes').format('YYYYMMDDHHmmss');
+
+  // Mã giao dịch chỉ gồm chữ/số; random suffix tránh trùng trong cùng giây.
+  const cleanOrderId = String(orderId).replace(/[^a-zA-Z0-9]/g, '').slice(0, 64);
+  const txnRef = `${cleanOrderId}${createDate}${crypto.randomBytes(4).toString('hex')}`;
 
   // VNPay nhận amount * 100 (đơn vị: đồng x100)
   const vnpAmount = amount * 100;
@@ -67,6 +77,7 @@ function createVNPayURL(params) {
     vnp_ReturnUrl: returnUrl,
     vnp_IpAddr: clientIp,
     vnp_CreateDate: createDate,
+    vnp_ExpireDate: expireDate,
   };
 
   // Thêm bankCode nếu có chỉ định
@@ -95,18 +106,20 @@ function createVNPayURL(params) {
 // ==========================================
 function verifyVNPayReturn(query) {
   const secretKey = process.env.VNP_HASH_SECRET;
+  if (!secretKey) return false;
 
   // Tách secureHash ra khỏi query
   const { vnp_SecureHash, vnp_SecureHashType, ...params } = query;
-  if (!vnp_SecureHash) return false;
+  if (typeof vnp_SecureHash !== 'string' || !/^[a-fA-F0-9]{128}$/.test(vnp_SecureHash)) return false;
+  if (Object.values(params).some(value => typeof value !== 'string')) return false;
 
   // Sort và tạo lại chuỗi ký
   const sortedParams = sortObject(params);
   const signData = new URLSearchParams(sortedParams).toString();
   const checkHash = createHmacSHA512(secretKey, signData);
 
-  // So sánh hash (case-insensitive)
-  return String(vnp_SecureHash).toLowerCase() === checkHash.toLowerCase();
+  // So sánh chữ ký với thời gian cố định.
+  return crypto.timingSafeEqual(Buffer.from(vnp_SecureHash, 'hex'), Buffer.from(checkHash, 'hex'));
 }
 
 

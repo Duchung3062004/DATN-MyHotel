@@ -11,6 +11,7 @@ import { logout, selectIsAuthenticated, selectUser } from "@store/slices/authSli
 import { selectRole } from "../store/slices/authSlice"
 import { ROLE_CODES } from "../constants"
 import PublicFooter from "@/components/layout/Footer"
+import HotelAssistant from "@/components/assistant/HotelAssistant"
 
 const { Header, Content, Footer } = Layout
 
@@ -202,6 +203,8 @@ export default function UserLayout() {
             </Footer> */}
 
             <PublicFooter />
+            {/* Đổi tài khoản thì xoá hội thoại cũ, tránh giữ thông tin booking cá nhân. */}
+            <HotelAssistant key={user?.id || 'guest'} />
         </Layout>
     )
 }

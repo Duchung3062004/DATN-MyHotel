@@ -3,189 +3,101 @@ import bookingService from '../bookings/booking.service.js';
 import paymentService from '../payments/payment.service.js';
 import { getPaymentSummary } from '../payments/payment-summary.service.js';
 
-function extractBookingIdFromOrderInfo(orderInfo = '') {
-  const matched = String(orderInfo).match(/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}/);
-  return matched ? matched[0] : null;
+function extractClientIp(req) {
+  return String(req.ip || req.socket?.remoteAddress || '127.0.0.1')
+    .replace(/^::ffff:/, '').replace(/^::1$/, '127.0.0.1');
 }
 
-function extractClientIp(req) {
-  const forwarded = req.headers['x-forwarded-for'];
-  if (typeof forwarded === 'string' && forwarded.length > 0) {
-    return forwarded.split(',')[0].trim().replace('::ffff:', '');
-  }
+function gatewayData(query) {
+  return {
+    amount: /^\d+$/.test(query.vnp_Amount || '') ? Number(query.vnp_Amount) : NaN,
+    paid: query.vnp_ResponseCode === '00' && query.vnp_TransactionStatus === '00',
+    transactionId: query.vnp_TransactionNo || null
+  };
+}
 
-  const raw = (
-    req.connection?.remoteAddress ||
-    req.socket?.remoteAddress ||
-    req.ip ||
-    '127.0.0.1'
-  )
-    .replace('::ffff:', '')
-    .replace('::1', '127.0.0.1');
-
-  // ✅ Thêm dòng này: VNPay không chấp nhận 127.0.0.1
-  // Khi dev local, dùng IP public giả để bypass
-  if (raw === '127.0.0.1' || raw === 'localhost') {
-    return '1.1.1.1';
-  }
-
-  return raw;
+function validCallback(query) {
+  return verifyVNPayReturn(query) && query.vnp_TmnCode === process.env.VNP_TMN_CODE;
 }
 
 class VNPayController {
   async createPaymentUrl(req, res) {
-    const { bookingId, amount } = req.body;
+    const { bookingId, amount } = req.body || {};
     const normalizedAmount = Number(amount);
-
-    // Validate input
-    if (!bookingId || !normalizedAmount || normalizedAmount <= 0) {
-      return res.status(400).json({
-        success: false,
-        message: 'Thiếu hoặc sai định dạng bookingId/amount'
-      });
+    if (!bookingId || !Number.isSafeInteger(normalizedAmount) || normalizedAmount <= 0) {
+      return res.status(400).json({ success: false, message: 'Thiếu hoặc sai định dạng bookingId/amount' });
     }
 
-    // Lấy IP của user
-    const clientIp = extractClientIp(req);
-
     try {
+      const summary = await getPaymentSummary(bookingId);
+      if (normalizedAmount > summary.remaining) {
+        return res.status(400).json({ success: false, message: 'Số tiền vượt quá số dư cần thanh toán của booking' });
+      }
       const { paymentUrl, txnRef } = createVNPayURL({
-        amount: Math.floor(normalizedAmount),   // VNPay dùng đồng VND nguyên
-        orderId: bookingId,
-        orderInfo: `Thanh toan dat phong #${bookingId}`,
-        clientIp
-      });
-
-      await paymentService.createPayment({
-        bookingId,
         amount: normalizedAmount,
-        method: 'VNPAY',
-        transactionRef: txnRef
+        orderId: bookingId,
+        orderInfo: `Thanh toan dat phong ${String(bookingId).replace(/[^a-zA-Z0-9]/g, '')}`,
+        clientIp: extractClientIp(req)
       });
-
+      await paymentService.createPayment({
+        bookingId, amount: normalizedAmount, method: 'VNPAY', transactionRef: txnRef
+      });
       return res.json({ success: true, paymentUrl });
     } catch (err) {
-      console.error('VNPay create URL error:', err);
+      console.error('[VNPAY_CREATE]', err.message);
       return res.status(500).json({ success: false, message: err.message });
     }
   }
 
+  // Local demo fallback: settle the signed Return as well as IPN.
   async handleVNPayReturn(req, res) {
     const query = req.query;
-    console.log('[VNPAY_RETURN] incoming', {
-      txnRef: query.vnp_TxnRef,
-      responseCode: query.vnp_ResponseCode,
-      transactionNo: query.vnp_TransactionNo
-    });
-    const isValid = verifyVNPayReturn(query);
-
-    if (!isValid) {
-      console.warn('[VNPAY_RETURN] invalid signature', { txnRef: query.vnp_TxnRef });
-      return res.redirect(
-        `${process.env.CLIENT_URL}/payment/return?status=error&message=invalid_signature`
-      );
-    }
-
-    const responseCode = query.vnp_ResponseCode;
-    const txnRef = query.vnp_TxnRef;
-    const amount = Number(query.vnp_Amount || 0) / 100; // VNPay trả về amount x100
-    const bookingId = extractBookingIdFromOrderInfo(query.vnp_OrderInfo);
-    const gatewayData = {
-      transactionId: query.vnp_TransactionNo || null
-    };
-
-    // Mã 00 = thanh toán thành công
-    try {
-      const paid = String(responseCode || '').trim() === '00';
-      if (paid) {
-        await paymentService.confirmVnpayPayment(txnRef, gatewayData);
-      } else {
-        await paymentService.markPaymentFailed(txnRef);
+    const params = new URLSearchParams();
+    if (!validCallback(query)) {
+      params.set('status', 'error');
+      params.set('message', 'invalid_signature');
+    } else {
+      params.set('responseCode', query.vnp_ResponseCode || '');
+      params.set('txnRef', query.vnp_TxnRef || '');
+      params.set('amount', String(Number(query.vnp_Amount) / 100));
+      params.set('orderInfo', query.vnp_OrderInfo || '');
+      try {
+        const result = await paymentService.settleVnpayPayment(query.vnp_TxnRef, gatewayData(query));
+        params.set('bookingId', result.payment.bookingId);
+        params.set('status', result.payment.status === 'SUCCESS' ? 'success' : 'failed');
+        console.log('[VNPAY_RETURN]', { txnRef: query.vnp_TxnRef, status: result.payment.status });
+      } catch (err) {
+        console.error('[VNPAY_RETURN]', err.message);
+        params.set('status', 'error');
+        params.set('message', 'payment_confirmation_failed');
       }
-      console.log('[VNPAY_RETURN] booking payment updated', {
-        txnRef,
-        responseCode,
-        transactionNo: query.vnp_TransactionNo,
-        amount
-      });
-    } catch (err) {
-      console.error('[VNPAY_RETURN] DB update error:', err);
     }
-
-    // Redirect sang frontend kèm kết quả
-    const params = new URLSearchParams({
-      status: responseCode === '00' ? 'success' : 'failed',
-      responseCode,
-      txnRef,
-      amount,
-      orderInfo: query.vnp_OrderInfo || '',
-    });
-
     return res.redirect(`${process.env.CLIENT_URL}/payment/return?${params.toString()}`);
-
   }
 
   async handleVNPayIpn(req, res) {
     const query = Object.keys(req.body || {}).length ? req.body : req.query;
-    console.log('[VNPAY_IPN] incoming', {
-      txnRef: query.vnp_TxnRef,
-      responseCode: query.vnp_ResponseCode,
-      transactionNo: query.vnp_TransactionNo
-    });
-    const isValid = verifyVNPayReturn(query);
-
-    if (!isValid) {
-      console.warn('[VNPAY_IPN] invalid signature', { txnRef: query.vnp_TxnRef });
+    if (!validCallback(query)) {
       return res.json({ RspCode: '97', Message: 'Invalid signature' });
     }
-
-    const responseCode = query.vnp_ResponseCode;
-    const txnRef = query.vnp_TxnRef;
-    const bookingId = extractBookingIdFromOrderInfo(query.vnp_OrderInfo);
-
     try {
-      const booking = await bookingService.getBookingById(bookingId);
-      if (!booking) {
-        return res.json({ RspCode: '01', Message: 'Order not found' });
-      }
-
-      const paymentSummary = await getPaymentSummary(booking.id);
-      if (paymentSummary.paymentStatus === 'PAID') {
-        return res.json({ RspCode: '02', Message: 'Order already confirmed' });
-      }
-
-      const gatewayData = {
-        transactionId: query.vnp_TransactionNo || null
-      };
-
-      if (String(responseCode || '').trim() === '00') {
-        await paymentService.confirmVnpayPayment(txnRef, gatewayData);
-      } else {
-        await paymentService.markPaymentFailed(txnRef);
-      }
-      console.log('[VNPAY_IPN] booking payment updated', {
-        txnRef,
-        responseCode,
-        transactionNo: query.vnp_TransactionNo
-      });
-
-      return res.json({ RspCode: '00', Message: 'Confirm success' });
+      const result = await paymentService.settleVnpayPayment(query.vnp_TxnRef, gatewayData(query));
+      console.log('[VNPAY_IPN]', { txnRef: query.vnp_TxnRef, status: result.payment.status });
+      return res.json(result.alreadyConfirmed
+        ? { RspCode: '02', Message: 'Order already confirmed' }
+        : { RspCode: '00', Message: 'Confirm success' });
     } catch (err) {
-      return res.json({ RspCode: '99', Message: err.message });
+      console.error('[VNPAY_IPN]', err.message);
+      return res.json({ RspCode: err.vnpRspCode || '99', Message: err.vnpRspCode ? err.message : 'Confirmation failed' });
     }
-
   }
 
   async getPaymentStatus(req, res) {
     const { bookingId } = req.params;
     try {
       const booking = await bookingService.getBookingById(bookingId);
-      if (!booking) {
-        return res.status(404).json({ success: false, message: 'Booking not found' });
-      }
-
-      const paymentSummary = await getPaymentSummary(bookingId);
-      return res.json({ success: true, data: paymentSummary });
+      if (!booking) return res.status(404).json({ success: false, message: 'Booking not found' });
+      return res.json({ success: true, data: await getPaymentSummary(bookingId) });
     } catch (err) {
       return res.status(500).json({ success: false, message: err.message });
     }

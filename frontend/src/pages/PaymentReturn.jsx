@@ -140,6 +140,7 @@ export default function PaymentReturn() {
             (rc === '00' && (!ts || ts === '00') ? 'success' : 'failed');
 
         setInfo({
+            bookingId: searchParams.get('bookingId'),
             status,
             responseCode: rc,
             txnRef: searchParams.get('txnRef') || searchParams.get('vnp_TxnRef'),
@@ -150,9 +151,10 @@ export default function PaymentReturn() {
     }, [searchParams]);
 
     const bookingId = useMemo(() => {
+        if (info.bookingId) return info.bookingId;
         if (!info.txnRef) return '';
         return info.txnRef.split('_')[0] || '';
-    }, [info.txnRef]);
+    }, [info.bookingId, info.txnRef]);
 
     const bookingQuery = useGetDetailBooking(bookingId);
     const booking = bookingQuery.data?.data;
