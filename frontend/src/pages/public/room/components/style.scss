@@ -1,0 +1,9 @@
+.stat-card {
+  &.ant-card {
+    border: none !important;
+    background: transparent !important;
+    .ant-card-body {
+      padding: 0 !important;
+    }
+  }
+}

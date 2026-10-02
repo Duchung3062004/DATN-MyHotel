@@ -1,0 +1,78 @@
+{
+  "common": {
+    "create": "Thêm mới",
+    "save": "Lưu",
+    "yes": "Có",
+    "no": "Không",
+    "all": "Tất cả",
+    "photos": "Ảnh",
+    "cancel": "Hủy",
+    "delete": "Xóa",
+    "edit": "Sửa",
+    "view": "Xem",
+    "add": "Thêm",
+    "search": "Tìm kiếm",
+    "filter": "Lọc",
+    "reset": "Đặt lại",
+    "submit": "Gửi",
+    "loading": "Đang tải...",
+    "noData": "Không có dữ liệu",
+    "confirm": "Xác nhận",
+    "back": "Quay lại",
+    "next": "Tiếp theo",
+    "previous": "Trước",
+    "total": "Tổng",
+    "page": "Trang",
+    "of": "của",
+    "items": "mục",
+    "copied": "Đã sao chép",
+    "comingSoon": "Sắp ra mắt",
+    "notFound": "Không tìm thấy",
+    "dateRanges": {
+      "today": "Hôm nay",
+      "last7Days": "7 Ngày qua",
+      "last30Days": "30 Ngày qua",
+      "yesterday": "Hôm qua",
+      "thisWeek": "Tuần này",
+      "lastWeek": "Tuần trước",
+      "thisMonth": "Tháng này",
+      "lastMonth": "Tháng trước"
+    },
+    "messages": {
+      "success": "Thao tác thành công",
+      "error": "Đã xảy ra lỗi",
+      "warning": "Cảnh báo",
+      "info": "Thông tin",
+      "sessionExpired": "Phiên đăng nhập hết hạn. Vui lòng đăng nhập lại.",
+      "forbidden": "Bạn không có quyền thực hiện thao tác này.",
+      "notFound": "Không tìm thấy tài nguyên.",
+      "validationFailed": "Dữ liệu không hợp lệ. Vui lòng kiểm tra lại.",
+      "serverError": "Lỗi máy chủ. Vui lòng thử lại sau.",
+      "unknownError": "Đã xảy ra lỗi không xác định.",
+      "networkError": "Lỗi mạng. Vui lòng kiểm tra kết nối."
+    }
+  },
+  "forms": {
+    "required": "Trường này là bắt buộc",
+    "invalidEmail": "Định dạng email không hợp lệ",
+    "passwordTooShort": "Mật khẩu phải có ít nhất 6 ký tự",
+    "passwordsNotMatch": "Mật khẩu không khớp",
+    "invalidPhone": "Số điện thoại không hợp lệ"
+  },
+  "resident": {
+    "dashboard": "Bảng điều khiển Cư dân",
+    "myBills": "Hóa đơn của tôi",
+    "myTickets": "Phiếu yêu cầu của tôi",
+    "announcements": "Thông báo"
+  },
+  "guard": {
+    "attendance": "Quản lý chấm công"
+  },
+  "cleaner": {
+    "taskList": "Danh sách nhiệm vụ",
+    "uploadProof": "Tải lên bằng chứng công việc"
+  },
+  "footer": {
+    "allRightsReserved": "Tất cả quyền được bảo lưu"
+  }
+}

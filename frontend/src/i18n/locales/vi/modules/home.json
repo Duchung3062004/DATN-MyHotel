@@ -1,0 +1,185 @@
+{
+  "home": {
+    "meta": {
+      "title": "Trang chủ",
+      "description": "Đặt phòng & Quản lý khách sạn"
+    },
+    "hero": {
+      "badge": "Được tin tưởng bởi 100,000+ khách hàng",
+      "title": "Tìm Kiếm",
+      "titleHighlight": "Khách Sạn Hoàn Hảo",
+      "subtitle": "Khám phá những khách sạn tuyệt vời với chất lượng đã xác minh và giá tốt nhất. Đặt phòng tự tin và tận hưởng kỳ nghỉ khó quên.",
+      "searchTitle": "Tìm Phòng",
+      "hotel": "Khách sạn",
+      "hotelPlaceholder": "Chọn khách sạn",
+      "dateRange": "Nhận phòng / Trả phòng",
+      "checkIn": "Nhận phòng",
+      "checkOut": "Trả phòng",
+      "guests": "Số khách",
+      "guestsPlaceholder": "Số lượng khách",
+      "searchButton": "Tìm Phòng",
+      "popularDestinations": "Điểm đến phổ biến:",
+      "watchVideo": "Xem video giới thiệu",
+      "exploreRooms": "Khám Phá Phòng",
+      "contactUs": "Liên Hệ",
+      "stats": {
+        "hotels": "Khách Sạn Đối Tác",
+        "customers": "Khách Hàng Hài Lòng",
+        "rating": "Đánh Giá Trung Bình",
+        "support": "Hỗ Trợ 24/7"
+      },
+      "features": {
+        "verified": "Khách Sạn Xác Minh",
+        "secure": "Đặt Phòng An Toàn",
+        "guarantee": "Đảm Bảo Giá Tốt"
+      }
+    },
+    "featuredRooms": {
+      "badge": "Phòng Nổi Bật",
+      "title": "Khám Phá Phòng Tốt Nhất",
+      "subtitle": "Khám phá những phòng được chọn lọc kỹ càng với chất lượng đã xác minh và sự thoải mái tuyệt vời",
+      "available": "Còn trống",
+      "perNight": "đêm",
+      "singleBed": "đơn",
+      "doubleBed": "đôi",
+      "guests": "khách",
+      "balcony": "Ban công",
+      "bookNow": "Đặt Ngay",
+      "viewDetail": "Xem",
+      "viewAll": "Xem Tất Cả Phòng",
+      "noRooms": "Hiện không có phòng nào",
+      "defaultDescription": "Phòng thoải mái với tiện nghi hiện đại và dịch vụ xuất sắc"
+    },
+    "services": {
+      "badge": "Dịch Vụ",
+      "title": "Tiện Nghi Đẳng Cấp",
+      "subtitle": "Trải nghiệm dịch vụ và cơ sở vật chất cao cấp được thiết kế cho sự thoải mái của bạn",
+      "wifi": {
+        "title": "WiFi Miễn Phí",
+        "description": "Internet tốc độ cao trong toàn bộ khu vực"
+      },
+      "pool": {
+        "title": "Hồ Bơi",
+        "description": "Hồ bơi vô cực với tầm nhìn tuyệt đẹp"
+      },
+      "parking": {
+        "title": "Đỗ Xe Miễn Phí",
+        "description": "Bãi đỗ xe an toàn với trạm sạc EV"
+      },
+      "restaurant": {
+        "title": "Nhà Hàng",
+        "description": "Trải nghiệm ẩm thực đẳng cấp quốc tế"
+      },
+      "concierge": {
+        "title": "Lễ Tân",
+        "description": "Hỗ trợ cá nhân hóa 24/7"
+      },
+      "gym": {
+        "title": "Phòng Gym",
+        "description": "Thiết bị tập luyện hiện đại"
+      },
+      "spa": {
+        "title": "Spa & Thư Giãn",
+        "description": "Liệu pháp spa thư giãn"
+      },
+      "shuttle": {
+        "title": "Đưa Đón Sân Bay",
+        "description": "Dịch vụ đưa đón sân bay miễn phí"
+      },
+      "bannerTitle": "Trải Nghiệm Cuộc Sống Sang Trọng",
+      "bannerSubtitle": "Tất cả dịch vụ được thiết kế để kỳ nghỉ của bạn trở nên khó quên",
+      "roomService": "Dịch Vụ Phòng",
+      "express": "Nhanh Chóng",
+      "laundry": "Giặt Ủi"
+    },
+    "about": {
+      "badge": "Về Chúng Tôi",
+      "title": "Đối Tác Đặt Phòng Đáng Tin Cậy",
+      "description1": "Từ năm 2015, chúng tôi đã kết nối du khách với những chỗ ở tuyệt vời. Nền tảng của chúng tôi chỉ có những khách sạn đã xác minh đạt tiêu chuẩn chất lượng nghiêm ngặt.",
+      "description2": "Với hơn 500 khách sạn đối tác trên 50+ thành phố, chúng tôi giúp bạn dễ dàng tìm được nơi nghỉ hoàn hảo. Trải nghiệm đặt phòng liền mạch, giá minh bạch và hỗ trợ 24/7.",
+      "highlight1": "Chỉ Khách Sạn Xác Minh",
+      "highlight2": "Đảm Bảo Giá Tốt Nhất",
+      "highlight3": "Hỗ Trợ 24/7",
+      "highlight4": "Xác Nhận Ngay Lập Tức",
+      "yearsExp": "Năm Kinh Nghiệm",
+      "hotels": "Khách Sạn Đối Tác",
+      "customers": "Khách Hàng Hài Lòng",
+      "awardTitle": "Giải Thưởng Nền Tảng",
+      "awardYear": "2024",
+      "learnMore": "Tìm Hiểu Thêm",
+      "contactUs": "Liên Hệ"
+    },
+    "testimonials": {
+      "badge": "Đánh Giá",
+      "title": "Khách Hàng Nói Gì",
+      "subtitle": "Đánh giá thực từ khách hàng đã trải nghiệm dịch vụ của chúng tôi",
+      "role1": "Khách Công Tác",
+      "role2": "Du Lịch Gia Đình",
+      "role3": "Du Lịch Một Mình",
+      "quote1": "Quy trình đặt phòng rất thuận tiện và khách sạn vượt quá mong đợi. Rất khuyến khích!",
+      "quote2": "Hoàn hảo cho kỳ nghỉ gia đình. Phòng sạch sẽ, nhân viên thân thiện và vị trí tuyệt vời.",
+      "quote3": "Nền tảng đặt phòng tốt nhất tôi từng sử dụng. Giá tốt và dịch vụ khách hàng xuất sắc.",
+      "avgRating": "Đánh Giá Trung Bình",
+      "happyCustomers": "Khách Hàng Hài Lòng",
+      "satisfaction": "Tỷ Lệ Hài Lòng",
+      "verified": "Đánh Giá Xác Thực",
+      "secure": "Đặt Phòng An Toàn",
+      "bestPrice": "Đảm Bảo Giá Tốt"
+    },
+    "policy": {
+      "badge": "Tin Tưởng & Bảo Mật",
+      "title": "An Toàn Của Bạn Là Ưu Tiên",
+      "subtitle": "Chúng tôi áp dụng các tiêu chuẩn bảo mật cao nhất để bảo vệ dữ liệu và giao dịch của bạn",
+      "security": {
+        "title": "Bảo Mật Dữ Liệu",
+        "description": "Mã hóa đầu cuối cho tất cả dữ liệu cá nhân"
+      },
+      "privacy": {
+        "title": "Bảo Vệ Quyền Riêng Tư",
+        "description": "Thông tin của bạn không bao giờ được chia sẻ với bên thứ ba"
+      },
+      "terms": {
+        "title": "Điều Khoản Rõ Ràng",
+        "description": "Chính sách minh bạch không có phí ẩn"
+      },
+      "guarantee": {
+        "title": "Đảm Bảo Hoàn Tiền",
+        "description": "Hoàn tiền đầy đủ nếu không hài lòng"
+      },
+      "certTitle": "Chứng Nhận & Tuân Thủ",
+      "certDescription": "Chúng tôi đáp ứng các tiêu chuẩn bảo mật và quyền riêng tư quốc tế cao nhất"
+    },
+    "contact": {
+      "badge": "Liên Hệ",
+      "title": "Kết Nối Với Chúng Tôi",
+      "subtitle": "Có câu hỏi? Chúng tôi sẵn sàng hỗ trợ bạn 24/7",
+      "phone": "Điện Thoại",
+      "email": "Email",
+      "address": "Địa Chỉ",
+      "hours": "Giờ Hỗ Trợ",
+      "followUs": "Theo Dõi Chúng Tôi",
+      "formTitle": "Gửi tin nhắn cho chúng tôi",
+      "name": "Họ Tên",
+      "namePlaceholder": "Nhập họ tên của bạn",
+      "nameRequired": "Vui lòng nhập họ tên",
+      "emailPlaceholder": "Nhập email của bạn",
+      "emailRequired": "Vui lòng nhập email",
+      "emailInvalid": "Vui lòng nhập email hợp lệ",
+      "phonePlaceholder": "Nhập số điện thoại",
+      "message": "Tin Nhắn",
+      "messagePlaceholder": "Chúng tôi có thể giúp gì cho bạn?",
+      "messageRequired": "Vui lòng nhập tin nhắn",
+      "submit": "Gửi Tin Nhắn",
+      "successMessage": "Gửi tin nhắn thành công! Chúng tôi sẽ liên hệ lại sớm."
+    },
+    "cta": {
+      "badge": "Bắt Đầu Ngay",
+      "title": "Sẵn Sàng Đặt Kỳ Nghỉ Hoàn Hảo?",
+      "subtitle": "Tham gia cùng hàng nghìn khách hàng hài lòng và tìm nơi nghỉ mơ ước ngay hôm nay",
+      "exploreRooms": "Khám Phá Phòng",
+      "contactUs": "Liên Hệ",
+      "hotline": "Hotline",
+      "email": "Email"
+    }
+  }
+}

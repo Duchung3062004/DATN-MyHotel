@@ -1,0 +1,43 @@
+{
+  "app": {
+    "name": "My Hotel",
+    "tagline": "Hotel Booking & Management System",
+    "errorBoundary": {
+      "title": "Something went wrong",
+      "description": "An error occurred. Please try reloading the page.",
+      "reload": "Reload page"
+    },
+    "navbar": {
+      "currentRole": "Current role",
+      "profile": "Profile",
+      "settings": "Settings",
+      "help": "Help",
+      "logout": "Log out",
+      "expandSidebar": "Expand sidebar",
+      "collapseSidebar": "Collapse sidebar",
+      "fullscreen": "Fullscreen",
+      "exitFullscreen": "Exit fullscreen"
+    },
+    "sidebar": {
+      "menu": "Menu"
+    },
+    "currentRole": "Current role"
+  },
+  "theme": {
+    "light": "Light",
+    "dark": "Dark",
+    "toggleTheme": "Toggle theme"
+  },
+  "language": {
+    "english": "English",
+    "vietnamese": "Vietnamese",
+    "changeLanguage": "Change language"
+  },
+  "pages": {
+    "home": "Home",
+    "about": "About",
+    "contact": "Contact",
+    "notFound": "Page Not Found",
+    "serverError": "Server Error"
+  }
+}

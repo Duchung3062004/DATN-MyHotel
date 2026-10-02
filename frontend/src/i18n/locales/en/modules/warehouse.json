@@ -1,0 +1,136 @@
+{
+  "warehouse": {
+    "title": "Warehouse Management",
+    "description": "Manage supply catalog, per-hotel inventory, and stock movements (including links to booking charges when applicable).",
+    "searchPlaceholder": "Search warehouse data...",
+    "filterHotel": "Filter by hotel",
+    "tabs": {
+      "items": "Supply catalog",
+      "inventory": "Inventory",
+      "transactions": "Stock movements"
+    },
+    "stats": {
+      "supplyItems": "Supply items",
+      "inventoryRecords": "Inventory records",
+      "movements": "Movements"
+    },
+    "actions": {
+      "addSupplyItem": "Add supply item",
+      "stockIn": "Stock in",
+      "addHotelProducts": "Add products to hotel"
+    },
+    "linkHotelProducts": {
+      "title": "Link catalog items to hotel",
+      "description": "Choose a hotel, then pick catalog items that are not yet linked. Enter sell and cost price per row.",
+      "columnItemType": "Type",
+      "hotelLabel": "Hotel",
+      "hotelPlaceholder": "Select hotel",
+      "hotelRequired": "Please select a hotel",
+      "selectHotelInModal": "Select a hotel above to load items you can link.",
+      "rowSellPrice": "Sell (VND)",
+      "rowCostPrice": "Cost (VND)",
+      "rowSellPlaceholder": "Required",
+      "rowCostPlaceholder": "Optional",
+      "rowSellPriceRequired": "Enter a valid sell price (≥ 0) for every selected row.",
+      "submit": "Create hotel items",
+      "empty": "No unlinked catalog items — everything is already assigned to this hotel.",
+      "hint": "Tick rows and enter prices for each selected item, then save.",
+      "success": "Created {{count}} hotel item(s).",
+      "error": "Could not create hotel items.",
+      "noneSelected": "Please select at least one catalog item."
+    },
+    "supplyCreate": {
+      "title": "Add supply catalog item",
+      "editTitle": "Edit supply catalog item",
+      "submit": "Create",
+      "itemType": "Item type",
+      "itemTypeRequired": "Please select item type",
+      "itemTypePlaceholder": "Select type",
+      "nameRequired": "Please enter a name",
+      "namePlaceholder": "Item name",
+      "categoryPlaceholder": "Select from list or type a category (optional)",
+      "unitRequired": "Please enter a unit",
+      "unitPlaceholder": "Select from list or type a unit (e.g. bottle, pack, kg)"
+    },
+    "stockIn": {
+      "selectHotelFirst": "Select a hotel to load linked items and enter quantities to receive.",
+      "hotelRequired": "Please select a hotel",
+      "currentStock": "Current stock",
+      "columnItemType": "Type",
+      "quantityIn": "Quantity in",
+      "quantityPlaceholder": "0",
+      "notes": "Notes",
+      "notesPlaceholder": "Optional notes for all lines",
+      "submit": "Create stock-in",
+      "noHotelItems": "No active hotel items for this hotel. Link supply items to the hotel first.",
+      "dateRequired": "Please select date and time"
+    },
+    "table": {
+      "actions": "Actions"
+    },
+    "confirm": {
+      "deleteSupplyItem": "Delete this supply item?",
+      "deleteInventory": "Delete this inventory record?",
+      "deleteTransaction": "Delete this transaction?"
+    },
+    "recordDetail": {
+      "title": "Record detail"
+    },
+    "inventoryDetail": {
+      "title": "Inventory detail",
+      "close": "Close",
+      "supplyItemSection": "Supply item",
+      "hotelSection": "Hotel",
+      "stockSection": "Stock on hand",
+      "transactionsSection": "Stock movements",
+      "minQuantity": "Minimum quantity",
+      "phone": "Phone",
+      "email": "Email",
+      "address": "Address",
+      "noTransactions": "No movements recorded for this inventory yet.",
+      "loadError": "Could not load inventory details."
+    },
+    "inventoryTransactionEdit": {
+      "title": "Edit stock movement",
+      "typeRequired": "Please select type",
+      "quantityRequired": "Please enter quantity",
+      "dateRequired": "Please select date and time"
+    },
+    "exportColumns": {
+      "name": "Name",
+      "category": "Category",
+      "unit": "Unit",
+      "supplyItem": "Supply item",
+      "hotel": "Hotel",
+      "location": "Location",
+      "quantity": "Quantity",
+      "type": "Type",
+      "date": "Date",
+      "notes": "Notes",
+      "room": "Room",
+      "customer": "Customer",
+      "consumedAt": "Consumed at",
+      "bookingChargeId": "Booking charge"
+    },
+    "messages": {
+      "exportNoData": "No data to export",
+      "exportSuccess": "Export completed successfully",
+      "deleteSuccess": "Deleted successfully",
+      "deleteFailed": "Delete failed",
+      "updateSuccess": "Updated successfully",
+      "updateFailed": "Update failed",
+      "stockInSuccess": "Stock-in transaction created",
+      "stockInFailed": "Could not create stock-in transaction",
+      "batchStockInSuccess": "Created {{count}} stock-in transaction(s).",
+      "stockInNothing": "Enter a quantity greater than zero for at least one item.",
+      "createSupplySuccess": "Supply item created",
+      "createSupplyFailed": "Could not create supply item"
+    },
+    "create": "Create",
+    "edit": "Edit",
+    "delete": "Delete",
+    "search": "Search",
+    "exportFile": "Export",
+    "refresh": "Refresh"
+  }
+}

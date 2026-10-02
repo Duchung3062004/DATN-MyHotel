@@ -1,0 +1,93 @@
+import React, { useState, useEffect, useCallback } from "react";
+import { Select, Spin } from "antd";
+import _ from "lodash";
+import apiClient from "@/utils/http";
+import { API_BASE_URL } from "@/constants";
+import { useTranslation } from "react-i18next";
+
+// Debounced function to load users
+const debouncedLoadVouchers = _.debounce((inputValue, hotelId, callback) => {
+  apiClient
+    .get(`${API_BASE_URL}/vouchers`, {
+      params: {
+        limit: 100,
+        isActive: true,
+        hotelId: hotelId || undefined,
+        search: inputValue || "",
+      },
+    })
+    .then((response) => {
+      const vouchers = (response.data?.data?.items || []).map((item) => ({
+        label: item.code,
+        value: item.id,
+        id: item.id,
+        code: item.code,
+        ...item,
+      }));
+      callback(vouchers);
+    })
+    .catch(() => callback([]));
+}, 300);
+
+const VoucherSelect = ({ value, onChange, disabled, mode, style, placeholder: customPlaceholder, onItemSelect, hotelId }) => {
+  const { t } = useTranslation();
+  const [options, setOptions] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [selectedValue, setSelectedValue] = useState(undefined);
+
+  const loadOptions = useCallback((search, hId) => {
+    setLoading(true);
+    debouncedLoadVouchers(search, hId, (data) => {
+      setOptions(data);
+      setLoading(false);
+    });
+  }, []);
+
+  useEffect(() => {
+    loadOptions("", hotelId);
+  }, [hotelId, loadOptions]);
+
+  useEffect(() => {
+    if (value) {
+      if (typeof value === "object" && value.id) {
+        setSelectedValue(value.id);
+      } else if (typeof value === "string" || typeof value === "number") {
+        setSelectedValue(value);
+      }
+    } else {
+      setSelectedValue(undefined);
+    }
+  }, [value]);
+
+  const handleSearch = (input) => {
+    loadOptions(input, hotelId);
+  };
+
+  const handleChange = (selectedId) => {
+    setSelectedValue(selectedId);
+    onChange?.(selectedId);
+    const item = selectedId ? options.find((opt) => opt.value === selectedId) : undefined;
+    onItemSelect?.(item);
+  };
+
+  return (
+    <Select
+      mode={mode}
+      placeholder={customPlaceholder || t("select.voucher", "Select voucher")}
+      disabled={disabled}
+      value={selectedValue}
+      onChange={handleChange}
+      onSearch={handleSearch}
+      options={options}
+      loading={loading}
+      notFoundContent={loading ? <Spin size="small" /> : null}
+      filterOption={false}
+      allowClear
+      showSearch
+      style={{ width: "100%", ...style }}
+      optionLabelProp="label"
+    />
+  );
+};
+
+export default VoucherSelect;

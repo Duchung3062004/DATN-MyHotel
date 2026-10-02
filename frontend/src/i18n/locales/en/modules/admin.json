@@ -1,0 +1,1244 @@
+{
+  "admin": {
+    "dashboard": {
+      "title": "Admin Dashboard",
+      "description": "Hotel operations overview and key metrics",
+      "stats": {
+        "revenueToday": "Revenue today",
+        "revenueMonth": "Revenue this month",
+        "revenueYear": "Revenue this year",
+        "growth": "Growth vs last period",
+        "bookingsTotal": "Total bookings",
+        "bookingsToday": "Bookings today",
+        "occupancyRate": "Occupancy rate",
+        "customersTotal": "Customers",
+        "newCustomersMonth": "New this month",
+        "staffActive": "Active staff",
+        "staffTotal": "Staff"
+      },
+      "charts": {
+        "revenueTrend": "Revenue & bookings trend",
+        "revenueAxis": "Revenue (VND)",
+        "bookingsAxis": "Bookings",
+        "bookingStatus": "Booking status distribution"
+      },
+      "rooms": {
+        "title": "Rooms overview",
+        "total": "Total rooms",
+        "available": "Available",
+        "occupied": "Occupied",
+        "maintenance": "Maintenance"
+      },
+      "bookings": {
+        "title": "Booking pipeline",
+        "pending": "Pending",
+        "confirmed": "Confirmed",
+        "checkedIn": "Checked in",
+        "checkedOut": "Checked out",
+        "cancelled": "Cancelled"
+      },
+      "financial": {
+        "title": "Financial summary",
+        "totalRevenue": "Total revenue",
+        "totalExpense": "Total expense",
+        "supplyCost": "Supply cost",
+        "netProfit": "Net profit"
+      },
+      "recentBookings": {
+        "title": "Recent bookings",
+        "empty": "No recent bookings"
+      },
+      "lowInventory": {
+        "title": "Low stock alerts",
+        "empty": "No low-stock items",
+        "itemName": "Item",
+        "quantity": "Quantity",
+        "unit": "Unit"
+      },
+      "table": {
+        "customer": "Guest",
+        "roomType": "Room type",
+        "checkIn": "Check-in",
+        "checkOut": "Check-out",
+        "amount": "Amount",
+        "status": "Status",
+        "createdAt": "Created"
+      },
+      "messages": {
+        "loadError": "Could not load dashboard data. Please try again.",
+        "retry": "Retry"
+      }
+    },
+    "users": {
+      "title": "User Management",
+      "description": "Manage system users and their roles",
+      "create": "Create User",
+      "toolbar": {
+        "refresh": "Refresh",
+        "export": "Export",
+        "create": "Add User"
+      },
+      "filters": {
+        "searchPlaceholder": "Search by name, email, phone...",
+        "rolePlaceholder": "Role",
+        "allRoles": "All roles"
+      },
+      "table": {
+        "userInfo": "User Information",
+        "name": "Name",
+        "email": "Email",
+        "phone": "Phone",
+        "role": "Role",
+        "createdAt": "Created At",
+        "updatedAt": "Updated At",
+        "actions": "Actions"
+      },
+      "actions": {
+        "view": "View details",
+        "edit": "Edit",
+        "delete": "Delete"
+      },
+      "confirm": {
+        "deleteTitle": "Are you sure you want to delete this user?",
+        "deleteOk": "Delete",
+        "deleteCancel": "Cancel"
+      },
+      "pagination": {
+        "total": "{{start}}-{{end}} of {{total}} users"
+      },
+      "messages": {
+        "deleteSuccess": "Delete user successfully",
+        "deleteError": "Delete user failed",
+        "createSuccess": "Create user successfully",
+        "createError": "Create user failed",
+        "updateSuccess": "Update user successfully",
+        "updateError": "Update user failed",
+        "noDataToExport": "No data to export",
+        "exportSuccess": "Export success"
+      },
+      "form": {
+        "createTitle": "Create User",
+        "editTitle": "Edit User",
+        "fullName": "Full name",
+        "fullNamePlaceholder": "Enter full name",
+        "fullNameRequired": "Please enter full name",
+        "email": "Email",
+        "emailPlaceholder": "Enter email address",
+        "emailRequired": "Please enter email address",
+        "emailInvalid": "Please enter a valid email address",
+        "phone": "Phone",
+        "phonePlaceholder": "Enter phone number",
+        "phoneRequired": "Please enter phone number",
+        "role": "Role",
+        "rolePlaceholder": "Select role",
+        "roleRequired": "Please select a role",
+        "password": "Password",
+        "passwordPlaceholder": "Enter password",
+        "passwordPlaceholderEdit": "Leave blank to keep current password",
+        "passwordRequired": "Please enter password",
+        "passwordMin": "Password must be at least 6 characters",
+        "submit": "Save",
+        "cancel": "Cancel"
+      },
+      "roles": {
+        "admin": "Admin",
+        "resident": "Resident",
+        "guard": "Guard",
+        "cleaner": "Cleaner",
+        "technician": "Technician"
+      },
+      "status": {
+        "active": "Active",
+        "inactive": "Inactive"
+      },
+      "stats": {
+        "total": "Total Users",
+        "admins": "Admins",
+        "staff": "Staff",
+        "customers": "Customers"
+      },
+      "detail": {
+        "title": "User Details",
+        "close": "Close",
+        "edit": "Edit",
+        "roleName": "Role Name",
+        "roleDescription": "Role Description",
+        "roleStatus": "Role Status",
+        "active": "Active",
+        "inactive": "Inactive",
+        "userId": "User ID",
+        "roleId": "Role ID",
+        "createdAt": "Created At",
+        "updatedAt": "Updated At",
+        "deletedAt": "Deleted At"
+      }
+    },
+    "hotels": {
+      "title": "Hotel Management",
+      "description": "Manage hotels, addresses, and contact information",
+      "create": "Add Hotel",
+      "table": {
+        "hotel": "Hotel",
+        "name": "Name",
+        "address": "Address",
+        "phone": "Phone",
+        "email": "Email",
+        "parking": "Parking",
+        "banner": "Banner",
+        "createdAt": "Created At",
+        "actions": "Actions"
+      },
+      "parking": {
+        "yes": "Available",
+        "no": "Not available"
+      },
+      "stats": {
+        "total": "Total Hotels",
+        "withParking": "With Parking",
+        "noParking": "No Parking"
+      },
+      "toolbar": {
+        "search": "Search hotels...",
+        "parking": "Parking",
+        "all": "All",
+        "refresh": "Refresh",
+        "export": "Export"
+      },
+      "detail": {
+        "title": "Hotel Details",
+        "basicInfo": "Basic Information",
+        "contactInfo": "Contact Information",
+        "name": "Hotel Name",
+        "address": "Address",
+        "phone": "Phone",
+        "email": "Email",
+        "parking": "Parking",
+        "banner": "Banner Image",
+        "noBanner": "No banner image",
+        "close": "Close",
+        "edit": "Edit",
+        "createdAt": "Created At",
+        "updatedAt": "Updated At",
+        "loadError": "Unable to load hotel details.",
+        "roomsSection": "Rooms",
+        "roomsEmpty": "No rooms",
+        "roomPhoto": "Photo",
+        "roomNumber": "Room",
+        "roomFloor": "Floor",
+        "roomTypeName": "Room type",
+        "roomCapacity": "Capacity",
+        "roomBeds": "Beds",
+        "roomBedsValue": "{{single}} single | {{double}} double",
+        "roomBalcony": "Balcony",
+        "roomStatus": "Status",
+        "roomStatusAvailable": "Available",
+        "roomStatusLock": "Locked",
+        "roomPricePerNight": "Price / night",
+        "itemsSection": "Hotel items & services",
+        "itemsEmpty": "No items",
+        "itemName": "Name",
+        "itemTypeCol": "Type",
+        "itemUnit": "Unit",
+        "itemSellPrice": "Sell price",
+        "itemActive": "Active",
+        "itemTypeFee": "Fee",
+        "itemTypeService": "Service",
+        "itemTypeProduct": "Product",
+        "itemTypeOther": "Other",
+        "itemStatusActive": "Yes",
+        "itemStatusInactive": "No"
+      },
+      "form": {
+        "createTitle": "Add New Hotel",
+        "editTitle": "Edit Hotel",
+        "name": "Hotel Name",
+        "namePlaceholder": "Enter hotel name",
+        "nameRequired": "Please enter hotel name",
+        "address": "Address",
+        "addressPlaceholder": "Enter hotel address",
+        "addressRequired": "Please enter hotel address",
+        "phone": "Phone Number",
+        "phonePlaceholder": "Enter phone number",
+        "phoneRequired": "Please enter phone number",
+        "email": "Email",
+        "emailPlaceholder": "Enter email address",
+        "emailRequired": "Please enter email address",
+        "emailInvalid": "Please enter a valid email address",
+        "bannerURL": "Banner Image URL",
+        "bannerURLPlaceholder": "Enter banner image URL",
+        "hasParking": "Parking Available",
+        "preview": "Preview",
+        "submit": "Save",
+        "cancel": "Cancel",
+        "creating": "Creating...",
+        "updating": "Updating..."
+      },
+      "confirm": {
+        "deleteTitle": "Are you sure you want to delete this hotel?",
+        "deleteOk": "Delete",
+        "deleteCancel": "Cancel"
+      },
+      "messages": {
+        "createSuccess": "Hotel created successfully",
+        "updateSuccess": "Hotel updated successfully",
+        "deleteSuccess": "Hotel deleted successfully",
+        "createError": "Failed to create hotel",
+        "updateError": "Failed to update hotel",
+        "deleteError": "Failed to delete hotel"
+      },
+      "pagination": {
+        "total": "{{start}}-{{end}} of {{total}} hotels"
+      }
+    },
+    "rooms": {
+      "title": "Room Management",
+      "description": "Manage hotel rooms and their status",
+      "create": "Add Room",
+      "table": {
+        "room": "Room Info",
+        "roomNumber": "Room Number",
+        "floor": "Floor",
+        "type": "Room Type",
+        "hotel": "Hotel",
+        "capacity": "Capacity",
+        "beds": "Beds",
+        "price": "Price/Night",
+        "status": "Status",
+        "balcony": "Balcony",
+        "images": "Images",
+        "createdAt": "Created At",
+        "actions": "Actions"
+      },
+      "status": {
+        "occupied": "Occupied",
+        "available": "Available",
+        "maintenance": "Maintenance",
+        "lock": "Lock"
+      },
+      "stats": {
+        "total": "Total Rooms",
+        "occupied": "Occupied",
+        "available": "Available",
+        "maintenance": "Maintenance"
+      },
+      "toolbar": {
+        "search": "Search rooms...",
+        "status": "Status",
+        "hotel": "Hotel",
+        "all": "All",
+        "refresh": "Refresh",
+        "export": "Export"
+      },
+      "detail": {
+        "title": "Room Details",
+        "view": "View Room",
+        "roomInfo": "Room Information",
+        "hotelInfo": "Hotel Information",
+        "roomType": "Room Type",
+        "description": "Description",
+        "pricePerNight": "Price per Night",
+        "address": "Address",
+        "phone": "Phone",
+        "email": "Email",
+        "parking": "Parking",
+        "yes": "Yes",
+        "no": "No",
+        "close": "Close",
+        "edit": "Edit",
+        "gallery": "Room Gallery",
+        "singleBed": "Single bed",
+        "doubleBed": "Double bed",
+        "guests": "guests",
+        "hasBalcony": "Has balcony",
+        "noBalcony": "No balcony",
+        "noImages": "No images available"
+      },
+      "confirm": {
+        "deleteTitle": "Are you sure you want to delete this room?",
+        "deleteOk": "Delete",
+        "deleteCancel": "Cancel"
+      },
+      "pagination": {
+        "total": "{{start}}-{{end}} of {{total}} rooms"
+      }
+    },
+    "roomTypes": {
+      "title": "Room Type Management",
+      "description": "Manage room types and pricing for each hotel",
+      "create": "Add Room Type",
+      "table": {
+        "name": "Room Type",
+        "description": "Description",
+        "price": "Price / Night",
+        "hotel": "Hotel",
+        "createdAt": "Created At",
+        "actions": "Actions"
+      },
+      "stats": {
+        "total": "Total Room Types",
+        "avgPrice": "Avg. Price",
+        "minPrice": "Lowest Price",
+        "maxPrice": "Highest Price"
+      },
+      "toolbar": {
+        "search": "Search room types...",
+        "hotel": "Hotel",
+        "all": "All Hotels",
+        "priceRange": "Price Range",
+        "refresh": "Refresh",
+        "export": "Export"
+      },
+      "detail": {
+        "title": "Room Type Details",
+        "basicInfo": "Basic Information",
+        "pricingInfo": "Pricing",
+        "hotelInfo": "Hotel Information",
+        "name": "Room Type Name",
+        "description": "Description",
+        "price": "Price Per Night",
+        "pricePerNightHint": "night",
+        "hotel": "Hotel",
+        "hotelAddress": "Hotel Address",
+        "hotelPhone": "Phone",
+        "hotelEmail": "Email",
+        "close": "Close",
+        "edit": "Edit",
+        "createdAt": "Created At",
+        "updatedAt": "Updated At",
+        "loadError": "Unable to load room type details.",
+        "roomsSection": "Rooms of this type",
+        "roomsEmpty": "No rooms",
+        "roomNumber": "Room",
+        "roomFloor": "Floor",
+        "roomCapacity": "Capacity",
+        "roomBeds": "Beds",
+        "roomBedsValue": "{{single}} single | {{double}} double",
+        "roomBalcony": "Balcony",
+        "roomStatus": "Status",
+        "roomStatusAvailable": "Available",
+        "roomStatusLock": "Locked"
+      },
+      "form": {
+        "createTitle": "Add New Room Type",
+        "editTitle": "Edit Room Type",
+        "name": "Room Type Name",
+        "namePlaceholder": "Enter room type name",
+        "nameRequired": "Please enter room type name",
+        "description": "Description",
+        "descriptionPlaceholder": "Enter description of the room type",
+        "descriptionRequired": "Please enter a description",
+        "pricePerNight": "Price Per Night (VND)",
+        "pricePerNightPlaceholder": "Enter price per night",
+        "pricePerNightRequired": "Please enter price per night",
+        "hotelId": "Hotel",
+        "hotelIdPlaceholder": "Select a hotel",
+        "hotelIdRequired": "Please select a hotel",
+        "submit": "Save",
+        "cancel": "Cancel",
+        "creating": "Creating...",
+        "updating": "Updating..."
+      },
+      "confirm": {
+        "deleteTitle": "Are you sure you want to delete this room type?",
+        "deleteOk": "Delete",
+        "deleteCancel": "Cancel"
+      },
+      "messages": {
+        "createSuccess": "Room type created successfully",
+        "updateSuccess": "Room type updated successfully",
+        "deleteSuccess": "Room type deleted successfully",
+        "createError": "Failed to create room type",
+        "updateError": "Failed to update room type",
+        "deleteError": "Failed to delete room type"
+      },
+      "pagination": {
+        "total": "{{start}}-{{end}} of {{total}} room types"
+      }
+    },
+    "vouchers": {
+      "title": "Voucher Management",
+      "description": "Manage discount vouchers and promotions",
+      "create": "Add Voucher",
+      "table": {
+        "voucher": "Voucher",
+        "code": "Code",
+        "name": "Name",
+        "discount": "Discount",
+        "conditions": "Conditions",
+        "validity": "Validity",
+        "hotel": "Hotel",
+        "usage": "Usage",
+        "status": "Status",
+        "appliesTo": "Applies To",
+        "createdAt": "Created At",
+        "actions": "Actions"
+      },
+      "status": {
+        "active": "Active",
+        "inactive": "Inactive",
+        "expired": "Expired"
+      },
+      "discountType": {
+        "percent": "Percentage",
+        "fixed": "Fixed Amount"
+      },
+      "appliesTo": {
+        "total": "Total Order",
+        "room": "Room Only",
+        "extra": "Extra Services"
+      },
+      "stats": {
+        "total": "Total Vouchers",
+        "active": "Active",
+        "inactive": "Inactive",
+        "expired": "Expired"
+      },
+      "toolbar": {
+        "search": "Search vouchers...",
+        "status": "Status",
+        "hotel": "Hotel",
+        "type": "Discount Type",
+        "all": "All",
+        "refresh": "Refresh",
+        "export": "Export"
+      },
+      "detail": {
+        "title": "Voucher Details",
+        "basicInfo": "Basic Information",
+        "discountInfo": "Discount Information",
+        "conditionsInfo": "Conditions",
+        "hotelInfo": "Hotel Information",
+        "usageInfo": "Usage Statistics",
+        "code": "Voucher Code",
+        "name": "Voucher Name",
+        "description": "Description",
+        "discountType": "Discount Type",
+        "discountValue": "Discount Value",
+        "maxDiscount": "Max Discount",
+        "minOrder": "Min Order Amount",
+        "startDate": "Start Date",
+        "endDate": "End Date",
+        "usageLimit": "Total Usage Limit",
+        "perUserLimit": "Per User Limit",
+        "appliesTo": "Applies To",
+        "usedCount": "Times Used",
+        "remaining": "Remaining",
+        "unlimited": "Unlimited",
+        "close": "Close",
+        "edit": "Edit",
+        "allHotels": "All Hotels (System-wide)",
+        "noLimit": "No limit",
+        "loadError": "Unable to load voucher details.",
+        "createdAt": "Created at",
+        "updatedAt": "Updated at",
+        "usageHistoryTitle": "Usage history",
+        "usageUsedAt": "Used at",
+        "usageCustomer": "Customer",
+        "usageBookingId": "Booking",
+        "usageRoom": "Room",
+        "usageBookingStatus": "Booking status",
+        "usageBookingTotal": "Total"
+      },
+      "form": {
+        "createTitle": "Create Voucher",
+        "editTitle": "Edit Voucher",
+        "hotel": "Hotel",
+        "hotelPlaceholder": "Select hotel (optional)",
+        "code": "Voucher Code",
+        "codePlaceholder": "Enter voucher code",
+        "codeRequired": "Please enter voucher code",
+        "codeMaxLength": "Voucher code must be at most 30 characters",
+        "name": "Voucher Name",
+        "namePlaceholder": "Enter voucher name",
+        "description": "Description",
+        "descriptionPlaceholder": "Enter voucher description",
+        "discountType": "Discount Type",
+        "discountTypePlaceholder": "Select discount type",
+        "discountTypeRequired": "Please select discount type",
+        "discountValue": "Discount Value",
+        "discountValuePlaceholder": "Enter discount value",
+        "discountValueRequired": "Please enter discount value",
+        "discountValuePositive": "Discount value must be greater than 0",
+        "discountPercentMax": "Percentage discount cannot be greater than 100",
+        "maxDiscount": "Maximum Discount",
+        "maxDiscountPlaceholder": "Enter maximum discount",
+        "minOrderAmount": "Minimum Order Amount",
+        "minOrderAmountPlaceholder": "Enter minimum order amount",
+        "appliesTo": "Applies To",
+        "appliesToPlaceholder": "Select apply target",
+        "appliesToRequired": "Please select apply target",
+        "dateRange": "Validity Period",
+        "dateRangeInvalid": "End date must be after start date",
+        "dateRangeEndNotBeforeNow": "End date and time must be on or after the current moment",
+        "usageLimit": "Usage Limit",
+        "usageLimitPlaceholder": "Enter usage limit",
+        "perUserLimit": "Per User Limit",
+        "perUserLimitPlaceholder": "Enter per user limit",
+        "perUserLimitInvalid": "Per user limit cannot exceed usage limit",
+        "isActive": "Active",
+        "currency": "VND",
+        "cancel": "Cancel",
+        "submit": "Save"
+      },
+      "messages": {
+        "createSuccess": "Voucher created successfully",
+        "updateSuccess": "Voucher updated successfully",
+        "saveError": "Unable to save voucher",
+        "deleteSuccess": "Voucher deleted successfully",
+        "deleteError": "Unable to delete voucher"
+      },
+      "confirm": {
+        "deleteTitle": "Are you sure you want to delete this voucher?",
+        "deleteOk": "Delete",
+        "deleteCancel": "Cancel"
+      },
+      "pagination": {
+        "total": "{{start}}-{{end}} of {{total}} vouchers"
+      },
+      "off": "OFF",
+      "maxDiscountLabel": "Max",
+      "minOrderLabel": "Min order",
+      "perUser": "per user",
+      "uses": "uses",
+      "usesLeft": "left",
+      "validPeriod": "Valid",
+      "to": "to",
+      "noExpiry": "No expiry"
+    },
+    "userManagement": "User Management",
+    "unitManagement": "Unit Management",
+    "billManagement": "Bill Management",
+    "ticketManagement": "Ticket Management",
+    "payrollManagement": "Payroll Management",
+    "systemSettings": "System Settings",
+    "leads": {
+      "title": "Leads Management",
+      "description": "Manage potential customers and their inquiries",
+      "stats": {
+        "total": "Total Leads",
+        "new": "New Leads",
+        "contacted": "Contacted",
+        "converted": "Converted"
+      },
+      "table": {
+        "name": "Name",
+        "email": "Email",
+        "unit": "Unit",
+        "status": "Status",
+        "createdAt": "Created At",
+        "actions": "Actions"
+      },
+      "status": {
+        "new": "New",
+        "contacted": "Contacted",
+        "interested": "Interested",
+        "not_interested": "Not Interested",
+        "converted": "Converted"
+      },
+      "detail": {
+        "title": "Lead Details",
+        "personalInfo": "Personal Information",
+        "fullName": "Full Name",
+        "phone": "Phone",
+        "email": "Email",
+        "status": "Status",
+        "unitInfo": "Unit Information",
+        "unitNumber": "Unit Number",
+        "building": "Building",
+        "message": "Message",
+        "timeline": "Timeline",
+        "createdAt": "Created At",
+        "updatedAt": "Updated At"
+      },
+      "edit": {
+        "title": "Edit Lead"
+      },
+      "form": {
+        "fullName": "Full Name",
+        "fullNameRequired": "Please enter full name",
+        "phone": "Phone",
+        "phoneRequired": "Please enter phone number",
+        "email": "Email",
+        "status": "Status",
+        "statusRequired": "Please select status",
+        "unitNumber": "Unit Number",
+        "message": "Message"
+      },
+      "createSuccess": "Lead created successfully",
+      "updateSuccess": "Lead updated successfully",
+      "deleteSuccess": "Lead deleted successfully",
+      "deleteConfirm": "Delete Lead",
+      "deleteConfirmContent": "Are you sure you want to delete this lead?"
+    },
+    "notifications": {
+      "title": "Notifications Management",
+      "description": "Manage system notifications and announcements",
+      "create": "Create Notification",
+      "stats": {
+        "total": "Total Notifications",
+        "draft": "Draft",
+        "scheduled": "Scheduled",
+        "sent": "Sent"
+      },
+      "table": {
+        "title": "Title",
+        "content": "Content",
+        "recipients": "Recipients",
+        "status": "Status",
+        "scheduledAt": "Scheduled At",
+        "actions": "Actions"
+      },
+      "type": {
+        "general": "General",
+        "maintenance": "Maintenance",
+        "emergency": "Emergency",
+        "event": "Event"
+      },
+      "recipientType": {
+        "all": "All Users",
+        "residents": "Residents",
+        "staff": "Staff",
+        "admins": "Administrators"
+      },
+      "status": {
+        "draft": "Draft",
+        "scheduled": "Scheduled",
+        "sent": "Sent",
+        "failed": "Failed"
+      },
+      "detail": {
+        "title": "Notification Details",
+        "content": "Content",
+        "details": "Details",
+        "recipientType": "Recipients",
+        "scheduledAt": "Scheduled At",
+        "createdAt": "Created At",
+        "updatedAt": "Updated At"
+      },
+      "create": {
+        "title": "Create Notification"
+      },
+      "edit": {
+        "title": "Edit Notification"
+      },
+      "form": {
+        "title": "Title",
+        "titleRequired": "Please enter title",
+        "content": "Content",
+        "contentRequired": "Please enter content",
+        "type": "Type",
+        "typeRequired": "Please select type",
+        "recipientType": "Recipients",
+        "recipientTypeRequired": "Please select recipients",
+        "scheduledAt": "Scheduled At"
+      },
+      "send": "Send",
+      "createSuccess": "Notification created successfully",
+      "updateSuccess": "Notification updated successfully",
+      "deleteSuccess": "Notification deleted successfully",
+      "sendSuccess": "Notification sent successfully",
+      "deleteConfirm": "Delete Notification",
+      "deleteConfirmContent": "Are you sure you want to delete this notification?",
+      "sendConfirm": "Send Notification",
+      "sendConfirmContent": "Are you sure you want to send this notification?"
+    },
+    "auditLogs": {
+      "title": "Audit Logs",
+      "description": "View system activity and user actions",
+      "export": "Export Logs",
+      "stats": {
+        "total": "Total Logs",
+        "today": "Today",
+        "thisWeek": "This Week",
+        "thisMonth": "This Month"
+      },
+      "table": {
+        "timestamp": "Timestamp",
+        "user": "User",
+        "action": "Action",
+        "resource": "Resource",
+        "details": "Details",
+        "ipAddress": "IP Address",
+        "userAgent": "User Agent"
+      },
+      "action": {
+        "create": "Create",
+        "update": "Update",
+        "delete": "Delete",
+        "login": "Login",
+        "logout": "Logout"
+      },
+      "resource": {
+        "system": "System",
+        "user": "User",
+        "unit": "Unit",
+        "bill": "Bill",
+        "ticket": "Ticket",
+        "settings": "Settings",
+        "notification": "Notification",
+        "lead": "Lead"
+      },
+      "filters": {
+        "search": "Search logs...",
+        "action": "Action",
+        "user": "User"
+      }
+    },
+    "bookings": {
+      "title": "Booking Management",
+      "description": "Manage room bookings, check-in and check-out",
+      "create": "Create Booking",
+      "table": {
+        "booking": "Booking",
+        "bookingId": "Booking ID",
+        "customer": "Customer",
+        "room": "Room",
+        "roomType": "Room Type",
+        "hotel": "Hotel",
+        "dates": "Check-in / Check-out",
+        "checkin": "Check-in",
+        "checkout": "Check-out",
+        "rentalDays": "Days",
+        "unitPrice": "Unit Price",
+        "roomAmount": "Room Amount",
+        "extraAmount": "Extra",
+        "discountAmount": "Discount",
+        "totalPrice": "Total Price",
+        "paymentAmount": "Paid Amount",
+        "remainingAmount": "Remaining",
+        "status": "Status",
+        "bookingDate": "Booking Date",
+        "createdAt": "Created At",
+        "actions": "Actions",
+        "voucher": "Voucher"
+      },
+      "status": {
+        "PENDING": "Pending",
+        "CONFIRMED": "Confirmed",
+        "CHECKED_IN": "Checked In",
+        "CHECKED_OUT": "Checked Out",
+        "CANCELLED": "Cancelled"
+      },
+      "stats": {
+        "total": "Total Bookings",
+        "pending": "Pending",
+        "confirmed": "Confirmed",
+        "cancelled": "Cancelled",
+        "totalRevenue": "Total Revenue"
+      },
+      "toolbar": {
+        "search": "Search by customer, room...",
+        "status": "Status",
+        "hotel": "Hotel",
+        "all": "All",
+        "allStatus": "All Status",
+        "allHotels": "All Hotels",
+        "refresh": "Refresh",
+        "export": "Export"
+      },
+      "detail": {
+        "title": "Booking Details",
+        "bookingInfo": "Booking Information",
+        "customerInfo": "Customer Information",
+        "roomInfo": "Room Information",
+        "pricingInfo": "Pricing Details",
+        "bookingId": "Booking ID",
+        "bookingDate": "Booking Date",
+        "status": "Status",
+        "checkin": "Check-in",
+        "checkout": "Check-out",
+        "rentalDays": "Rental Days",
+        "customerName": "Customer Name",
+        "customerEmail": "Email",
+        "customerPhone": "Phone",
+        "roomNumber": "Room Number",
+        "roomFloor": "Floor",
+        "roomType": "Room Type",
+        "hotelName": "Hotel",
+        "unitPrice": "Unit Price",
+        "roomAmount": "Room Amount",
+        "extraAmount": "Extra Amount",
+        "discountAmount": "Discount",
+        "totalPrice": "Total Price",
+        "voucher": "Voucher Applied",
+        "voucherType": "Discount Type",
+        "voucherValue": "Discount Value",
+        "voucherMinOrder": "Minimum Order",
+        "voucherMaxDiscount": "Maximum Discount",
+        "noVoucher": "No voucher",
+        "close": "Close",
+        "edit": "Edit",
+        "chargesTitle": "Booking charges (orders & services)",
+        "chargesEmpty": "No charges recorded for this booking yet.",
+        "chargesItemName": "Item",
+        "chargesItemType": "Type",
+        "chargesUnit": "Unit",
+        "chargesQuantity": "Qty",
+        "chargesUnitPrice": "Unit price",
+        "chargesAmount": "Line total",
+        "chargesChargedAt": "Charged at",
+        "chargesTotal": "Charges subtotal",
+        "chargesActions": "Actions",
+        "chargesEditQuantity": "Edit quantity",
+        "chargesDeleteCharge": "Delete",
+        "chargesEditQuantityTitle": "Update quantity",
+        "chargesDeleteConfirmTitle": "Delete this charge?",
+        "chargesDeleteConfirmDescription": "This line will be removed from the booking. Totals will be recalculated."
+      },
+      "actions": {
+        "quickConfirm": "Quick confirm",
+        "quickFlow": {
+          "pendingToConfirmed": "Confirm",
+          "pendingToCancelled": "Mark as cancelled",
+          "confirmedToCheckedIn": "Confirm check-in",
+          "confirmedToCancelled": "Mark as cancelled",
+          "checkedInToCheckedOut": "Check-out"
+        },
+        "recordPayment": "Record payment",
+        "recordPaymentTitle": "Record booking payment",
+        "confirmRecordPayment": "Confirm",
+        "remainingAmount": "Remaining amount",
+        "paymentAmountInvalid": "Please enter a valid amount",
+        "paymentAmountExceeded": "Amount cannot exceed remaining balance",
+        "addOrder": "Add order",
+        "addOrderTitle": "Add booking order",
+        "confirmAddOrder": "Save order",
+        "loadingOrderItems": "Loading orderable items...",
+        "noOrderItems": "No available items",
+        "selectOrderItemRequired": "Please select at least one item",
+        "productSupplyItemMissing": "This product hotel item is missing a linked supply item. Fix the hotel item configuration before adding it to a booking.",
+        "pending": "Pending",
+        "checkoutRequiresFullPayment": "Full payment is required before check-out (paid amount must equal total price)."
+      },
+      "form": {
+        "createTitle": "Create New Booking",
+        "editTitle": "Edit Booking",
+        "roomId": "Room",
+        "roomIdPlaceholder": "Select a room",
+        "roomIdRequired": "Please select a room",
+        "customerId": "Customer",
+        "customerIdPlaceholder": "Select a customer",
+        "customerIdRequired": "Please select a customer",
+        "dateRange": "Check-in / Check-out",
+        "dateRangePlaceholder": ["Check-in date", "Check-out date"],
+        "dateRangeRequired": "Please select check-in and check-out dates",
+        "status": "Status",
+        "statusPlaceholder": "Select status",
+        "statusRequired": "Please select a status",
+        "extraAmount": "Extra Amount (VND)",
+        "extraAmountPlaceholder": "Enter extra amount",
+        "voucherId": "Voucher",
+        "voucherIdPlaceholder": "Select a voucher (optional)",
+        "note": "Note",
+        "notePlaceholder": "Enter note (optional)",
+        "submit": "Save",
+        "cancel": "Cancel",
+        "creating": "Creating...",
+        "updating": "Updating...",
+        "hotelId": "Hotel",
+        "hotelIdPlaceholder": "Select a hotel",
+        "hotelIdRequired": "Please select a hotel"
+      },
+      "roomPicker": {
+        "title": "Select Room For New Booking",
+        "empty": "No available rooms found",
+        "bookNow": "Book Now",
+        "noUpcomingBooking": "No upcoming bookings",
+        "dateUnavailable": "Unavailable",
+        "pageInfo": "Page {{current}} / {{total}}",
+        "status": {
+          "AVAILABLE": "Available",
+          "LOCK": "Locked",
+          "MAINTENANCE": "Maintenance"
+        },
+        "summary": {
+          "total": "Total results",
+          "available": "Available",
+          "locked": "Locked",
+          "maintenance": "Maintenance"
+        },
+        "filters": {
+          "hotelPlaceholder": "Select hotel",
+          "floorPlaceholder": "Floor",
+          "capacityPlaceholder": "Capacity",
+          "bedSinglePlaceholder": "Single beds",
+          "bedDoublePlaceholder": "Double beds",
+          "checkinPlaceholder": "Check-in date",
+          "checkoutPlaceholder": "Check-out date",
+          "apply": "Apply",
+          "reset": "Reset"
+        },
+        "table": {
+          "room": "Room",
+          "roomType": "Room Type",
+          "floor": "Floor",
+          "capacity": "Capacity",
+          "bedSingle": "Single beds",
+          "bedDouble": "Double beds",
+          "status": "Status",
+          "pricePerNight": "Price / Night",
+          "upcomingBookings": "Upcoming bookings",
+          "actions": "Actions"
+        }
+      },
+      "confirm": {
+        "deleteTitle": "Are you sure you want to cancel this booking?",
+        "deleteOk": "Confirm",
+        "deleteCancel": "Cancel",
+        "quickStatusTitle": "Change booking status?",
+        "quickStatusDescription": "The booking status will be updated. This action may affect availability and reporting."
+      },
+      "messages": {
+        "createSuccess": "Booking created successfully",
+        "updateSuccess": "Booking updated successfully",
+        "deleteSuccess": "Booking cancelled successfully",
+        "createError": "Failed to create booking",
+        "updateError": "Failed to update booking",
+        "deleteError": "Failed to cancel booking",
+        "quickConfirmSuccess": "Booking confirmed successfully",
+        "quickConfirmError": "Unable to confirm booking",
+        "recordPaymentSuccess": "Payment recorded successfully",
+        "recordPaymentError": "Unable to record payment",
+        "createOrderSuccess": "Booking order recorded successfully",
+        "createOrderError": "Unable to record booking order",
+        "chargeUpdateSuccess": "Charge updated successfully",
+        "chargeUpdateError": "Unable to update charge",
+        "chargeDeleteSuccess": "Charge deleted successfully",
+        "chargeDeleteError": "Unable to delete charge"
+      },
+      "pagination": {
+        "total": "{{start}}-{{end}} of {{total}} bookings"
+      },
+      "note": "Note"
+    },
+    "reviews": {
+      "title": "Review Management",
+      "description": "Manage customer reviews and ratings",
+      "create": "Add Review",
+      "table": {
+        "reviewer": "Reviewer",
+        "rating": "Rating",
+        "comment": "Comment",
+        "room": "Room",
+        "hotel": "Hotel",
+        "bookingDate": "Stay Period",
+        "createdAt": "Review Date",
+        "actions": "Actions"
+      },
+      "rating": {
+        "star": "star",
+        "stars": "stars"
+      },
+      "stats": {
+        "total": "Total Reviews",
+        "avgRating": "Avg. Rating",
+        "fiveStar": "5 Stars",
+        "fourStar": "4 Stars",
+        "lowRating": "1-3 Stars"
+      },
+      "toolbar": {
+        "search": "Search reviews...",
+        "rating": "Rating",
+        "hotel": "Hotel",
+        "all": "All",
+        "allRatings": "All Ratings",
+        "allHotels": "All Hotels",
+        "refresh": "Refresh",
+        "export": "Export"
+      },
+      "detail": {
+        "title": "Review Details",
+        "reviewInfo": "Review Information",
+        "reviewerInfo": "Reviewer Information",
+        "bookingInfo": "Booking Information",
+        "roomInfo": "Room & Hotel",
+        "rating": "Rating",
+        "comment": "Comment",
+        "reviewDate": "Review Date",
+        "reviewerName": "Name",
+        "reviewerEmail": "Email",
+        "reviewerPhone": "Phone",
+        "bookingId": "Booking ID",
+        "stayPeriod": "Stay Period",
+        "rentalDays": "Duration",
+        "totalPrice": "Booking Total",
+        "roomNumber": "Room",
+        "roomType": "Room Type",
+        "hotelName": "Hotel",
+        "hotelAddress": "Address",
+        "close": "Close",
+        "edit": "Edit"
+      },
+      "form": {
+        "createTitle": "Add New Review",
+        "editTitle": "Edit Review",
+        "rating": "Rating",
+        "ratingPlaceholder": "Select rating",
+        "ratingRequired": "Please select a rating",
+        "comment": "Comment",
+        "commentPlaceholder": "Enter review comment",
+        "commentRequired": "Please enter a comment",
+        "bookingId": "Booking",
+        "bookingIdPlaceholder": "Select a booking",
+        "bookingIdRequired": "Please select a booking",
+        "userId": "User",
+        "userIdPlaceholder": "Select a user",
+        "userIdRequired": "Please select a user",
+        "submit": "Save",
+        "cancel": "Cancel",
+        "creating": "Creating...",
+        "updating": "Updating..."
+      },
+      "confirm": {
+        "deleteTitle": "Are you sure you want to delete this review?",
+        "deleteOk": "Delete",
+        "deleteCancel": "Cancel"
+      },
+      "messages": {
+        "createSuccess": "Review created successfully",
+        "updateSuccess": "Review updated successfully",
+        "deleteSuccess": "Review deleted successfully",
+        "createError": "Failed to create review",
+        "updateError": "Failed to update review",
+        "deleteError": "Failed to delete review"
+      },
+      "pagination": {
+        "total": "{{start}}-{{end}} of {{total}} reviews"
+      }
+    },
+    "hotelItems": {
+      "title": "Hotel Items Management",
+      "description": "Manage products and services available at each hotel",
+      "create": "Add Item",
+      "table": {
+        "item": "Item",
+        "name": "Name",
+        "itemType": "Type",
+        "unit": "Unit",
+        "costPrice": "Cost Price",
+        "sellPrice": "Sell Price",
+        "margin": "Margin",
+        "hotel": "Hotel",
+        "supplyItem": "Supply Item",
+        "category": "Category",
+        "status": "Status",
+        "createdAt": "Created At",
+        "actions": "Actions"
+      },
+      "itemType": {
+        "PRODUCT": "Product",
+        "SERVICE": "Service",
+        "FEE": "Fee"
+      },
+      "status": {
+        "active": "Active",
+        "inactive": "Inactive"
+      },
+      "stats": {
+        "total": "Total Items",
+        "products": "Products",
+        "services": "Services",
+        "fees": "Fees",
+        "active": "Active",
+        "inactive": "Inactive"
+      },
+      "toolbar": {
+        "search": "Search items...",
+        "type": "Item Type",
+        "hotel": "Hotel",
+        "status": "Status",
+        "all": "All",
+        "allTypes": "All Types",
+        "allHotels": "All Hotels",
+        "allStatus": "All Status",
+        "refresh": "Refresh",
+        "export": "Export"
+      },
+      "detail": {
+        "title": "Item Details",
+        "basicInfo": "Basic Information",
+        "pricingInfo": "Pricing",
+        "supplyInfo": "Supply Item Info",
+        "hotelInfo": "Hotel",
+        "name": "Item Name",
+        "itemType": "Type",
+        "unit": "Unit",
+        "costPrice": "Cost Price",
+        "sellPrice": "Sell Price",
+        "margin": "Profit Margin",
+        "marginNotApplicable": "N/A (no cost)",
+        "noCost": "Not set",
+        "status": "Status",
+        "supplyName": "Supply Name",
+        "supplyCategory": "Category",
+        "supplyUnit": "Unit",
+        "hotelName": "Hotel",
+        "hotelAddress": "Address",
+        "close": "Close",
+        "edit": "Edit",
+        "createdAt": "Created At"
+      },
+      "form": {
+        "createTitle": "Add New Item",
+        "editTitle": "Edit Item",
+        "name": "Item Name",
+        "namePlaceholder": "Enter item name",
+        "nameRequired": "Please enter item name",
+        "itemType": "Item Type",
+        "itemTypePlaceholder": "Select item type",
+        "itemTypeRequired": "Please select item type",
+        "unit": "Unit",
+        "unitPlaceholder": "Enter unit (e.g. Bottle, Can, Pack)",
+        "unitRequired": "Please enter unit",
+        "costPrice": "Cost Price (VND)",
+        "costPricePlaceholder": "Enter cost price",
+        "costPriceRequired": "Please enter cost price",
+        "sellPrice": "Sell Price (VND)",
+        "sellPricePlaceholder": "Enter sell price",
+        "sellPriceRequired": "Please enter sell price",
+        "hotelId": "Hotel",
+        "hotelIdPlaceholder": "Select a hotel",
+        "hotelIdRequired": "Please select a hotel",
+        "selectHotelFirst": "Select a hotel first to load linked items and choose a supply item.",
+        "overviewTitle": "Items already linked to this hotel",
+        "overviewHint": "Supply options below exclude catalog items already assigned to this hotel.",
+        "overviewEmpty": "No items linked to this hotel yet.",
+        "overviewColSupply": "Supply item",
+        "supplyItemId": "Supply catalog item",
+        "supplyItemIdPlaceholder": "Select a supply item",
+        "supplyItemIdRequired": "Please select a supply item",
+        "noSupplyLeft": "All supply items are already linked to this hotel.",
+        "isActive": "Active",
+        "submit": "Save",
+        "cancel": "Cancel",
+        "creating": "Creating...",
+        "updating": "Updating..."
+      },
+      "confirm": {
+        "deleteTitle": "Are you sure you want to delete this item?",
+        "deleteOk": "Delete",
+        "deleteCancel": "Cancel"
+      },
+      "messages": {
+        "createSuccess": "Item created successfully",
+        "updateSuccess": "Item updated successfully",
+        "deleteSuccess": "Item deleted successfully",
+        "createError": "Failed to create item",
+        "updateError": "Failed to update item",
+        "deleteError": "Failed to delete item"
+      },
+      "pagination": {
+        "total": "{{start}}-{{end}} of {{total}} items"
+      }
+    },
+    "profile": {
+      "title": "Admin profile",
+      "description": "View and update your account information",
+      "accountInfo": "Account",
+      "roleSection": "Role & access",
+      "userId": "User ID",
+      "noUser": "You are not signed in.",
+      "loadError": "Unable to load profile. Please try again."
+    }
+  }
+}

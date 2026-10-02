@@ -1,0 +1,43 @@
+{
+  "app": {
+    "name": "My Hotel",
+    "tagline": "Hệ thống Đặt phòng & Quản lý Khách sạn",
+    "errorBoundary": {
+      "title": "Đã xảy ra lỗi",
+      "description": "Có lỗi xảy ra. Vui lòng thử tải lại trang.",
+      "reload": "Tải lại trang"
+    },
+    "navbar": {
+      "currentRole": "Vai trò hiện tại",
+      "profile": "Hồ sơ",
+      "settings": "Cài đặt",
+      "help": "Trợ giúp",
+      "logout": "Đăng xuất",
+      "expandSidebar": "Mở rộng thanh menu",
+      "collapseSidebar": "Thu gọn thanh menu",
+      "fullscreen": "Toàn màn hình",
+      "exitFullscreen": "Thoát toàn màn hình"
+    },
+    "sidebar": {
+      "menu": "Menu"
+    },
+    "currentRole": "Vai trò hiện tại"
+  },
+  "theme": {
+    "light": "Sáng",
+    "dark": "Tối",
+    "toggleTheme": "Chuyển đổi giao diện"
+  },
+  "language": {
+    "english": "Tiếng Anh",
+    "vietnamese": "Tiếng Việt",
+    "changeLanguage": "Thay đổi ngôn ngữ"
+  },
+  "pages": {
+    "home": "Trang chủ",
+    "about": "Giới thiệu",
+    "contact": "Liên hệ",
+    "notFound": "Không tìm thấy trang",
+    "serverError": "Lỗi máy chủ"
+  }
+}

@@ -1,0 +1,1243 @@
+{
+  "admin": {
+    "dashboard": {
+      "title": "Bảng điều khiển Quản trị",
+      "description": "Tổng quan vận hành khách sạn và chỉ số chính",
+      "stats": {
+        "revenueToday": "Doanh thu hôm nay",
+        "revenueMonth": "Doanh thu tháng này",
+        "revenueYear": "Doanh thu năm này",
+        "growth": "Tăng trưởng so kỳ trước",
+        "bookingsTotal": "Tổng đặt phòng",
+        "bookingsToday": "Đặt phòng hôm nay",
+        "occupancyRate": "Tỷ lệ lấp đầy",
+        "customersTotal": "Khách hàng",
+        "newCustomersMonth": "Mới trong tháng",
+        "staffActive": "Nhân viên đang hoạt động",
+        "staffTotal": "Nhân viên"
+      },
+      "charts": {
+        "revenueTrend": "Xu hướng doanh thu & đặt phòng",
+        "revenueAxis": "Doanh thu (VND)",
+        "bookingsAxis": "Số lượt đặt",
+        "bookingStatus": "Phân bổ trạng thái đặt phòng"
+      },
+      "rooms": {
+        "title": "Tổng quan phòng",
+        "total": "Tổng số phòng",
+        "available": "Còn trống",
+        "occupied": "Đang ở",
+        "maintenance": "Bảo trì"
+      },
+      "bookings": {
+        "title": "Luồng đặt phòng",
+        "pending": "Chờ xác nhận",
+        "confirmed": "Đã xác nhận",
+        "checkedIn": "Đã nhận phòng",
+        "checkedOut": "Đã trả phòng",
+        "cancelled": "Đã hủy"
+      },
+      "financial": {
+        "title": "Tổng quan tài chính",
+        "totalRevenue": "Tổng doanh thu",
+        "totalExpense": "Tổng chi phí",
+        "supplyCost": "Chi phí vật tư",
+        "netProfit": "Lợi nhuận ròng"
+      },
+      "recentBookings": {
+        "title": "Đặt phòng gần đây",
+        "empty": "Chưa có đặt phòng gần đây"
+      },
+      "lowInventory": {
+        "title": "Cảnh báo tồn kho thấp",
+        "empty": "Không có mặt hàng tồn thấp",
+        "itemName": "Mặt hàng",
+        "quantity": "Số lượng",
+        "unit": "Đơn vị"
+      },
+      "table": {
+        "customer": "Khách",
+        "roomType": "Loại phòng",
+        "checkIn": "Nhận phòng",
+        "checkOut": "Trả phòng",
+        "amount": "Số tiền",
+        "status": "Trạng thái",
+        "createdAt": "Tạo lúc"
+      },
+      "messages": {
+        "loadError": "Không tải được dữ liệu bảng điều khiển. Vui lòng thử lại.",
+        "retry": "Thử lại"
+      }
+    },
+    "users": {
+      "title": "Quản lý người dùng",
+      "description": "Quản lý người dùng hệ thống và vai trò của họ",
+      "create": "Tạo người dùng",
+      "toolbar": {
+        "refresh": "Làm mới",
+        "export": "Xuất file",
+        "create": "Thêm người dùng"
+      },
+      "filters": {
+        "searchPlaceholder": "Tìm theo tên, email, số điện thoại...",
+        "rolePlaceholder": "Vai trò",
+        "allRoles": "Tất cả vai trò"
+      },
+      "table": {
+        "userInfo": "Thông tin người dùng",
+        "name": "Tên",
+        "email": "Email",
+        "phone": "Số điện thoại",
+        "role": "Vai trò",
+        "createdAt": "Ngày tạo",
+        "updatedAt": "Ngày cập nhật",
+        "actions": "Thao tác"
+      },
+      "actions": {
+        "view": "Xem chi tiết",
+        "edit": "Chỉnh sửa",
+        "delete": "Xóa"
+      },
+      "confirm": {
+        "deleteTitle": "Bạn có chắc chắn muốn xóa người dùng này?",
+        "deleteOk": "Xóa",
+        "deleteCancel": "Hủy"
+      },
+      "pagination": {
+        "total": "{{start}}-{{end}} trong {{total}} người dùng"
+      },
+      "messages": {
+        "deleteSuccess": "Xóa người dùng thành công",
+        "deleteError": "Xóa người dùng thất bại",
+        "createSuccess": "Tạo người dùng thành công",
+        "createError": "Tạo người dùng thất bại",
+        "updateSuccess": "Cập nhật người dùng thành công",
+        "updateError": "Cập nhật người dùng thất bại",
+        "noDataToExport": "Không có dữ liệu để xuất",
+        "exportSuccess": "Xuất dữ liệu thành công"
+      },
+      "form": {
+        "createTitle": "Tạo người dùng",
+        "editTitle": "Chỉnh sửa người dùng",
+        "fullName": "Họ và tên",
+        "fullNamePlaceholder": "Nhập họ và tên",
+        "fullNameRequired": "Vui lòng nhập họ và tên",
+        "email": "Email",
+        "emailPlaceholder": "Nhập địa chỉ email",
+        "emailRequired": "Vui lòng nhập địa chỉ email",
+        "emailInvalid": "Vui lòng nhập email hợp lệ",
+        "phone": "Số điện thoại",
+        "phonePlaceholder": "Nhập số điện thoại",
+        "phoneRequired": "Vui lòng nhập số điện thoại",
+        "role": "Vai trò",
+        "rolePlaceholder": "Chọn vai trò",
+        "roleRequired": "Vui lòng chọn vai trò",
+        "password": "Mật khẩu",
+        "passwordPlaceholder": "Nhập mật khẩu",
+        "passwordPlaceholderEdit": "Để trống nếu không đổi mật khẩu",
+        "passwordRequired": "Vui lòng nhập mật khẩu",
+        "passwordMin": "Mật khẩu phải có ít nhất 6 ký tự",
+        "submit": "Lưu",
+        "cancel": "Hủy"
+      },
+      "roles": {
+        "admin": "Quản trị viên",
+        "resident": "Cư dân",
+        "guard": "Bảo vệ",
+        "cleaner": "Nhân viên vệ sinh",
+        "technician": "Kỹ thuật viên"
+      },
+      "status": {
+        "active": "Hoạt động",
+        "inactive": "Không hoạt động"
+      },
+      "stats": {
+        "total": "Tổng người dùng",
+        "admins": "Quản trị viên",
+        "staff": "Nhân viên",
+        "customers": "Khách hàng"
+      },
+      "detail": {
+        "title": "Chi tiết người dùng",
+        "close": "Đóng",
+        "edit": "Chỉnh sửa",
+        "roleName": "Tên vai trò",
+        "roleDescription": "Mô tả vai trò",
+        "roleStatus": "Trạng thái vai trò",
+        "active": "Hoạt động",
+        "inactive": "Không hoạt động",
+        "userId": "Mã người dùng",
+        "roleId": "Mã vai trò",
+        "createdAt": "Ngày tạo",
+        "updatedAt": "Ngày cập nhật",
+        "deletedAt": "Ngày xóa"
+      }
+    },
+    "hotels": {
+      "title": "Quản lý Khách sạn",
+      "description": "Quản lý khách sạn, địa chỉ và thông tin liên hệ",
+      "create": "Thêm Khách sạn",
+      "table": {
+        "hotel": "Khách sạn",
+        "name": "Tên",
+        "address": "Địa chỉ",
+        "phone": "Điện thoại",
+        "email": "Email",
+        "parking": "Đỗ xe",
+        "banner": "Banner",
+        "createdAt": "Ngày tạo",
+        "actions": "Thao tác"
+      },
+      "parking": {
+        "yes": "Có",
+        "no": "Không có"
+      },
+      "stats": {
+        "total": "Tổng Khách sạn",
+        "withParking": "Có Bãi đỗ xe",
+        "noParking": "Không có Bãi đỗ xe"
+      },
+      "toolbar": {
+        "search": "Tìm kiếm khách sạn...",
+        "parking": "Bãi đỗ xe",
+        "all": "Tất cả",
+        "refresh": "Làm mới",
+        "export": "Xuất file"
+      },
+      "detail": {
+        "title": "Chi tiết Khách sạn",
+        "basicInfo": "Thông tin cơ bản",
+        "contactInfo": "Thông tin liên hệ",
+        "name": "Tên khách sạn",
+        "address": "Địa chỉ",
+        "phone": "Điện thoại",
+        "email": "Email",
+        "parking": "Bãi đỗ xe",
+        "banner": "Ảnh banner",
+        "noBanner": "Chưa có ảnh banner",
+        "close": "Đóng",
+        "edit": "Chỉnh sửa",
+        "createdAt": "Ngày tạo",
+        "updatedAt": "Ngày cập nhật",
+        "loadError": "Không tải được chi tiết khách sạn.",
+        "roomsSection": "Danh sách phòng",
+        "roomsEmpty": "Chưa có phòng",
+        "roomPhoto": "Ảnh",
+        "roomNumber": "Số phòng",
+        "roomFloor": "Tầng",
+        "roomTypeName": "Loại phòng",
+        "roomCapacity": "Sức chứa",
+        "roomBeds": "Giường",
+        "roomBedsValue": "{{single}} đơn | {{double}} đôi",
+        "roomBalcony": "Ban công",
+        "roomStatus": "Trạng thái",
+        "roomStatusAvailable": "Trống",
+        "roomStatusLock": "Khóa",
+        "roomPricePerNight": "Giá / đêm",
+        "itemsSection": "Dịch vụ & mặt hàng",
+        "itemsEmpty": "Chưa có mặt hàng",
+        "itemName": "Tên",
+        "itemTypeCol": "Loại",
+        "itemUnit": "Đơn vị",
+        "itemSellPrice": "Giá bán",
+        "itemActive": "Hoạt động",
+        "itemTypeFee": "Phí",
+        "itemTypeService": "Dịch vụ",
+        "itemTypeProduct": "Sản phẩm",
+        "itemTypeOther": "Khác",
+        "itemStatusActive": "Có",
+        "itemStatusInactive": "Không"
+      },
+      "form": {
+        "createTitle": "Thêm Khách sạn mới",
+        "editTitle": "Chỉnh sửa Khách sạn",
+        "name": "Tên Khách sạn",
+        "namePlaceholder": "Nhập tên khách sạn",
+        "nameRequired": "Vui lòng nhập tên khách sạn",
+        "address": "Địa chỉ",
+        "addressPlaceholder": "Nhập địa chỉ khách sạn",
+        "addressRequired": "Vui lòng nhập địa chỉ",
+        "phone": "Số điện thoại",
+        "phonePlaceholder": "Nhập số điện thoại",
+        "phoneRequired": "Vui lòng nhập số điện thoại",
+        "email": "Email",
+        "emailPlaceholder": "Nhập địa chỉ email",
+        "emailRequired": "Vui lòng nhập email",
+        "emailInvalid": "Vui lòng nhập email hợp lệ",
+        "bannerURL": "Đường dẫn ảnh Banner",
+        "bannerURLPlaceholder": "Nhập đường dẫn ảnh banner",
+        "hasParking": "Có Bãi đỗ xe",
+        "preview": "Xem trước",
+        "submit": "Lưu",
+        "cancel": "Hủy",
+        "creating": "Đang tạo...",
+        "updating": "Đang cập nhật..."
+      },
+      "confirm": {
+        "deleteTitle": "Bạn có chắc chắn muốn xóa khách sạn này?",
+        "deleteOk": "Xóa",
+        "deleteCancel": "Hủy"
+      },
+      "messages": {
+        "createSuccess": "Tạo khách sạn thành công",
+        "updateSuccess": "Cập nhật khách sạn thành công",
+        "deleteSuccess": "Xóa khách sạn thành công",
+        "createError": "Tạo khách sạn thất bại",
+        "updateError": "Cập nhật khách sạn thất bại",
+        "deleteError": "Xóa khách sạn thất bại"
+      },
+      "pagination": {
+        "total": "{{start}}-{{end}} trong {{total}} khách sạn"
+      }
+    },
+    "rooms": {
+      "title": "Quản lý Phòng",
+      "description": "Quản lý phòng khách sạn và trạng thái",
+      "create": "Thêm Phòng",
+      "table": {
+        "room": "Thông tin phòng",
+        "roomNumber": "Số phòng",
+        "floor": "Tầng",
+        "type": "Loại phòng",
+        "hotel": "Khách sạn",
+        "capacity": "Sức chứa",
+        "beds": "Giường",
+        "price": "Giá/Đêm",
+        "status": "Trạng thái",
+        "balcony": "Ban công",
+        "images": "Hình ảnh",
+        "createdAt": "Ngày tạo",
+        "actions": "Thao tác"
+      },
+      "status": {
+        "occupied": "Đã thuê",
+        "available": "Hoạt động",
+        "maintenance": "Bảo trì",
+        "lock": "Khóa"
+      },
+      "stats": {
+        "total": "Tổng Phòng",
+        "occupied": "Đã Thuê",
+        "available": "Hoạt động",
+        "maintenance": "Bảo Trì"
+      },
+      "toolbar": {
+        "search": "Tìm kiếm phòng...",
+        "status": "Trạng thái",
+        "hotel": "Khách sạn",
+        "all": "Tất cả",
+        "refresh": "Làm mới",
+        "export": "Xuất file"
+      },
+      "detail": {
+        "title": "Chi tiết phòng",
+        "view": "Xem phòng",
+        "roomInfo": "Thông tin phòng",
+        "hotelInfo": "Thông tin khách sạn",
+        "roomType": "Loại phòng",
+        "description": "Mô tả",
+        "pricePerNight": "Giá mỗi đêm",
+        "address": "Địa chỉ",
+        "phone": "Điện thoại",
+        "email": "Email",
+        "parking": "Bãi đỗ xe",
+        "yes": "Có",
+        "no": "Không",
+        "close": "Đóng",
+        "edit": "Chỉnh sửa",
+        "gallery": "Thư viện ảnh",
+        "singleBed": "Giường đơn",
+        "doubleBed": "Giường đôi",
+        "guests": "khách",
+        "hasBalcony": "Có ban công",
+        "noBalcony": "Không có ban công",
+        "noImages": "Chưa có hình ảnh"
+      },
+      "confirm": {
+        "deleteTitle": "Bạn có chắc chắn muốn xóa phòng này?",
+        "deleteOk": "Xóa",
+        "deleteCancel": "Hủy"
+      },
+      "pagination": {
+        "total": "{{start}}-{{end}} trong {{total}} phòng"
+      }
+    },
+    "roomTypes": {
+      "title": "Quản lý Loại phòng",
+      "description": "Quản lý loại phòng và giá cho từng khách sạn",
+      "create": "Thêm Loại phòng",
+      "table": {
+        "name": "Loại phòng",
+        "description": "Mô tả",
+        "price": "Giá / Đêm",
+        "hotel": "Khách sạn",
+        "createdAt": "Ngày tạo",
+        "actions": "Thao tác"
+      },
+      "stats": {
+        "total": "Tổng Loại phòng",
+        "avgPrice": "Giá TB",
+        "minPrice": "Giá Thấp nhất",
+        "maxPrice": "Giá Cao nhất"
+      },
+      "toolbar": {
+        "search": "Tìm kiếm loại phòng...",
+        "hotel": "Khách sạn",
+        "all": "Tất cả Khách sạn",
+        "priceRange": "Khoảng giá",
+        "refresh": "Làm mới",
+        "export": "Xuất file"
+      },
+      "detail": {
+        "title": "Chi tiết Loại phòng",
+        "basicInfo": "Thông tin cơ bản",
+        "pricingInfo": "Thông tin giá",
+        "hotelInfo": "Thông tin Khách sạn",
+        "name": "Tên Loại phòng",
+        "description": "Mô tả",
+        "price": "Giá mỗi đêm",
+        "pricePerNightHint": "đêm",
+        "hotel": "Khách sạn",
+        "hotelAddress": "Địa chỉ Khách sạn",
+        "hotelPhone": "Điện thoại",
+        "hotelEmail": "Email",
+        "close": "Đóng",
+        "edit": "Chỉnh sửa",
+        "createdAt": "Ngày tạo",
+        "updatedAt": "Ngày cập nhật",
+        "loadError": "Không tải được chi tiết loại phòng.",
+        "roomsSection": "Phòng thuộc loại này",
+        "roomsEmpty": "Chưa có phòng",
+        "roomNumber": "Số phòng",
+        "roomFloor": "Tầng",
+        "roomCapacity": "Sức chứa",
+        "roomBeds": "Giường",
+        "roomBedsValue": "{{single}} đơn | {{double}} đôi",
+        "roomBalcony": "Ban công",
+        "roomStatus": "Trạng thái",
+        "roomStatusAvailable": "Trống",
+        "roomStatusLock": "Khóa"
+      },
+      "form": {
+        "createTitle": "Thêm Loại phòng mới",
+        "editTitle": "Chỉnh sửa Loại phòng",
+        "name": "Tên Loại phòng",
+        "namePlaceholder": "Nhập tên loại phòng",
+        "nameRequired": "Vui lòng nhập tên loại phòng",
+        "description": "Mô tả",
+        "descriptionPlaceholder": "Nhập mô tả loại phòng",
+        "descriptionRequired": "Vui lòng nhập mô tả",
+        "pricePerNight": "Giá mỗi đêm (VND)",
+        "pricePerNightPlaceholder": "Nhập giá mỗi đêm",
+        "pricePerNightRequired": "Vui lòng nhập giá mỗi đêm",
+        "hotelId": "Khách sạn",
+        "hotelIdPlaceholder": "Chọn khách sạn",
+        "hotelIdRequired": "Vui lòng chọn khách sạn",
+        "submit": "Lưu",
+        "cancel": "Hủy",
+        "creating": "Đang tạo...",
+        "updating": "Đang cập nhật..."
+      },
+      "confirm": {
+        "deleteTitle": "Bạn có chắc chắn muốn xóa loại phòng này?",
+        "deleteOk": "Xóa",
+        "deleteCancel": "Hủy"
+      },
+      "messages": {
+        "createSuccess": "Tạo loại phòng thành công",
+        "updateSuccess": "Cập nhật loại phòng thành công",
+        "deleteSuccess": "Xóa loại phòng thành công",
+        "createError": "Tạo loại phòng thất bại",
+        "updateError": "Cập nhật loại phòng thất bại",
+        "deleteError": "Xóa loại phòng thất bại"
+      },
+      "pagination": {
+        "total": "{{start}}-{{end}} trong {{total}} loại phòng"
+      }
+    },
+    "vouchers": {
+      "title": "Quản lý Voucher",
+      "description": "Quản lý mã giảm giá và khuyến mãi",
+      "create": "Thêm Voucher",
+      "table": {
+        "voucher": "Voucher",
+        "code": "Mã",
+        "name": "Tên",
+        "discount": "Giảm giá",
+        "conditions": "Điều kiện",
+        "validity": "Hiệu lực",
+        "hotel": "Khách sạn",
+        "usage": "Sử dụng",
+        "status": "Trạng thái",
+        "appliesTo": "Áp dụng cho",
+        "createdAt": "Ngày tạo",
+        "actions": "Thao tác"
+      },
+      "status": {
+        "active": "Hoạt động",
+        "inactive": "Ngưng",
+        "expired": "Hết hạn"
+      },
+      "discountType": {
+        "percent": "Phần trăm",
+        "fixed": "Số tiền cố định"
+      },
+      "appliesTo": {
+        "total": "Tổng đơn",
+        "room": "Chỉ phòng",
+        "extra": "Dịch vụ phát sinh"
+      },
+      "stats": {
+        "total": "Tổng Voucher",
+        "active": "Hoạt Động",
+        "inactive": "Ngưng",
+        "expired": "Hết Hạn"
+      },
+      "toolbar": {
+        "search": "Tìm kiếm voucher...",
+        "status": "Trạng thái",
+        "hotel": "Khách sạn",
+        "type": "Loại giảm giá",
+        "all": "Tất cả",
+        "refresh": "Làm mới",
+        "export": "Xuất file"
+      },
+      "detail": {
+        "title": "Chi tiết Voucher",
+        "basicInfo": "Thông tin cơ bản",
+        "discountInfo": "Thông tin giảm giá",
+        "conditionsInfo": "Điều kiện áp dụng",
+        "hotelInfo": "Thông tin khách sạn",
+        "usageInfo": "Thống kê sử dụng",
+        "code": "Mã voucher",
+        "name": "Tên voucher",
+        "description": "Mô tả",
+        "discountType": "Loại giảm giá",
+        "discountValue": "Giá trị giảm",
+        "maxDiscount": "Giảm tối đa",
+        "minOrder": "Đơn hàng tối thiểu",
+        "startDate": "Ngày bắt đầu",
+        "endDate": "Ngày kết thúc",
+        "usageLimit": "Giới hạn sử dụng",
+        "perUserLimit": "Giới hạn mỗi người",
+        "appliesTo": "Áp dụng cho",
+        "usedCount": "Đã sử dụng",
+        "remaining": "Còn lại",
+        "unlimited": "Không giới hạn",
+        "close": "Đóng",
+        "edit": "Chỉnh sửa",
+        "allHotels": "Tất cả khách sạn",
+        "noLimit": "Không giới hạn",
+        "loadError": "Không tải được chi tiết voucher.",
+        "createdAt": "Ngày tạo",
+        "updatedAt": "Ngày cập nhật",
+        "usageHistoryTitle": "Lịch sử sử dụng",
+        "usageUsedAt": "Thời điểm dùng",
+        "usageCustomer": "Khách hàng",
+        "usageBookingId": "Đặt phòng",
+        "usageRoom": "Phòng",
+        "usageBookingStatus": "Trạng thái booking",
+        "usageBookingTotal": "Tổng tiền"
+      },
+      "form": {
+        "createTitle": "Tạo Voucher",
+        "editTitle": "Chỉnh sửa Voucher",
+        "hotel": "Khách sạn",
+        "hotelPlaceholder": "Chọn khách sạn (không bắt buộc)",
+        "code": "Mã voucher",
+        "codePlaceholder": "Nhập mã voucher",
+        "codeRequired": "Vui lòng nhập mã voucher",
+        "codeMaxLength": "Mã voucher tối đa 30 ký tự",
+        "name": "Tên voucher",
+        "namePlaceholder": "Nhập tên voucher",
+        "description": "Mô tả",
+        "descriptionPlaceholder": "Nhập mô tả voucher",
+        "discountType": "Loại giảm giá",
+        "discountTypePlaceholder": "Chọn loại giảm giá",
+        "discountTypeRequired": "Vui lòng chọn loại giảm giá",
+        "discountValue": "Giá trị giảm",
+        "discountValuePlaceholder": "Nhập giá trị giảm",
+        "discountValueRequired": "Vui lòng nhập giá trị giảm",
+        "discountValuePositive": "Giá trị giảm phải lớn hơn 0",
+        "discountPercentMax": "Giảm theo phần trăm không được vượt quá 100",
+        "maxDiscount": "Giảm tối đa",
+        "maxDiscountPlaceholder": "Nhập giảm tối đa",
+        "minOrderAmount": "Đơn tối thiểu",
+        "minOrderAmountPlaceholder": "Nhập đơn tối thiểu",
+        "appliesTo": "Áp dụng cho",
+        "appliesToPlaceholder": "Chọn phạm vi áp dụng",
+        "appliesToRequired": "Vui lòng chọn phạm vi áp dụng",
+        "dateRange": "Thời gian hiệu lực",
+        "dateRangeInvalid": "Ngày kết thúc phải sau ngày bắt đầu",
+        "dateRangeEndNotBeforeNow": "Ngày giờ kết thúc phải lớn hơn hoặc bằng thời điểm hiện tại",
+        "usageLimit": "Giới hạn sử dụng",
+        "usageLimitPlaceholder": "Nhập giới hạn sử dụng",
+        "perUserLimit": "Giới hạn mỗi người",
+        "perUserLimitPlaceholder": "Nhập giới hạn mỗi người",
+        "perUserLimitInvalid": "Giới hạn mỗi người không được lớn hơn tổng giới hạn",
+        "isActive": "Đang hoạt động",
+        "currency": "VND",
+        "cancel": "Hủy",
+        "submit": "Lưu"
+      },
+      "messages": {
+        "createSuccess": "Tạo voucher thành công",
+        "updateSuccess": "Cập nhật voucher thành công",
+        "saveError": "Không thể lưu voucher",
+        "deleteSuccess": "Xóa voucher thành công",
+        "deleteError": "Xóa voucher thất bại"
+      },
+      "confirm": {
+        "deleteTitle": "Bạn có chắc chắn muốn xóa voucher này?",
+        "deleteOk": "Xóa",
+        "deleteCancel": "Hủy"
+      },
+      "pagination": {
+        "total": "{{start}}-{{end}} trong {{total}} voucher"
+      },
+      "off": "GIẢM",
+      "maxDiscountLabel": "Tối đa",
+      "minOrderLabel": "Đơn tối thiểu",
+      "perUser": "mỗi người",
+      "uses": "lượt",
+      "usesLeft": "còn lại",
+      "validPeriod": "Hiệu lực",
+      "to": "đến",
+      "noExpiry": "Không hết hạn"
+    },
+    "userManagement": "Quản lý người dùng",
+    "unitManagement": "Quản lý căn hộ",
+    "billManagement": "Quản lý hóa đơn",
+    "ticketManagement": "Quản lý phiếu yêu cầu",
+    "payrollManagement": "Quản lý bảng lương",
+    "systemSettings": "Cài đặt hệ thống",
+    "leads": {
+      "title": "Quản lý khách hàng tiềm năng",
+      "description": "Quản lý khách hàng tiềm năng và yêu cầu của họ",
+      "stats": {
+        "total": "Tổng khách hàng",
+        "new": "Khách hàng mới",
+        "contacted": "Đã liên hệ",
+        "converted": "Đã chuyển đổi"
+      },
+      "table": {
+        "name": "Tên",
+        "email": "Email",
+        "unit": "Căn hộ",
+        "status": "Trạng thái",
+        "createdAt": "Ngày tạo",
+        "actions": "Thao tác"
+      },
+      "status": {
+        "new": "Mới",
+        "contacted": "Đã liên hệ",
+        "interested": "Quan tâm",
+        "not_interested": "Không quan tâm",
+        "converted": "Đã chuyển đổi"
+      },
+      "detail": {
+        "title": "Chi tiết khách hàng",
+        "personalInfo": "Thông tin cá nhân",
+        "fullName": "Họ và tên",
+        "phone": "Số điện thoại",
+        "email": "Email",
+        "status": "Trạng thái",
+        "unitInfo": "Thông tin căn hộ",
+        "unitNumber": "Số căn hộ",
+        "building": "Tòa nhà",
+        "message": "Tin nhắn",
+        "timeline": "Thời gian",
+        "createdAt": "Ngày tạo",
+        "updatedAt": "Ngày cập nhật"
+      },
+      "edit": {
+        "title": "Chỉnh sửa khách hàng"
+      },
+      "form": {
+        "fullName": "Họ và tên",
+        "fullNameRequired": "Vui lòng nhập họ và tên",
+        "phone": "Số điện thoại",
+        "phoneRequired": "Vui lòng nhập số điện thoại",
+        "email": "Email",
+        "status": "Trạng thái",
+        "statusRequired": "Vui lòng chọn trạng thái",
+        "unitNumber": "Số căn hộ",
+        "message": "Tin nhắn"
+      },
+      "createSuccess": "Tạo khách hàng thành công",
+      "updateSuccess": "Cập nhật khách hàng thành công",
+      "deleteSuccess": "Xóa khách hàng thành công",
+      "deleteConfirm": "Xóa khách hàng",
+      "deleteConfirmContent": "Bạn có chắc chắn muốn xóa khách hàng này?"
+    },
+    "notifications": {
+      "title": "Quản lý thông báo",
+      "description": "Quản lý thông báo hệ thống và thông báo",
+      "create": "Tạo thông báo",
+      "stats": {
+        "total": "Tổng thông báo",
+        "draft": "Bản nháp",
+        "scheduled": "Đã lên lịch",
+        "sent": "Đã gửi"
+      },
+      "table": {
+        "title": "Tiêu đề",
+        "content": "Nội dung",
+        "recipients": "Người nhận",
+        "status": "Trạng thái",
+        "scheduledAt": "Lên lịch lúc",
+        "actions": "Thao tác"
+      },
+      "type": {
+        "general": "Chung",
+        "maintenance": "Bảo trì",
+        "emergency": "Khẩn cấp",
+        "event": "Sự kiện"
+      },
+      "recipientType": {
+        "all": "Tất cả người dùng",
+        "residents": "Cư dân",
+        "staff": "Nhân viên",
+        "admins": "Quản trị viên"
+      },
+      "status": {
+        "draft": "Bản nháp",
+        "scheduled": "Đã lên lịch",
+        "sent": "Đã gửi",
+        "failed": "Thất bại"
+      },
+      "detail": {
+        "title": "Chi tiết thông báo",
+        "content": "Nội dung",
+        "details": "Chi tiết",
+        "recipientType": "Người nhận",
+        "scheduledAt": "Lên lịch lúc",
+        "createdAt": "Ngày tạo",
+        "updatedAt": "Ngày cập nhật"
+      },
+      "create": {
+        "title": "Tạo thông báo"
+      },
+      "edit": {
+        "title": "Chỉnh sửa thông báo"
+      },
+      "form": {
+        "title": "Tiêu đề",
+        "titleRequired": "Vui lòng nhập tiêu đề",
+        "content": "Nội dung",
+        "contentRequired": "Vui lòng nhập nội dung",
+        "type": "Loại",
+        "typeRequired": "Vui lòng chọn loại",
+        "recipientType": "Người nhận",
+        "recipientTypeRequired": "Vui lòng chọn người nhận",
+        "scheduledAt": "Lên lịch lúc"
+      },
+      "send": "Gửi",
+      "createSuccess": "Tạo thông báo thành công",
+      "updateSuccess": "Cập nhật thông báo thành công",
+      "deleteSuccess": "Xóa thông báo thành công",
+      "sendSuccess": "Gửi thông báo thành công",
+      "deleteConfirm": "Xóa thông báo",
+      "deleteConfirmContent": "Bạn có chắc chắn muốn xóa thông báo này?",
+      "sendConfirm": "Gửi thông báo",
+      "sendConfirmContent": "Bạn có chắc chắn muốn gửi thông báo này?"
+    },
+    "auditLogs": {
+      "title": "Nhật ký kiểm toán",
+      "description": "Xem hoạt động hệ thống và hành động người dùng",
+      "export": "Xuất nhật ký",
+      "stats": {
+        "total": "Tổng nhật ký",
+        "today": "Hôm nay",
+        "thisWeek": "Tuần này",
+        "thisMonth": "Tháng này"
+      },
+      "table": {
+        "timestamp": "Thời gian",
+        "user": "Người dùng",
+        "action": "Hành động",
+        "resource": "Tài nguyên",
+        "details": "Chi tiết",
+        "ipAddress": "Địa chỉ IP",
+        "userAgent": "User Agent"
+      },
+      "action": {
+        "create": "Tạo",
+        "update": "Cập nhật",
+        "delete": "Xóa",
+        "login": "Đăng nhập",
+        "logout": "Đăng xuất"
+      },
+      "resource": {
+        "system": "Hệ thống",
+        "user": "Người dùng",
+        "unit": "Căn hộ",
+        "bill": "Hóa đơn",
+        "ticket": "Phiếu yêu cầu",
+        "settings": "Cài đặt",
+        "notification": "Thông báo",
+        "lead": "Khách hàng tiềm năng"
+      },
+      "filters": {
+        "search": "Tìm kiếm nhật ký...",
+        "action": "Hành động",
+        "user": "Người dùng"
+      }
+    },
+    "bookings": {
+      "title": "Quản lý Đặt phòng",
+      "description": "Quản lý đặt phòng, nhận phòng và trả phòng",
+      "create": "Tạo Đặt phòng",
+      "table": {
+        "booking": "Đặt phòng",
+        "bookingId": "Mã đặt phòng",
+        "customer": "Khách hàng",
+        "room": "Phòng",
+        "roomType": "Loại phòng",
+        "hotel": "Khách sạn",
+        "dates": "Nhận / Trả phòng",
+        "checkin": "Nhận phòng",
+        "checkout": "Trả phòng",
+        "rentalDays": "Số ngày",
+        "unitPrice": "Đơn giá",
+        "roomAmount": "Tiền phòng",
+        "extraAmount": "Phụ phí",
+        "discountAmount": "Giảm giá",
+        "totalPrice": "Tổng tiền",
+        "paymentAmount": "Đã thanh toán",
+        "remainingAmount": "Còn lại",
+        "status": "Trạng thái",
+        "bookingDate": "Ngày đặt",
+        "createdAt": "Ngày tạo",
+        "actions": "Thao tác",
+        "voucher": "Voucher"
+      },
+      "status": {
+        "PENDING": "Chờ xác nhận",
+        "CONFIRMED": "Đã xác nhận",
+        "CHECKED_IN": "Đã nhận phòng",
+        "CHECKED_OUT": "Đã trả phòng",
+        "CANCELLED": "Đã hủy"
+      },
+      "stats": {
+        "total": "Tổng Đặt phòng",
+        "pending": "Chờ xác nhận",
+        "confirmed": "Đã xác nhận",
+        "cancelled": "Đã hủy",
+        "totalRevenue": "Tổng Doanh thu"
+      },
+      "toolbar": {
+        "search": "Tìm theo khách hàng, phòng...",
+        "status": "Trạng thái",
+        "hotel": "Khách sạn",
+        "all": "Tất cả",
+        "allStatus": "Tất cả trạng thái",
+        "allHotels": "Tất cả Khách sạn",
+        "refresh": "Làm mới",
+        "export": "Xuất file"
+      },
+      "detail": {
+        "title": "Chi tiết Đặt phòng",
+        "bookingInfo": "Thông tin Đặt phòng",
+        "customerInfo": "Thông tin Khách hàng",
+        "roomInfo": "Thông tin Phòng",
+        "pricingInfo": "Chi tiết Giá",
+        "bookingId": "Mã đặt phòng",
+        "bookingDate": "Ngày đặt",
+        "status": "Trạng thái",
+        "checkin": "Nhận phòng",
+        "checkout": "Trả phòng",
+        "rentalDays": "Số ngày thuê",
+        "customerName": "Tên khách hàng",
+        "customerEmail": "Email",
+        "customerPhone": "Điện thoại",
+        "roomNumber": "Số phòng",
+        "roomFloor": "Tầng",
+        "roomType": "Loại phòng",
+        "hotelName": "Khách sạn",
+        "unitPrice": "Đơn giá",
+        "roomAmount": "Tiền phòng",
+        "extraAmount": "Phụ phí",
+        "discountAmount": "Giảm giá",
+        "totalPrice": "Tổng tiền",
+        "voucher": "Voucher áp dụng",
+        "voucherType": "Loại giảm",
+        "voucherValue": "Giá trị giảm",
+        "voucherMinOrder": "Đơn tối thiểu",
+        "voucherMaxDiscount": "Giảm tối đa",
+        "noVoucher": "Không có voucher",
+        "close": "Đóng",
+        "edit": "Chỉnh sửa",
+        "chargesTitle": "Phí phát sinh (order / dịch vụ)",
+        "chargesEmpty": "Chưa có phí phát sinh cho đặt phòng này.",
+        "chargesItemName": "Món / dịch vụ",
+        "chargesItemType": "Loại",
+        "chargesUnit": "Đơn vị",
+        "chargesQuantity": "SL",
+        "chargesUnitPrice": "Đơn giá",
+        "chargesAmount": "Thành tiền",
+        "chargesChargedAt": "Thời điểm ghi nhận",
+        "chargesTotal": "Tổng phí phát sinh",
+        "chargesActions": "Thao tác",
+        "chargesEditQuantity": "Sửa số lượng",
+        "chargesDeleteCharge": "Xóa",
+        "chargesEditQuantityTitle": "Cập nhật số lượng",
+        "chargesDeleteConfirmTitle": "Xóa dòng phí này?",
+        "chargesDeleteConfirmDescription": "Dòng phí sẽ bị gỡ khỏi đặt phòng. Tổng tiền sẽ được tính lại."
+      },
+      "actions": {
+        "quickConfirm": "Xác nhận nhanh",
+        "quickFlow": {
+          "pendingToConfirmed": "Confirm",
+          "pendingToCancelled": "Đánh dấu đã hủy",
+          "confirmedToCheckedIn": "Xác nhận nhận phòng",
+          "confirmedToCancelled": "Đánh dấu đã hủy",
+          "checkedInToCheckedOut": "Trả phòng"
+        },
+        "recordPayment": "Ghi nhận thanh toán",
+        "recordPaymentTitle": "Ghi nhận thanh toán booking",
+        "confirmRecordPayment": "Xác nhận",
+        "remainingAmount": "Số tiền còn lại",
+        "paymentAmountInvalid": "Vui lòng nhập số tiền hợp lệ",
+        "paymentAmountExceeded": "Số tiền không được vượt quá công nợ còn lại",
+        "addOrder": "Thêm order",
+        "addOrderTitle": "Thêm order cho booking",
+        "confirmAddOrder": "Lưu order",
+        "loadingOrderItems": "Đang tải danh sách món...",
+        "noOrderItems": "Không có món khả dụng",
+        "selectOrderItemRequired": "Vui lòng chọn ít nhất 1 món",
+        "productSupplyItemMissing": "Mặt hàng loại sản phẩm chưa được gán vật tư kho. Vui lòng cấu hình mặt hàng khách sạn trước khi thêm vào booking.",
+        "pending": "Chờ xác nhận",
+        "checkoutRequiresFullPayment": "Cần thanh toán đủ (đã thanh toán bằng tổng tiền) mới được trả phòng."
+      },
+      "form": {
+        "createTitle": "Tạo Đặt phòng mới",
+        "editTitle": "Chỉnh sửa Đặt phòng",
+        "roomId": "Phòng",
+        "roomIdPlaceholder": "Chọn phòng",
+        "roomIdRequired": "Vui lòng chọn phòng",
+        "customerId": "Khách hàng",
+        "customerIdPlaceholder": "Chọn khách hàng",
+        "customerIdRequired": "Vui lòng chọn khách hàng",
+        "dateRange": "Nhận phòng / Trả phòng",
+        "dateRangePlaceholder": ["Ngày nhận phòng", "Ngày trả phòng"],
+        "dateRangeRequired": "Vui lòng chọn ngày nhận và trả phòng",
+        "status": "Trạng thái",
+        "statusPlaceholder": "Chọn trạng thái",
+        "statusRequired": "Vui lòng chọn trạng thái",
+        "extraAmount": "Phụ phí (VND)",
+        "extraAmountPlaceholder": "Nhập phụ phí",
+        "voucherId": "Voucher",
+        "voucherIdPlaceholder": "Chọn voucher (tùy chọn)",
+        "note": "Ghi chú",
+        "notePlaceholder": "Nhập ghi chú (tùy chọn)",
+        "submit": "Lưu",
+        "cancel": "Hủy",
+        "creating": "Đang tạo...",
+        "updating": "Đang cập nhật...",
+        "hotelId": "Khách sạn",
+        "hotelIdPlaceholder": "Chọn khách sạn",
+        "hotelIdRequired": "Vui lòng chọn khách sạn"
+      },
+      "roomPicker": {
+        "title": "Chọn Phòng Để Tạo Booking",
+        "empty": "Không tìm thấy phòng phù hợp",
+        "bookNow": "Đặt Ngay",
+        "noUpcomingBooking": "Không có lịch đặt sắp tới",
+        "dateUnavailable": "Không xác định",
+        "pageInfo": "Trang {{current}} / {{total}}",
+        "status": {
+          "AVAILABLE": "Sẵn sàng",
+          "LOCK": "Đang khóa",
+          "MAINTENANCE": "Bảo trì"
+        },
+        "summary": {
+          "total": "Tổng kết quả",
+          "available": "Sẵn sàng",
+          "locked": "Đang khóa",
+          "maintenance": "Bảo trì"
+        },
+        "filters": {
+          "hotelPlaceholder": "Chọn khách sạn",
+          "floorPlaceholder": "Tầng",
+          "capacityPlaceholder": "Sức chứa",
+          "bedSinglePlaceholder": "Giường đơn",
+          "bedDoublePlaceholder": "Giường đôi",
+          "checkinPlaceholder": "Ngày nhận phòng",
+          "checkoutPlaceholder": "Ngày trả phòng",
+          "apply": "Áp dụng",
+          "reset": "Đặt lại"
+        },
+        "table": {
+          "room": "Phòng",
+          "roomType": "Loại phòng",
+          "floor": "Tầng",
+          "capacity": "Sức chứa",
+          "bedSingle": "Giường đơn",
+          "bedDouble": "Giường đôi",
+          "status": "Trạng thái",
+          "pricePerNight": "Giá / Đêm",
+          "upcomingBookings": "Lịch đặt sắp tới",
+          "actions": "Thao tác"
+        }
+      },
+      "confirm": {
+        "deleteTitle": "Bạn có chắc chắn muốn hủy đặt phòng này?",
+        "deleteOk": "Xác nhận",
+        "deleteCancel": "Hủy",
+        "quickStatusTitle": "Đổi trạng thái đặt phòng?",
+        "quickStatusDescription": "Trạng thái đặt phòng sẽ được cập nhật. Thao tác này có thể ảnh hưởng tới lịch phòng và báo cáo."
+      },
+      "messages": {
+        "createSuccess": "Tạo đặt phòng thành công",
+        "updateSuccess": "Cập nhật đặt phòng thành công",
+        "deleteSuccess": "Hủy đặt phòng thành công",
+        "createError": "Tạo đặt phòng thất bại",
+        "updateError": "Cập nhật đặt phòng thất bại",
+        "deleteError": "Hủy đặt phòng thất bại",
+        "quickConfirmSuccess": "Xác nhận booking thành công",
+        "quickConfirmError": "Không thể xác nhận booking",
+        "recordPaymentSuccess": "Ghi nhận thanh toán thành công",
+        "recordPaymentError": "Không thể ghi nhận thanh toán",
+        "createOrderSuccess": "Ghi nhận order thành công",
+        "createOrderError": "Không thể ghi nhận order",
+        "chargeUpdateSuccess": "Đã cập nhật phí phát sinh",
+        "chargeUpdateError": "Không thể cập nhật phí phát sinh",
+        "chargeDeleteSuccess": "Đã xóa phí phát sinh",
+        "chargeDeleteError": "Không thể xóa phí phát sinh"
+      },
+      "pagination": {
+        "total": "{{start}}-{{end}} trong {{total}} đặt phòng"
+      }
+    },
+    "reviews": {
+      "title": "Quản lý Đánh giá",
+      "description": "Quản lý đánh giá và xếp hạng từ khách hàng",
+      "create": "Thêm Đánh giá",
+      "table": {
+        "reviewer": "Người đánh giá",
+        "rating": "Xếp hạng",
+        "comment": "Nhận xét",
+        "room": "Phòng",
+        "hotel": "Khách sạn",
+        "bookingDate": "Thời gian lưu trú",
+        "createdAt": "Ngày đánh giá",
+        "actions": "Thao tác"
+      },
+      "rating": {
+        "star": "sao",
+        "stars": "sao"
+      },
+      "stats": {
+        "total": "Tổng Đánh giá",
+        "avgRating": "Đánh giá TB",
+        "fiveStar": "5 Sao",
+        "fourStar": "4 Sao",
+        "lowRating": "1-3 Sao"
+      },
+      "toolbar": {
+        "search": "Tìm kiếm đánh giá...",
+        "rating": "Xếp hạng",
+        "hotel": "Khách sạn",
+        "all": "Tất cả",
+        "allRatings": "Tất cả xếp hạng",
+        "allHotels": "Tất cả Khách sạn",
+        "refresh": "Làm mới",
+        "export": "Xuất file"
+      },
+      "detail": {
+        "title": "Chi tiết Đánh giá",
+        "reviewInfo": "Thông tin Đánh giá",
+        "reviewerInfo": "Thông tin Người đánh giá",
+        "bookingInfo": "Thông tin Đặt phòng",
+        "roomInfo": "Phòng & Khách sạn",
+        "rating": "Xếp hạng",
+        "comment": "Nhận xét",
+        "reviewDate": "Ngày đánh giá",
+        "reviewerName": "Họ tên",
+        "reviewerEmail": "Email",
+        "reviewerPhone": "Điện thoại",
+        "bookingId": "Mã đặt phòng",
+        "stayPeriod": "Thời gian lưu trú",
+        "rentalDays": "Thời lượng",
+        "totalPrice": "Tổng đặt phòng",
+        "roomNumber": "Phòng",
+        "roomType": "Loại phòng",
+        "hotelName": "Khách sạn",
+        "hotelAddress": "Địa chỉ",
+        "close": "Đóng",
+        "edit": "Chỉnh sửa"
+      },
+      "form": {
+        "createTitle": "Thêm Đánh giá mới",
+        "editTitle": "Chỉnh sửa Đánh giá",
+        "rating": "Xếp hạng",
+        "ratingPlaceholder": "Chọn xếp hạng",
+        "ratingRequired": "Vui lòng chọn xếp hạng",
+        "comment": "Nhận xét",
+        "commentPlaceholder": "Nhập nhận xét",
+        "commentRequired": "Vui lòng nhập nhận xét",
+        "bookingId": "Đặt phòng",
+        "bookingIdPlaceholder": "Chọn đặt phòng",
+        "bookingIdRequired": "Vui lòng chọn đặt phòng",
+        "userId": "Người dùng",
+        "userIdPlaceholder": "Chọn người dùng",
+        "userIdRequired": "Vui lòng chọn người dùng",
+        "submit": "Lưu",
+        "cancel": "Hủy",
+        "creating": "Đang tạo...",
+        "updating": "Đang cập nhật..."
+      },
+      "confirm": {
+        "deleteTitle": "Bạn có chắc chắn muốn xóa đánh giá này?",
+        "deleteOk": "Xóa",
+        "deleteCancel": "Hủy"
+      },
+      "messages": {
+        "createSuccess": "Tạo đánh giá thành công",
+        "updateSuccess": "Cập nhật đánh giá thành công",
+        "deleteSuccess": "Xóa đánh giá thành công",
+        "createError": "Tạo đánh giá thất bại",
+        "updateError": "Cập nhật đánh giá thất bại",
+        "deleteError": "Xóa đánh giá thất bại"
+      },
+      "pagination": {
+        "total": "{{start}}-{{end}} trong {{total}} đánh giá"
+      }
+    },
+    "hotelItems": {
+      "title": "Quản lý Sản phẩm & Dịch vụ",
+      "description": "Quản lý sản phẩm và dịch vụ tại từng khách sạn",
+      "create": "Thêm Sản phẩm",
+      "table": {
+        "item": "Sản phẩm",
+        "name": "Tên",
+        "itemType": "Loại",
+        "unit": "Đơn vị",
+        "costPrice": "Giá gốc",
+        "sellPrice": "Giá bán",
+        "margin": "Lợi nhuận",
+        "hotel": "Khách sạn",
+        "supplyItem": "Nguyên liệu",
+        "category": "Danh mục",
+        "status": "Trạng thái",
+        "createdAt": "Ngày tạo",
+        "actions": "Thao tác"
+      },
+      "itemType": {
+        "PRODUCT": "Sản phẩm",
+        "SERVICE": "Dịch vụ",
+        "FEE": "Phí"
+      },
+      "status": {
+        "active": "Hoạt động",
+        "inactive": "Ngừng bán"
+      },
+      "stats": {
+        "total": "Tổng Sản phẩm",
+        "products": "Sản phẩm",
+        "services": "Dịch vụ",
+        "fees": "Phí",
+        "active": "Hoạt động",
+        "inactive": "Ngừng bán"
+      },
+      "toolbar": {
+        "search": "Tìm kiếm sản phẩm...",
+        "type": "Loại",
+        "hotel": "Khách sạn",
+        "status": "Trạng thái",
+        "all": "Tất cả",
+        "allTypes": "Tất cả loại",
+        "allHotels": "Tất cả Khách sạn",
+        "allStatus": "Tất cả trạng thái",
+        "refresh": "Làm mới",
+        "export": "Xuất file"
+      },
+      "detail": {
+        "title": "Chi tiết Sản phẩm",
+        "basicInfo": "Thông tin cơ bản",
+        "pricingInfo": "Thông tin giá",
+        "supplyInfo": "Thông tin Nguyên liệu",
+        "hotelInfo": "Khách sạn",
+        "name": "Tên sản phẩm",
+        "itemType": "Loại",
+        "unit": "Đơn vị",
+        "costPrice": "Giá gốc",
+        "sellPrice": "Giá bán",
+        "margin": "Lợi nhuận",
+        "marginNotApplicable": "Không áp dụng (chưa có giá gốc)",
+        "noCost": "Chưa nhập",
+        "status": "Trạng thái",
+        "supplyName": "Tên nguyên liệu",
+        "supplyCategory": "Danh mục",
+        "supplyUnit": "Đơn vị",
+        "hotelName": "Khách sạn",
+        "hotelAddress": "Địa chỉ",
+        "close": "Đóng",
+        "edit": "Chỉnh sửa",
+        "createdAt": "Ngày tạo"
+      },
+      "form": {
+        "createTitle": "Thêm Sản phẩm mới",
+        "editTitle": "Chỉnh sửa Sản phẩm",
+        "name": "Tên sản phẩm",
+        "namePlaceholder": "Nhập tên sản phẩm",
+        "nameRequired": "Vui lòng nhập tên sản phẩm",
+        "itemType": "Loại sản phẩm",
+        "itemTypePlaceholder": "Chọn loại sản phẩm",
+        "itemTypeRequired": "Vui lòng chọn loại",
+        "unit": "Đơn vị",
+        "unitPlaceholder": "Nhập đơn vị (VD: Chai, Lon, Gói)",
+        "unitRequired": "Vui lòng nhập đơn vị",
+        "costPrice": "Giá gốc (VND)",
+        "costPricePlaceholder": "Nhập giá gốc",
+        "costPriceRequired": "Vui lòng nhập giá gốc",
+        "sellPrice": "Giá bán (VND)",
+        "sellPricePlaceholder": "Nhập giá bán",
+        "sellPriceRequired": "Vui lòng nhập giá bán",
+        "hotelId": "Khách sạn",
+        "hotelIdPlaceholder": "Chọn khách sạn",
+        "hotelIdRequired": "Vui lòng chọn khách sạn",
+        "selectHotelFirst": "Chọn khách sạn trước để xem các mặt hàng đã gán và chọn nguyên liệu kho.",
+        "overviewTitle": "Mặt hàng đã gán với khách sạn này",
+        "overviewHint": "Danh sách chọn nguyên liệu bên dưới đã loại các mục đã gán cho khách sạn này.",
+        "overviewEmpty": "Chưa có mặt hàng nào gán cho khách sạn này.",
+        "overviewColSupply": "Nguyên liệu kho",
+        "supplyItemId": "Mục trong danh mục kho",
+        "supplyItemIdPlaceholder": "Chọn nguyên liệu kho",
+        "supplyItemIdRequired": "Vui lòng chọn nguyên liệu kho",
+        "noSupplyLeft": "Tất cả nguyên liệu kho đã được gán cho khách sạn này.",
+        "isActive": "Đang hoạt động",
+        "submit": "Lưu",
+        "cancel": "Hủy",
+        "creating": "Đang tạo...",
+        "updating": "Đang cập nhật..."
+      },
+      "confirm": {
+        "deleteTitle": "Bạn có chắc chắn muốn xóa sản phẩm này?",
+        "deleteOk": "Xóa",
+        "deleteCancel": "Hủy"
+      },
+      "messages": {
+        "createSuccess": "Tạo sản phẩm thành công",
+        "updateSuccess": "Cập nhật sản phẩm thành công",
+        "deleteSuccess": "Xóa sản phẩm thành công",
+        "createError": "Tạo sản phẩm thất bại",
+        "updateError": "Cập nhật sản phẩm thất bại",
+        "deleteError": "Xóa sản phẩm thất bại"
+      },
+      "pagination": {
+        "total": "{{start}}-{{end}} trong {{total}} sản phẩm"
+      }
+    },
+    "profile": {
+      "title": "Hồ sơ quản trị",
+      "description": "Xem và cập nhật thông tin tài khoản của bạn",
+      "accountInfo": "Tài khoản",
+      "roleSection": "Vai trò & quyền",
+      "userId": "Mã người dùng",
+      "noUser": "Bạn chưa đăng nhập.",
+      "loadError": "Không tải được hồ sơ. Vui lòng thử lại."
+    }
+  }
+}

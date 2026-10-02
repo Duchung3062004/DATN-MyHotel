@@ -1,0 +1,12 @@
+{
+  "toast": {
+    "roomTaken": "Phòng đã được đặt",
+    "roomNumberTaken": "Số phòng đã tồn tại",
+    "createRoomSuccess": "Tạo phòng thành công",
+    "updateRoomSuccess": "Cập nhật phòng thành công",
+    "deleteRoomSuccess": "Xóa phòng thành công",
+    "createRoomError": "Tạo phòng thất bại",
+    "updateRoomError": "Cập nhật phòng thất bại",
+    "deleteRoomError": "Xóa phòng thất bại"
+  }
+}

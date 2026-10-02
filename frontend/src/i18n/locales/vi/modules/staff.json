@@ -1,0 +1,17 @@
+{
+  "staff": {
+    "dashboard": {
+      "title": "Bảng điều khiển",
+      "todayBookings": "Đặt phòng hôm nay",
+      "checkIns": "Nhận phòng hôm nay",
+      "checkOuts": "Trả phòng hôm nay",
+      "todayRevenue": "Doanh thu hôm nay",
+      "roomsToClean": "Phòng cần dọn",
+      "revenueTrend": "Xu hướng doanh thu",
+      "roomStatus": "Trạng thái phòng",
+      "todayTasks": "Công việc hôm nay",
+      "recentBookings": "Đặt phòng gần đây",
+      "viewAll": "Xem tất cả"
+    }
+  }
+}

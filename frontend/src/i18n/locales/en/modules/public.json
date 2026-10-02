@@ -1,0 +1,640 @@
+{
+  "public": {
+    "home": {
+      "title": "Home",
+      "description": "Hotel Booking & Management",
+      "checkIn": "Check-in",
+      "checkOut": "Check-out",
+      "guests": "Guests"
+    },
+    "hotels": {
+      "title": "Hotels",
+      "filterByLocation": "Filter by Location",
+      "allLocations": "All Locations",
+      "priceRange": "Price Range",
+      "pricePerNight": "per night",
+      "starRating": "Star Rating",
+      "facilities": "Facilities",
+      "parking": "Parking",
+      "wifi": "WiFi",
+      "pool": "Pool",
+      "gym": "Gym",
+      "sortBy": "Sort by",
+      "sortPrice": "Price: Low to High",
+      "sortPriceDesc": "Price: High to Low",
+      "sortRating": "Rating",
+      "sortPopularity": "Popularity",
+      "gridView": "Grid View",
+      "listView": "List View",
+      "noHotels": "No hotels found",
+      "resetFilters": "Reset Filters",
+      "applyFilters": "Apply Filters"
+    },
+    "hotelDetail": {
+      "overview": "Overview",
+      "rooms": "Rooms",
+      "reviews": "Reviews",
+      "location": "Location",
+      "facilities": "Facilities",
+      "checkInTime": "Check-in Time",
+      "checkOutTime": "Check-out Time",
+      "policies": "Hotel Policies",
+      "bookNow": "Book Now",
+      "shareHotel": "Share Hotel",
+      "addToFavorites": "Add to Favorites",
+      "capacity": "Capacity",
+      "beds": "Beds",
+      "amenities": "Amenities",
+      "startingFrom": "Starting from",
+      "perNight": "per night",
+      "selectRoom": "Select Room",
+      "averageRating": "Average Rating",
+      "basedOnReviews": "Based on {{count}} reviews",
+      "seeAllReviews": "See All Reviews",
+      "similarHotels": "Similar Hotels",
+      "directions": "Get Directions"
+    },
+    "search": {
+      "title": "Search Results",
+      "description": "Find your perfect stay",
+      "location": "Location",
+      "noResults": "No results found. Try adjusting your filters."
+    },
+    "about": {
+      "title": "About Us",
+      "description": "Learn more about My Hotel - Your trusted hotel booking partner",
+      "hero": {
+        "badge": "Trusted by 100,000+ customers",
+        "title": "Your Journey Begins With Us",
+        "subtitle": "We connect travelers with exceptional accommodations, creating memorable experiences since 2015",
+        "location": "Location",
+        "hotline": "Hotline",
+        "support": "Support",
+        "watchVideo": "Watch introduction video",
+        "rating": "Average Rating",
+        "happyCustomers": "Happy Customers",
+        "recentBookings": "Recent bookings",
+        "yearsExp": "Years Experience",
+        "supportTime": "Support"
+      },
+      "stats": {
+        "hotels": "Partner Hotels",
+        "customers": "Happy Customers",
+        "cities": "Cities Covered",
+        "rating": "Average Rating"
+      },
+      "story": {
+        "badge": "Our Story",
+        "title": "Building Trust Through Excellence",
+        "paragraph1": "Founded in 2015, My Hotel started with a simple vision: to make hotel booking effortless and trustworthy. What began as a small startup has grown into one of Vietnam's most trusted hospitality platforms.",
+        "paragraph2": "Today, we partner with over 500 hotels across 50+ cities, serving more than 100,000 satisfied customers. Our commitment to quality and transparency remains at the heart of everything we do.",
+        "point1": "Verified Hotels Only",
+        "point2": "Best Price Guarantee",
+        "point3": "24/7 Customer Support",
+        "cardTitle": "Excellence Award 2024",
+        "cardSubtitle": "Best Hotel Booking Platform",
+        "yearsExperience": "Years Experience"
+      },
+      "mission": {
+        "badge": "Mission & Vision",
+        "title": "Our Purpose & Direction",
+        "vision": {
+          "title": "Our Vision",
+          "description": "To become the leading hotel booking platform in Southeast Asia, where every traveler finds their perfect stay with confidence and ease."
+        },
+        "missionCard": {
+          "title": "Our Mission",
+          "description": "Simplify hotel booking by connecting travelers with verified, quality accommodations while providing transparent pricing and exceptional customer service."
+        }
+      },
+      "timeline": {
+        "badge": "Our Journey",
+        "title": "Milestones We've Achieved",
+        "subtitle": "From a small startup to a trusted platform serving thousands of customers",
+        "founding": {
+          "title": "My Hotel Launch",
+          "description": "Started our journey with 50 partner hotels in Ho Chi Minh City"
+        },
+        "expansion": {
+          "title": "Nationwide Expansion",
+          "description": "Expanded to 20 major cities with over 200 hotel partners"
+        },
+        "award": {
+          "title": "Best Platform Award",
+          "description": "Recognized as the best hotel booking platform in Vietnam"
+        },
+        "innovation": {
+          "title": "AI & Personalization",
+          "description": "Launched AI-powered recommendations and personalized experiences"
+        },
+        "milestone": {
+          "title": "100,000+ Customers",
+          "description": "Reached our milestone of serving over 100,000 happy customers"
+        }
+      },
+      "values": {
+        "badge": "Our Values",
+        "title": "What We Stand For",
+        "subtitle": "Our core values guide every decision we make and every service we provide",
+        "trust": {
+          "title": "Trust & Security",
+          "description": "Your safety and privacy are our top priorities. We ensure secure transactions and verified accommodations."
+        },
+        "quality": {
+          "title": "Quality First",
+          "description": "We carefully select our partner hotels to ensure you always get the best experience possible."
+        },
+        "transparency": {
+          "title": "Full Transparency",
+          "description": "No hidden fees, no surprises. What you see is exactly what you pay for."
+        },
+        "support": {
+          "title": "Always Here For You",
+          "description": "Our dedicated support team is available 24/7 to assist with any questions or concerns."
+        }
+      },
+      "features": {
+        "verified": "Verified Hotels",
+        "secure": "Secure Booking",
+        "fast": "Instant Confirmation",
+        "bestPrice": "Best Price"
+      },
+      "team": {
+        "badge": "Our Team",
+        "title": "Meet The Leaders",
+        "subtitle": "Passionate professionals dedicated to making your travel experience exceptional",
+        "ceo": "CEO & Founder",
+        "coo": "Chief Operations Officer",
+        "cto": "Chief Technology Officer",
+        "ceoQuote": "We believe every journey should start with peace of mind",
+        "cooQuote": "Excellence is not a destination, it's a continuous journey",
+        "ctoQuote": "Technology should simplify life, not complicate it"
+      },
+      "gallery": {
+        "badge": "Gallery",
+        "title": "Discover Our Partner Hotels",
+        "subtitle": "A glimpse of the exceptional accommodations waiting for you"
+      },
+      "cta": {
+        "title": "Ready to Start Your Journey?",
+        "subtitle": "Join thousands of satisfied travelers who trust My Hotel for their accommodations",
+        "exploreRooms": "Explore Rooms",
+        "contactUs": "Contact Us"
+      }
+    },
+    "contactPage": {
+      "title": "Contact Us",
+      "description": "Get in touch with our team - We're here to help",
+      "hero": {
+        "badge": "24/7 Support Available",
+        "title": "We'd Love To Hear From You",
+        "subtitle": "Have questions? Our friendly team is here to help you find the perfect accommodation",
+        "support247": "24/7 Support",
+        "fastResponse": "Fast Response",
+        "nationwide": "Nationwide Coverage"
+      },
+      "info": {
+        "phone": {
+          "title": "Phone",
+          "description": "Available 24/7 for urgent matters"
+        },
+        "email": {
+          "title": "Email",
+          "description": "We respond within 24 hours"
+        },
+        "address": {
+          "title": "Address",
+          "description": "Visit our office"
+        },
+        "hours": {
+          "title": "Office Hours",
+          "content": "Mon - Fri: 8:00 - 18:00",
+          "description": "Weekend by appointment"
+        }
+      },
+      "form": {
+        "title": "Send a Message",
+        "subtitle": "We'll get back to you as soon as possible",
+        "name": "Full Name",
+        "namePlaceholder": "Enter your full name",
+        "nameRequired": "Please enter your name",
+        "phone": "Phone Number",
+        "phonePlaceholder": "Enter your phone number",
+        "phoneRequired": "Please enter your phone number",
+        "email": "Email Address",
+        "emailPlaceholder": "Enter your email address",
+        "emailRequired": "Please enter your email",
+        "emailInvalid": "Please enter a valid email",
+        "subject": "Subject",
+        "subjectPlaceholder": "What is this about?",
+        "message": "Message",
+        "messagePlaceholder": "Tell us how we can help you...",
+        "messageRequired": "Please enter your message",
+        "submit": "Send Message"
+      },
+      "successMessage": "Thank you! Your message has been sent. We'll get back to you soon.",
+      "map": {
+        "title": "Our Office"
+      },
+      "social": {
+        "title": "Connect With Us",
+        "subtitle": "Follow us on social media for the latest updates and offers"
+      },
+      "stats": {
+        "responseTime": "Response Time",
+        "availability": "Availability",
+        "satisfaction": "Satisfaction"
+      },
+      "faq": {
+        "badge": "FAQ",
+        "title": "Frequently Asked Questions",
+        "subtitle": "Find quick answers to common questions",
+        "q1": "How do I make a reservation?",
+        "a1": "You can easily book a room by browsing our available rooms, selecting your dates, and completing the booking form. Instant confirmation will be sent to your email.",
+        "q2": "What is your cancellation policy?",
+        "a2": "Free cancellation is available up to 24 hours before check-in for most bookings. Please check the specific terms for each hotel as policies may vary.",
+        "q3": "How can I modify my booking?",
+        "a3": "You can modify your booking by contacting our support team via phone or email. We'll help you make changes subject to availability.",
+        "q4": "Is my payment secure?",
+        "a4": "Yes, we use industry-standard SSL encryption and partner with trusted payment providers to ensure your financial information is always protected."
+      },
+      "cta": {
+        "title": "Need Immediate Assistance?",
+        "subtitle": "Our support team is standing by to help you",
+        "callNow": "Call Now",
+        "sendEmail": "Send Email"
+      }
+    },
+    "hero": {
+      "title": "Welcome to My Hotel",
+      "find_room": "Find Hotel Room",
+      "perfect": "perfect",
+      "description": "Discover the best hotels with reasonable prices, professional services, and memorable experiences.",
+      "check_in": "Check In",
+      "check_out": "Check Out",
+      "guests": "Guests",
+      "search": "Search",
+
+      "explore": "Explore Rooms",
+      "contact": "Contact Us",
+
+      "partners": "Partners",
+      "satisfied": "Satisfied",
+      "average": "Average",
+      "support": "Support",
+
+      "outstanding_service": "Outstanding Service",
+      "wifi_free": "WiFi Free",
+      "wifi_description": "High-speed internet connection",
+      "swimming_pool": "Swimming Pool",
+      "swimming_pool_description": "Modern outdoor swimming pool",
+      "parking_free": "Parking Free",
+      "parking_description": "Safe and secure parking",
+      "restaurant": "Restaurant",
+      "restaurant_description": "Diverse dining options",
+      "security": "Security",
+      "security_description": "Absolute security"
+    },
+    "carousel": {
+      "outstanding_rooms": "Outstanding Rooms",
+      "description": "Discover the best rooms with reasonable prices, professional services, and memorable experiences.",
+      "book_now": "Book Now",
+      "detail": "Detail"
+    },
+    "policy": {
+      "trustedCompliant": "Trusted & Compliant",
+      "complianceDescription": "We maintain the highest standards of security and compliance to protect your data and ensure reliable service."
+    },
+    "contact": {
+      "officeHours": "Office Hours",
+      "form": {
+        "title": "Send us a Message",
+        "subtitle": "Have a question or need assistance? We'd love to hear from you.",
+        "submit": "Send Message"
+      }
+    }
+  },
+  "unit": {
+    "title": "Rooms",
+    "description": "Explore available rooms and details",
+    "rooms": "Rooms",
+    "building": "Hotel",
+    "noUnits": "No rooms found",
+    "noUnitsDesc": "We could not find rooms that match your criteria.",
+    "tryDifferentSearch": "Try adjusting your filters or browse all available rooms.",
+    "status": {
+      "available": "Available",
+      "occupied": "Occupied",
+      "maintenance": "Maintenance"
+    },
+    "filters": {
+      "refineSearch": "Refine Search",
+      "clearFilters": "Clear Filters",
+      "apply": "Apply Filters",
+      "reset": "Reset Filters",
+      "roomNumber": "Room Number",
+      "roomNumberPlaceholder": "e.g. 101",
+      "floor": "Floor",
+      "floorPlaceholder": "e.g. 3",
+      "capacity": "Capacity",
+      "capacityPlaceholder": "Guests",
+      "bedSingle": "Single Beds",
+      "bedSinglePlaceholder": "Number of single beds",
+      "bedDouble": "Double Beds",
+      "bedDoublePlaceholder": "Number of double beds",
+      "hasBalcony": "Balcony",
+      "hasBalconyPlaceholder": "Select option",
+      "status": "Status",
+      "statusPlaceholder": "Select status"
+    },
+    "features": {
+      "bedSingle": "Single beds",
+      "bedDouble": "Double beds",
+      "capacity": "Capacity",
+      "balcony": "Balcony"
+    },
+    "card": {
+      "title": "Room {{number}} • {{type}}",
+      "defaultType": "Standard Room",
+      "perNight": "per night",
+      "defaultDescription": "Comfortable room with modern amenities, ideal for a relaxing stay."
+    },
+    "actions": {
+      "rentNow": "Rent now"
+    },
+    "booking": {
+      "title": "Book this room",
+      "roomTitle": "Room {{number}} • {{type}}",
+      "pricePerNight": "Price per night",
+      "priceNote": "Final price depends on stay duration and promotions.",
+      "selectDates": "Select your dates",
+      "checkInPlaceholder": "Check-in",
+      "checkOutPlaceholder": "Check-out",
+      "dateRangeRequired": "Please select check-in and check-out dates",
+      "nightsCount": "{{count}} night(s)",
+      "selectVoucher": "Select voucher",
+      "available": "available",
+      "noVouchers": "No vouchers available",
+      "vouchersLoading": "Loading vouchers…",
+      "vouchersLoadError": "Could not load vouchers. Please try again.",
+      "off": "OFF",
+      "minOrder": "Min order",
+      "maxDiscount": "Max discount",
+      "note": "Special requests",
+      "notePlaceholder": "Add a note for the hotel (optional)",
+      "roomTotal": "Room total",
+      "nights": "nights",
+      "discount": "Voucher discount",
+      "total": "Total",
+      "cancel": "Cancel",
+      "confirm": "Confirm booking",
+      "loginRequired": "Login to book",
+      "loginToBook": "Please login to make a booking"
+    },
+    "toast": {
+      "addFavorite": "Added to favorites"
+    },
+    "detail": {
+      "title": "Room Details",
+      "description": "Room information and amenities",
+      "home": "Home",
+      "rooms": "Rooms",
+      "notFound": "Room not found",
+      "backToList": "Back to list",
+      "available": "Available",
+      "occupied": "Occupied",
+      "maintenance": "Maintenance",
+      "building": "Hotel",
+      "unitNumber": "Room number",
+      "floor": "Floor",
+      "price": "Price per night",
+      "contactNow": "Contact now",
+      "favorite": "Favorite",
+      "specifications": "Specifications",
+      "overview": "Overview",
+      "defaultDescription": "A well-appointed room with essential amenities.",
+      "amenities": "Amenities",
+      "bedrooms": "Bedrooms",
+      "bathrooms": "Bathrooms",
+      "parking": "Parking",
+      "balcony": "Balcony",
+      "unitInfo": "Room information",
+      "area": "Area",
+      "status": "Status",
+      "gallery": "Gallery",
+      "feedback": "Guest reviews",
+      "noFeedback": "No reviews yet",
+      "feedbackNote": "Reviews are verified from real guests",
+      "contact": "Contact",
+      "scheduleVisit": "Schedule visit",
+      "location": "Location",
+      "nearby": "Nearby",
+      "recommendations": "Recommended rooms",
+      "recommendationsDesc": "You might also be interested in these rooms",
+      "noRecommendations": "No recommendations at the moment",
+      "negotiable": "Negotiable",
+      "capacity": "Capacity",
+      "singleBeds": "Single beds",
+      "doubleBeds": "Double beds",
+      "inventoryItem": "In-room service",
+      "inventoryQuantity": "{{count}} available",
+      "nearbyPlaces": [
+        "Metro station: 500m",
+        "International school: 1km",
+        "Shopping mall: 800m",
+        "Hospital: 1.2km"
+      ]
+    },
+    "contact": {
+      "title": "Contact us",
+      "subtitle": "Get in touch with our team",
+      "salesTeam": "Sales team",
+      "propertyManager": "Property manager",
+      "customerService": "Customer service",
+      "callNow": "Call now",
+      "sendMessage": "Send message",
+      "phone": "Phone",
+      "email": "Email",
+      "socialMedia": "Social media",
+      "visitOffice": "Visit office",
+      "officeHours": "Office hours",
+      "available24h": "Available 24/7",
+      "responseTime": "Response time",
+      "within1hour": "Within 1 hour"
+    },
+    "hero": {
+      "badge": "Trusted by 100,000+ customers",
+      "title": "Find Your Perfect",
+      "titleHighlight": "Hotel Experience",
+      "subtitle": "Discover exceptional hotels with verified quality and best prices. Book with confidence and enjoy unforgettable stays.",
+      "searchTitle": "Find Your Room",
+      "dateRange": "Check-in / Check-out",
+      "checkIn": "Check-in",
+      "checkOut": "Check-out",
+      "guests": "Guests",
+      "searchButton": "Search Rooms",
+      "popularDestinations": "Popular destinations:",
+      "watchVideo": "Watch our video",
+      "exploreRooms": "Explore Rooms",
+      "contactUs": "Contact Us",
+      "stats": {
+        "hotels": "Partner Hotels",
+        "customers": "Happy Customers",
+        "rating": "Average Rating",
+        "support": "24/7 Support"
+      },
+      "features": {
+        "verified": "Verified Hotels",
+        "secure": "Secure Booking",
+        "guarantee": "Best Price Guarantee"
+      }
+    },
+    "featuredRooms": {
+      "badge": "Featured Rooms",
+      "title": "Explore Our Best Rooms",
+      "subtitle": "Discover carefully selected rooms with verified quality and exceptional comfort",
+      "available": "Available",
+      "perNight": "night",
+      "singleBed": "single",
+      "doubleBed": "double",
+      "guests": "guests",
+      "balcony": "Balcony",
+      "bookNow": "Book Now",
+      "viewDetail": "View",
+      "viewAll": "View All Rooms",
+      "noRooms": "No rooms available at the moment",
+      "defaultDescription": "Comfortable room with modern amenities and excellent service"
+    },
+    "services": {
+      "badge": "Our Services",
+      "title": "World-Class Amenities",
+      "subtitle": "Experience premium services and facilities designed for your comfort",
+      "wifi": {
+        "title": "Free WiFi",
+        "description": "High-speed internet throughout the property"
+      },
+      "pool": {
+        "title": "Swimming Pool",
+        "description": "Infinity pool with stunning views"
+      },
+      "parking": {
+        "title": "Free Parking",
+        "description": "Secure parking with EV charging"
+      },
+      "restaurant": {
+        "title": "Restaurant",
+        "description": "World-class dining experience"
+      },
+      "concierge": {
+        "title": "Concierge",
+        "description": "24/7 personalized assistance"
+      },
+      "gym": {
+        "title": "Fitness Center",
+        "description": "Modern gym equipment"
+      },
+      "spa": {
+        "title": "Spa & Wellness",
+        "description": "Relaxing spa treatments"
+      },
+      "shuttle": {
+        "title": "Airport Shuttle",
+        "description": "Free airport pickup service"
+      },
+      "bannerTitle": "Experience Luxury Living",
+      "bannerSubtitle": "All our services are designed to make your stay unforgettable",
+      "roomService": "Room Service",
+      "express": "Express",
+      "laundry": "Laundry Service"
+    },
+    "aboutSection": {
+      "badge": "About Us",
+      "title": "Your Trusted Hotel Booking Partner",
+      "description1": "Since 2015, we have been connecting travelers with exceptional accommodations. Our platform features only verified hotels that meet our strict quality standards.",
+      "description2": "With over 500 partner hotels across 50+ cities, we make it easy to find your perfect stay. Experience seamless booking, transparent pricing, and 24/7 support.",
+      "highlight1": "Verified Hotels Only",
+      "highlight2": "Best Price Guarantee",
+      "highlight3": "24/7 Customer Support",
+      "highlight4": "Instant Confirmation",
+      "yearsExp": "Years Experience",
+      "hotels": "Partner Hotels",
+      "customers": "Happy Customers",
+      "awardTitle": "Best Platform Award",
+      "awardYear": "2024",
+      "learnMore": "Learn More",
+      "contactUs": "Contact Us"
+    },
+    "testimonials": {
+      "badge": "Testimonials",
+      "title": "What Our Customers Say",
+      "subtitle": "Real reviews from real guests who have experienced our service",
+      "role1": "Business Traveler",
+      "role2": "Family Vacation",
+      "role3": "Solo Traveler",
+      "quote1": "The booking process was seamless and the hotel exceeded my expectations. Highly recommend!",
+      "quote2": "Perfect for our family vacation. Clean rooms, friendly staff, and great location.",
+      "quote3": "Best hotel booking platform I've used. Great prices and excellent customer service.",
+      "avgRating": "Average Rating",
+      "happyCustomers": "Happy Customers",
+      "satisfaction": "Satisfaction Rate",
+      "verified": "Verified Reviews",
+      "secure": "Secure Booking",
+      "bestPrice": "Best Price Guarantee"
+    },
+    "policy": {
+      "badge": "Trust & Security",
+      "title": "Your Safety is Our Priority",
+      "subtitle": "We implement the highest security standards to protect your data and transactions",
+      "security": {
+        "title": "Data Security",
+        "description": "End-to-end encryption for all your personal data"
+      },
+      "privacy": {
+        "title": "Privacy Protection",
+        "description": "Your information is never shared with third parties"
+      },
+      "terms": {
+        "title": "Clear Terms",
+        "description": "Transparent policies with no hidden fees"
+      },
+      "guarantee": {
+        "title": "Money-Back Guarantee",
+        "description": "Full refund if you're not satisfied"
+      },
+      "certTitle": "Certified & Compliant",
+      "certDescription": "We meet the highest international security and privacy standards"
+    },
+    "homeContact": {
+      "badge": "Contact Us",
+      "title": "Get in Touch",
+      "subtitle": "Have questions? We're here to help you 24/7",
+      "phone": "Phone",
+      "email": "Email",
+      "address": "Address",
+      "hours": "Support Hours",
+      "followUs": "Follow Us",
+      "formTitle": "Send us a message",
+      "name": "Full Name",
+      "namePlaceholder": "Enter your name",
+      "nameRequired": "Please enter your name",
+      "emailPlaceholder": "Enter your email",
+      "emailRequired": "Please enter your email",
+      "emailInvalid": "Please enter a valid email",
+      "phonePlaceholder": "Enter your phone number",
+      "message": "Message",
+      "messagePlaceholder": "How can we help you?",
+      "messageRequired": "Please enter your message",
+      "submit": "Send Message",
+      "successMessage": "Message sent successfully! We'll get back to you soon."
+    },
+    "cta": {
+      "badge": "Get Started Today",
+      "title": "Ready to Book Your Perfect Stay?",
+      "subtitle": "Join thousands of satisfied customers and find your dream accommodation today",
+      "exploreRooms": "Explore Rooms",
+      "contactUs": "Contact Us",
+      "hotline": "Hotline",
+      "email": "Email"
+    }
+  }
+}

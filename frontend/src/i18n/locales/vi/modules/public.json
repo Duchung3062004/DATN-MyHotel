@@ -1,0 +1,851 @@
+{
+  "public": {
+    "home": {
+      "title": "Trang chủ",
+      "description": "Đặt phòng & Quản lý khách sạn",
+      "checkIn": "Nhận phòng",
+      "checkOut": "Trả phòng",
+      "guests": "Số khách"
+    },
+    "hotels": {
+      "title": "Khách sạn",
+      "filterByLocation": "Theo địa điểm",
+      "allLocations": "Tất cả địa điểm",
+      "priceRange": "Khoảng giá",
+      "pricePerNight": "mỗi đêm",
+      "starRating": "Hạng sao",
+      "facilities": "Tiện ích",
+      "parking": "Bãi đỗ xe",
+      "wifi": "WiFi",
+      "pool": "Hồ bơi",
+      "gym": "Phòng gym",
+      "sortBy": "Sắp xếp",
+      "sortPrice": "Giá: Thấp đến cao",
+      "sortPriceDesc": "Giá: Cao đến thấp",
+      "sortRating": "Đánh giá",
+      "sortPopularity": "Phổ biến",
+      "gridView": "Dạng lưới",
+      "listView": "Dạng danh sách",
+      "noHotels": "Không tìm thấy khách sạn",
+      "resetFilters": "Xóa bộ lọc",
+      "applyFilters": "Áp dụng"
+    },
+    "hotelDetail": {
+      "overview": "Tổng quan",
+      "rooms": "Phòng",
+      "reviews": "Đánh giá",
+      "location": "Vị trí",
+      "facilities": "Tiện ích",
+      "checkInTime": "Giờ nhận phòng",
+      "checkOutTime": "Giờ trả phòng",
+      "policies": "Quy định",
+      "bookNow": "Đặt phòng",
+      "shareHotel": "Chia sẻ",
+      "addToFavorites": "Thêm vào yêu thích",
+      "capacity": "Sức chứa",
+      "beds": "Giường",
+      "amenities": "Tiện nghi",
+      "startingFrom": "Giá từ",
+      "perNight": "mỗi đêm",
+      "selectRoom": "Chọn phòng",
+      "averageRating": "Đánh giá trung bình",
+      "basedOnReviews": "Dựa trên {{count}} đánh giá",
+      "seeAllReviews": "Xem tất cả đánh giá",
+      "similarHotels": "Khách sạn tương tự",
+      "directions": "Chỉ đường"
+    },
+    "search": {
+      "title": "Kết quả tìm kiếm",
+      "description": "Tìm chỗ ở phù hợp",
+      "location": "Địa điểm",
+      "noResults": "Không có kết quả. Thử thay đổi bộ lọc."
+    },
+    "about": {
+      "title": "Về Chúng Tôi",
+      "description": "Tìm hiểu thêm về My Hotel - Đối tác đặt phòng đáng tin cậy của bạn",
+      "hero": {
+        "badge": "Được tin tưởng bởi 100,000+ khách hàng",
+        "title": "Hành Trình Của Bạn Bắt Đầu Từ Đây",
+        "subtitle": "Chúng tôi kết nối du khách với những chỗ ở tuyệt vời, tạo nên những trải nghiệm đáng nhớ từ năm 2015",
+        "location": "Vị trí",
+        "hotline": "Hotline",
+        "support": "Hỗ trợ",
+        "watchVideo": "Xem video giới thiệu",
+        "rating": "Đánh giá trung bình",
+        "happyCustomers": "Khách hàng hài lòng",
+        "recentBookings": "Đặt phòng gần đây",
+        "yearsExp": "Năm kinh nghiệm",
+        "supportTime": "Hỗ trợ"
+      },
+      "stats": {
+        "hotels": "Khách Sạn Đối Tác",
+        "customers": "Khách Hàng Hài Lòng",
+        "cities": "Thành Phố",
+        "rating": "Đánh Giá Trung Bình"
+      },
+      "story": {
+        "badge": "Câu Chuyện",
+        "title": "Xây Dựng Niềm Tin Qua Chất Lượng",
+        "paragraph1": "Thành lập năm 2015, My Hotel khởi đầu với tầm nhìn đơn giản: làm cho việc đặt phòng trở nên dễ dàng và đáng tin cậy. Từ một startup nhỏ, chúng tôi đã phát triển thành một trong những nền tảng du lịch đáng tin cậy nhất Việt Nam.",
+        "paragraph2": "Ngày nay, chúng tôi hợp tác với hơn 500 khách sạn trên 50+ thành phố, phục vụ hơn 100,000 khách hàng hài lòng. Cam kết về chất lượng và minh bạch luôn là trọng tâm trong mọi việc chúng tôi làm.",
+        "point1": "Chỉ Khách Sạn Đã Xác Minh",
+        "point2": "Đảm Bảo Giá Tốt Nhất",
+        "point3": "Hỗ Trợ 24/7",
+        "cardTitle": "Giải Thưởng Xuất Sắc 2024",
+        "cardSubtitle": "Nền Tảng Đặt Phòng Tốt Nhất",
+        "yearsExperience": "Năm Kinh Nghiệm"
+      },
+      "mission": {
+        "badge": "Sứ Mệnh & Tầm Nhìn",
+        "title": "Mục Đích & Định Hướng",
+        "vision": {
+          "title": "Tầm Nhìn",
+          "description": "Trở thành nền tảng đặt phòng khách sạn hàng đầu Đông Nam Á, nơi mọi du khách tìm được chỗ ở hoàn hảo với sự tin tưởng và dễ dàng."
+        },
+        "missionCard": {
+          "title": "Sứ Mệnh",
+          "description": "Đơn giản hóa việc đặt phòng bằng cách kết nối du khách với các khách sạn chất lượng, đã xác minh, đồng thời cung cấp giá minh bạch và dịch vụ khách hàng xuất sắc."
+        }
+      },
+      "timeline": {
+        "badge": "Hành Trình",
+        "title": "Những Cột Mốc Đã Đạt Được",
+        "subtitle": "Từ startup nhỏ đến nền tảng đáng tin cậy phục vụ hàng ngàn khách hàng",
+        "founding": {
+          "title": "Ra Mắt My Hotel",
+          "description": "Bắt đầu hành trình với 50 khách sạn đối tác tại TP. Hồ Chí Minh"
+        },
+        "expansion": {
+          "title": "Phát Triển Toàn Quốc",
+          "description": "Mở rộng đến 20 thành phố lớn với hơn 200 khách sạn đối tác"
+        },
+        "award": {
+          "title": "Giải Thưởng Nền Tảng Tốt Nhất",
+          "description": "Được công nhận là nền tảng đặt phòng khách sạn tốt nhất Việt Nam"
+        },
+        "innovation": {
+          "title": "AI & Cá Nhân Hóa",
+          "description": "Ra mắt gợi ý AI và trải nghiệm cá nhân hóa"
+        },
+        "milestone": {
+          "title": "Vượt 100,000 Khách Hàng",
+          "description": "Đạt cột mốc phục vụ hơn 100,000 khách hàng hài lòng"
+        }
+      },
+      "values": {
+        "badge": "Giá Trị Cốt Lõi",
+        "title": "Những Gì Chúng Tôi Theo Đuổi",
+        "subtitle": "Các giá trị cốt lõi định hướng mọi quyết định và dịch vụ của chúng tôi",
+        "trust": {
+          "title": "Tin Cậy & Bảo Mật",
+          "description": "An toàn và quyền riêng tư của bạn là ưu tiên hàng đầu. Chúng tôi đảm bảo giao dịch an toàn và chỗ ở đã xác minh."
+        },
+        "quality": {
+          "title": "Chất Lượng Trên Hết",
+          "description": "Chúng tôi chọn lọc kỹ càng các khách sạn đối tác để đảm bảo bạn luôn có trải nghiệm tốt nhất."
+        },
+        "transparency": {
+          "title": "Minh Bạch Hoàn Toàn",
+          "description": "Không phí ẩn, không bất ngờ. Những gì bạn thấy chính là những gì bạn trả."
+        },
+        "support": {
+          "title": "Luôn Bên Bạn",
+          "description": "Đội ngũ hỗ trợ tận tâm của chúng tôi luôn sẵn sàng 24/7 để giải đáp mọi thắc mắc."
+        }
+      },
+      "features": {
+        "verified": "Khách Sạn Xác Minh",
+        "secure": "Đặt Phòng An Toàn",
+        "fast": "Xác Nhận Ngay",
+        "bestPrice": "Giá Tốt Nhất"
+      },
+      "team": {
+        "badge": "Đội Ngũ",
+        "title": "Gặp Gỡ Các Nhà Lãnh Đạo",
+        "subtitle": "Những chuyên gia tận tâm mang đến trải nghiệm du lịch tuyệt vời cho bạn",
+        "ceo": "Giám Đốc Điều Hành",
+        "coo": "Giám Đốc Vận Hành",
+        "cto": "Giám Đốc Công Nghệ",
+        "ceoQuote": "Mỗi hành trình nên bắt đầu với sự an tâm",
+        "cooQuote": "Xuất sắc không phải đích đến, mà là hành trình liên tục",
+        "ctoQuote": "Công nghệ nên đơn giản hóa cuộc sống, không phải phức tạp hóa nó"
+      },
+      "gallery": {
+        "badge": "Thư Viện Ảnh",
+        "title": "Khám Phá Các Khách Sạn Đối Tác",
+        "subtitle": "Một góc nhìn về những chỗ ở tuyệt vời đang chờ đón bạn"
+      },
+      "cta": {
+        "title": "Sẵn Sàng Bắt Đầu Hành Trình?",
+        "subtitle": "Tham gia cùng hàng ngàn du khách tin tưởng My Hotel cho chỗ ở của họ",
+        "exploreRooms": "Khám Phá Phòng",
+        "contactUs": "Liên Hệ"
+      }
+    },
+    "contactPage": {
+      "title": "Liên Hệ",
+      "description": "Liên hệ với đội ngũ của chúng tôi - Chúng tôi sẵn sàng hỗ trợ",
+      "hero": {
+        "badge": "Hỗ Trợ 24/7",
+        "title": "Chúng Tôi Muốn Lắng Nghe Bạn",
+        "subtitle": "Có thắc mắc? Đội ngũ thân thiện của chúng tôi sẵn sàng giúp bạn tìm chỗ ở hoàn hảo",
+        "support247": "Hỗ trợ 24/7",
+        "fastResponse": "Phản hồi nhanh",
+        "nationwide": "Phủ sóng toàn quốc"
+      },
+      "info": {
+        "phone": {
+          "title": "Điện Thoại",
+          "description": "Sẵn sàng 24/7 cho các vấn đề khẩn cấp"
+        },
+        "email": {
+          "title": "Email",
+          "description": "Chúng tôi phản hồi trong vòng 24 giờ"
+        },
+        "address": {
+          "title": "Địa Chỉ",
+          "description": "Ghé thăm văn phòng"
+        },
+        "hours": {
+          "title": "Giờ Làm Việc",
+          "content": "Thứ 2 - Thứ 6: 8:00 - 18:00",
+          "description": "Cuối tuần theo hẹn trước"
+        }
+      },
+      "form": {
+        "title": "Gửi Tin Nhắn",
+        "subtitle": "Chúng tôi sẽ phản hồi sớm nhất có thể",
+        "name": "Họ và Tên",
+        "namePlaceholder": "Nhập họ và tên của bạn",
+        "nameRequired": "Vui lòng nhập họ tên",
+        "phone": "Số Điện Thoại",
+        "phonePlaceholder": "Nhập số điện thoại",
+        "phoneRequired": "Vui lòng nhập số điện thoại",
+        "email": "Địa Chỉ Email",
+        "emailPlaceholder": "Nhập địa chỉ email",
+        "emailRequired": "Vui lòng nhập email",
+        "emailInvalid": "Vui lòng nhập email hợp lệ",
+        "subject": "Tiêu Đề",
+        "subjectPlaceholder": "Nội dung liên quan đến?",
+        "message": "Nội Dung",
+        "messagePlaceholder": "Cho chúng tôi biết cách có thể giúp bạn...",
+        "messageRequired": "Vui lòng nhập nội dung",
+        "submit": "Gửi Tin Nhắn"
+      },
+      "successMessage": "Cảm ơn bạn! Tin nhắn đã được gửi. Chúng tôi sẽ liên hệ lại sớm.",
+      "map": {
+        "title": "Văn Phòng"
+      },
+      "social": {
+        "title": "Kết Nối Với Chúng Tôi",
+        "subtitle": "Theo dõi chúng tôi trên mạng xã hội để cập nhật tin tức và ưu đãi mới nhất"
+      },
+      "stats": {
+        "responseTime": "Thời Gian Phản Hồi",
+        "availability": "Sẵn Sàng",
+        "satisfaction": "Hài Lòng"
+      },
+      "faq": {
+        "badge": "Câu Hỏi Thường Gặp",
+        "title": "Câu Hỏi Thường Gặp",
+        "subtitle": "Tìm câu trả lời nhanh cho các thắc mắc phổ biến",
+        "q1": "Làm thế nào để đặt phòng?",
+        "a1": "Bạn có thể dễ dàng đặt phòng bằng cách duyệt các phòng có sẵn, chọn ngày và hoàn thành form đặt phòng. Xác nhận sẽ được gửi ngay đến email của bạn.",
+        "q2": "Chính sách hủy phòng như thế nào?",
+        "a2": "Hủy miễn phí có sẵn đến 24 giờ trước khi nhận phòng cho hầu hết các đặt phòng. Vui lòng kiểm tra điều khoản cụ thể của từng khách sạn vì chính sách có thể khác nhau.",
+        "q3": "Làm thế nào để thay đổi đặt phòng?",
+        "a3": "Bạn có thể thay đổi đặt phòng bằng cách liên hệ đội ngũ hỗ trợ qua điện thoại hoặc email. Chúng tôi sẽ giúp bạn thay đổi tùy thuộc vào tình trạng phòng.",
+        "q4": "Thanh toán có an toàn không?",
+        "a4": "Có, chúng tôi sử dụng mã hóa SSL tiêu chuẩn ngành và hợp tác với các nhà cung cấp thanh toán uy tín để đảm bảo thông tin tài chính của bạn luôn được bảo vệ."
+      },
+      "cta": {
+        "title": "Cần Hỗ Trợ Ngay?",
+        "subtitle": "Đội ngũ hỗ trợ của chúng tôi sẵn sàng giúp đỡ bạn",
+        "callNow": "Gọi Ngay",
+        "sendEmail": "Gửi Email"
+      }
+    },
+    "contact": {
+      "officeHours": "Giờ làm việc",
+      "form": {
+        "title": "Gửi tin nhắn",
+        "subtitle": "Bạn có câu hỏi hoặc cần hỗ trợ? Chúng tôi sẵn sàng lắng nghe.",
+        "submit": "Gửi tin nhắn"
+      }
+    },
+    "hero": {
+      "title": "Chào mừng đến My Hotel",
+      "find_room": "Tìm phòng khách sạn",
+      "perfect": "hoàn hảo",
+      "description": "Khám phá những khách sạn tuyệt vời nhất với giá cả hợp lý, dịch vụ chuyên nghiệp và trải nghiệm đáng nhớ.",
+      "check_in": "Nhận phòng",
+      "check_out": "Trả phòng",
+      "guests": "Số khách",
+
+      "search": "Tìm kiếm",
+      "explore": "Khám phá phòng",
+
+      "contact": "Liên hệ",
+      "partners": "Khách sạn đối tác",
+      "satisfied": "Khách hàng hài lòng",
+      "average": "Đánh giá trung bình",
+      "support": "Hỗ trợ khách hàng",
+
+      "outstanding_service": "Dịch vụ nổi bật",
+      "wifi_free": "WiFi miễn phí",
+      "wifi_description": "Kết nối internet tốc độ cao",
+      "swimming_pool": "Hồ bơi",
+      "swimming_pool_description": "Hồ bơi ngoài trời hiện đại",
+      "parking_free": "Đỗ xe miễn phí",
+      "parking_description": "Bãi đỗ xe an toàn",
+      "restaurant": "Nhà hàng",
+      "restaurant_description": "Ẩm thực đa dạng",
+      "security": "An toàn",
+      "security_description": "Bảo mật tuyệt đối"
+    },
+    "carousel": {
+      "outstanding_rooms": "Phòng nổi bật",
+      "description": "Khám phá những phòng tuyệt vời nhất với giá cả hợp lý và dịch vụ chuyên nghiệp",
+      "book_now": "Đặt ngay",
+      "detail": "Chi tiết"
+    },
+    "contact": {
+      "title": "Liên hệ - My Hotel",
+      "description": "Liên hệ với đội ngũ của chúng tôi để được tư vấn và hỗ trợ",
+      "hero": {
+        "title": "Liên hệ",
+        "subtitle": "Chúng tôi ở đây để giúp bạn tìm ngôi nhà hoàn hảo"
+      },
+      "form": {
+        "title": "Gửi tin nhắn",
+        "subtitle": "Điền form bên dưới và chúng tôi sẽ liên hệ lại sớm",
+        "fullName": "Họ và tên",
+        "fullNamePlaceholder": "Nhập họ và tên",
+        "fullNameRequired": "Vui lòng nhập họ và tên",
+        "phone": "Số điện thoại",
+        "phonePlaceholder": "Nhập số điện thoại",
+        "phoneRequired": "Vui lòng nhập số điện thoại",
+        "phoneInvalid": "Vui lòng nhập số điện thoại hợp lệ",
+        "email": "Địa chỉ email",
+        "emailPlaceholder": "Nhập địa chỉ email",
+        "emailInvalid": "Vui lòng nhập địa chỉ email hợp lệ",
+        "message": "Tin nhắn",
+        "messagePlaceholder": "Cho chúng tôi biết cách chúng tôi có thể giúp bạn...",
+        "messageMaxLength": "Tin nhắn không được vượt quá 500 ký tự",
+        "submit": "Gửi tin nhắn"
+      },
+      "success": "Cảm ơn tin nhắn của bạn! Chúng tôi sẽ liên hệ lại sớm.",
+      "info": {
+        "title": "Thông tin liên hệ",
+        "subtitle": "Liên hệ với chúng tôi qua bất kỳ kênh nào",
+        "phone": {
+          "title": "Điện thoại",
+          "content": "+84 123 456 789",
+          "description": "Có sẵn 24/7 cho các vấn đề khẩn cấp"
+        },
+        "email": {
+          "title": "Email",
+          "content": "info@myhotel.com",
+          "description": "Chúng tôi phản hồi trong vòng 24 giờ"
+        },
+        "address": {
+          "title": "Địa chỉ",
+          "content": "123 Nguyễn Văn Linh, Quận 7, TP.HCM",
+          "description": "Tham quan văn phòng bán hàng"
+        },
+        "hours": {
+          "title": "Giờ làm việc",
+          "content": "Thứ 2 - Thứ 6: 8:00 - 18:00",
+          "description": "Có thể đặt lịch cuối tuần"
+        }
+      },
+      "map": {
+        "title": "Tìm chúng tôi",
+        "subtitle": "Tham quan văn phòng bán hàng và showroom",
+        "placeholder": "Bản đồ tương tác",
+        "placeholderDesc": "Tích hợp bản đồ sắp ra mắt"
+      },
+      "faq": {
+        "title": "Câu trả lời nhanh",
+        "subtitle": "Câu hỏi và câu trả lời phổ biến",
+        "visit": {
+          "title": "Tôi có thể tham quan bất động sản không?",
+          "description": "Có, chúng tôi cung cấp tour hướng dẫn theo lịch hẹn"
+        },
+        "payment": {
+          "title": "Có những tùy chọn thanh toán nào?",
+          "description": "Chúng tôi chấp nhận nhiều phương thức thanh toán bao gồm chuyển khoản ngân hàng và tài chính"
+        },
+        "support": {
+          "title": "Bạn có cung cấp hỗ trợ sau bán hàng không?",
+          "description": "Có, chúng tôi cung cấp hỗ trợ sau bán hàng toàn diện và bảo trì"
+        }
+      }
+    },
+    "privacy": {
+      "title": "Chính sách bảo mật - My Hotel",
+      "description": "Chính sách bảo mật và thực tiễn bảo vệ dữ liệu",
+      "hero": {
+        "title": "Chính sách bảo mật",
+        "subtitle": "Cách chúng tôi bảo vệ và sử dụng thông tin cá nhân",
+        "lastUpdated": "Cập nhật lần cuối"
+      },
+      "introduction": {
+        "title": "Giới thiệu",
+        "content": "Chính sách bảo mật này mô tả cách My Hotel thu thập, sử dụng và bảo vệ thông tin cá nhân khi bạn sử dụng dịch vụ hoặc truy cập website."
+      },
+      "collection": {
+        "title": "Thông tin chúng tôi thu thập",
+        "content": "Chúng tôi thu thập thông tin bạn cung cấp trực tiếp, chẳng hạn như khi tạo tài khoản, mua hàng hoặc liên hệ hỗ trợ.",
+        "item1": "Thông tin cá nhân (tên, email, số điện thoại)",
+        "item2": "Sở thích và yêu cầu bất động sản",
+        "item3": "Thông tin thanh toán và hóa đơn",
+        "item4": "Tùy chọn giao tiếp",
+        "item5": "Dữ liệu sử dụng và phân tích"
+      },
+      "usage": {
+        "title": "Cách chúng tôi sử dụng thông tin",
+        "content": "Chúng tôi sử dụng thông tin thu thập để cung cấp, duy trì và cải thiện dịch vụ.",
+        "item1": "Xử lý giao dịch và cung cấp dịch vụ khách hàng",
+        "item2": "Gửi cập nhật và thông báo quan trọng",
+        "item3": "Cải thiện dịch vụ và trải nghiệm người dùng",
+        "item4": "Tuân thủ nghĩa vụ pháp lý",
+        "item5": "Bảo vệ chống gian lận và mối đe dọa bảo mật"
+      },
+      "sharing": {
+        "title": "Chia sẻ thông tin",
+        "content": "Chúng tôi không bán, trao đổi hoặc chuyển thông tin cá nhân cho bên thứ ba mà không có sự đồng ý của bạn, trừ khi được mô tả trong chính sách này.",
+        "item1": "Với sự đồng ý rõ ràng của bạn",
+        "item2": "Để tuân thủ yêu cầu pháp lý",
+        "item3": "Để bảo vệ quyền và tài sản của chúng tôi",
+        "item4": "Với nhà cung cấp dịch vụ đáng tin cậy hỗ trợ chúng tôi vận hành"
+      },
+      "security": {
+        "title": "Bảo mật dữ liệu",
+        "content": "Chúng tôi thực hiện các biện pháp bảo mật phù hợp để bảo vệ thông tin cá nhân chống lại truy cập trái phép, thay đổi, tiết lộ hoặc phá hủy."
+      },
+      "cookies": {
+        "title": "Cookies và theo dõi",
+        "content": "Chúng tôi sử dụng cookies và công nghệ tương tự để nâng cao trải nghiệm trên website và phân tích cách dịch vụ được sử dụng."
+      },
+      "rights": {
+        "title": "Quyền của bạn",
+        "content": "Bạn có một số quyền đối với thông tin cá nhân, bao gồm:",
+        "item1": "Truy cập thông tin cá nhân",
+        "item2": "Sửa thông tin không chính xác",
+        "item3": "Xóa thông tin cá nhân",
+        "item4": "Hạn chế xử lý",
+        "item5": "Khả năng di chuyển dữ liệu"
+      },
+      "contact": {
+        "title": "Liên hệ",
+        "content": "Nếu bạn có câu hỏi về Chính sách bảo mật hoặc thực tiễn dữ liệu, vui lòng liên hệ:",
+        "email": "Email",
+        "phone": "Điện thoại",
+        "address": "Địa chỉ"
+      },
+      "changes": {
+        "title": "Thay đổi chính sách",
+        "content": "Chúng tôi có thể cập nhật Chính sách bảo mật theo thời gian. Chúng tôi sẽ thông báo về bất kỳ thay đổi nào bằng cách đăng Chính sách bảo mật mới trên trang này."
+      }
+    },
+    "terms": {
+      "title": "Điều khoản dịch vụ - My Hotel",
+      "description": "Điều khoản và điều kiện sử dụng dịch vụ",
+      "hero": {
+        "title": "Điều khoản dịch vụ",
+        "subtitle": "Điều khoản và điều kiện sử dụng dịch vụ",
+        "lastUpdated": "Cập nhật lần cuối"
+      },
+      "introduction": {
+        "title": "Giới thiệu",
+        "content": "Điều khoản dịch vụ này điều chỉnh việc sử dụng website và dịch vụ của My Hotel. Bằng cách truy cập hoặc sử dụng dịch vụ, bạn đồng ý bị ràng buộc bởi các điều khoản này."
+      },
+      "acceptance": {
+        "title": "Chấp nhận điều khoản",
+        "content": "Bằng cách truy cập và sử dụng website này, bạn chấp nhận và đồng ý bị ràng buộc bởi các điều khoản và quy định của thỏa thuận này."
+      },
+      "services": {
+        "title": "Dịch vụ của chúng tôi",
+        "content": "My Hotel cung cấp các dịch vụ sau:",
+        "item1": "Thông tin và danh sách bất động sản",
+        "item2": "Tour bất động sản ảo và trực tiếp",
+        "item3": "Hỗ trợ bán và cho thuê",
+        "item4": "Hỗ trợ khách hàng và bảo trì",
+        "item5": "Dịch vụ quản lý cộng đồng"
+      },
+      "responsibilities": {
+        "title": "Trách nhiệm người dùng",
+        "content": "Là người dùng dịch vụ, bạn đồng ý:",
+        "item1": "Cung cấp thông tin chính xác và đầy đủ",
+        "item2": "Chỉ sử dụng dịch vụ cho mục đích hợp pháp",
+        "item3": "Tôn trọng quyền của người dùng khác",
+        "item4": "Duy trì tính bảo mật của tài khoản",
+        "item5": "Thông báo về việc sử dụng trái phép tài khoản"
+      },
+      "prohibited": {
+        "title": "Hoạt động bị cấm",
+        "content": "Bạn không được sử dụng dịch vụ cho các hoạt động sau:",
+        "item1": "Vi phạm luật pháp hoặc quy định áp dụng",
+        "item2": "Xâm phạm quyền sở hữu trí tuệ",
+        "item3": "Truyền nội dung có hại hoặc độc hại",
+        "item4": "Cố gắng truy cập trái phép hệ thống",
+        "item5": "Can thiệp vào hoạt động bình thường của dịch vụ"
+      },
+      "payment": {
+        "title": "Điều khoản thanh toán",
+        "content": "Điều khoản thanh toán cho dịch vụ bao gồm:",
+        "item1": "Tất cả giá có thể thay đổi mà không cần thông báo",
+        "item2": "Thanh toán theo lịch trình đã thỏa thuận",
+        "item3": "Thanh toán muộn có thể phát sinh phí bổ sung",
+        "item4": "Hoàn tiền tuân theo chính sách hoàn tiền"
+      },
+      "liability": {
+        "title": "Giới hạn trách nhiệm",
+        "content": "Trong phạm vi tối đa được pháp luật cho phép, My Hotel không chịu trách nhiệm cho bất kỳ thiệt hại gián tiếp, ngẫu nhiên, đặc biệt hoặc hậu quả nào phát sinh từ việc sử dụng dịch vụ."
+      },
+      "termination": {
+        "title": "Chấm dứt",
+        "content": "Chúng tôi có thể chấm dứt hoặc tạm dừng quyền truy cập dịch vụ ngay lập tức, không cần thông báo trước, vì bất kỳ lý do nào, bao gồm vi phạm Điều khoản dịch vụ."
+      },
+      "law": {
+        "title": "Luật điều chỉnh",
+        "content": "Điều khoản dịch vụ này được điều chỉnh và giải thích theo luật Việt Nam, không xem xét các nguyên tắc xung đột pháp luật."
+      },
+      "contact": {
+        "title": "Thông tin liên hệ",
+        "content": "Nếu bạn có câu hỏi về Điều khoản dịch vụ, vui lòng liên hệ:",
+        "email": "Email",
+        "phone": "Điện thoại",
+        "address": "Địa chỉ"
+      },
+      "changes": {
+        "title": "Thay đổi điều khoản",
+        "content": "Chúng tôi bảo lưu quyền sửa đổi Điều khoản dịch vụ bất cứ lúc nào. Chúng tôi sẽ thông báo cho người dùng về bất kỳ thay đổi nào bằng cách đăng Điều khoản dịch vụ mới trên trang này."
+      }
+    }
+  },
+  "unit": {
+    "title": "Phòng",
+    "description": "Khám phá phòng và thông tin chi tiết",
+    "rooms": "Phòng",
+    "building": "Khách sạn",
+    "noUnits": "Không tìm thấy phòng",
+    "noUnitsDesc": "Không có phòng phù hợp với tiêu chí của bạn.",
+    "tryDifferentSearch": "Hãy thử điều chỉnh bộ lọc hoặc xem tất cả phòng hiện có.",
+    "status": {
+      "available": "Có sẵn",
+      "occupied": "Đã có khách",
+      "maintenance": "Bảo trì"
+    },
+    "filters": {
+      "refineSearch": "Tinh chỉnh tìm kiếm",
+      "clearFilters": "Xóa bộ lọc",
+      "apply": "Áp dụng bộ lọc",
+      "reset": "Đặt lại bộ lọc",
+      "roomNumber": "Số phòng",
+      "roomNumberPlaceholder": "VD: 101",
+      "floor": "Tầng",
+      "floorPlaceholder": "VD: 3",
+      "capacity": "Sức chứa",
+      "capacityPlaceholder": "Số khách",
+      "bedSingle": "Giường đơn",
+      "bedSinglePlaceholder": "Số giường đơn",
+      "bedDouble": "Giường đôi",
+      "bedDoublePlaceholder": "Số giường đôi",
+      "hasBalcony": "Ban công",
+      "hasBalconyPlaceholder": "Chọn tùy chọn",
+      "status": "Trạng thái",
+      "statusPlaceholder": "Chọn trạng thái"
+    },
+    "features": {
+      "bedSingle": "Giường đơn",
+      "bedDouble": "Giường đôi",
+      "capacity": "Sức chứa",
+      "balcony": "Ban công"
+    },
+    "card": {
+      "title": "Phòng {{number}} • {{type}}",
+      "defaultType": "Phòng tiêu chuẩn",
+      "perNight": "mỗi đêm",
+      "defaultDescription": "Phòng thoải mái với tiện nghi hiện đại, phù hợp cho kỳ nghỉ thư giãn."
+    },
+    "actions": {
+      "rentNow": "Thuê ngay"
+    },
+    "booking": {
+      "title": "Đặt phòng",
+      "roomTitle": "Phòng {{number}} • {{type}}",
+      "pricePerNight": "Giá mỗi đêm",
+      "priceNote": "Giá cuối cùng phụ thuộc vào thời gian lưu trú và ưu đãi.",
+      "selectDates": "Chọn ngày ở",
+      "checkInPlaceholder": "Nhận phòng",
+      "checkOutPlaceholder": "Trả phòng",
+      "dateRangeRequired": "Vui lòng chọn ngày nhận và trả phòng",
+      "nightsCount": "{{count}} đêm",
+      "selectVoucher": "Chọn voucher",
+      "available": "có sẵn",
+      "noVouchers": "Không có voucher nào",
+      "vouchersLoading": "Đang tải voucher…",
+      "vouchersLoadError": "Không tải được voucher. Vui lòng thử lại.",
+      "off": "GIẢM",
+      "minOrder": "Đơn tối thiểu",
+      "maxDiscount": "Giảm tối đa",
+      "note": "Yêu cầu đặc biệt",
+      "notePlaceholder": "Ghi chú cho khách sạn (không bắt buộc)",
+      "roomTotal": "Tiền phòng",
+      "nights": "đêm",
+      "discount": "Giảm giá voucher",
+      "total": "Tổng cộng",
+      "cancel": "Hủy",
+      "confirm": "Xác nhận đặt phòng",
+      "loginRequired": "Đăng nhập để đặt",
+      "loginToBook": "Vui lòng đăng nhập để đặt phòng"
+    },
+    "toast": {
+      "addFavorite": "Đã thêm vào yêu thích"
+    },
+    "detail": {
+      "title": "Chi tiết phòng",
+      "description": "Thông tin phòng và tiện nghi",
+      "home": "Trang chủ",
+      "rooms": "Phòng",
+      "notFound": "Không tìm thấy phòng",
+      "backToList": "Quay lại danh sách",
+      "available": "Có sẵn",
+      "occupied": "Đã có khách",
+      "maintenance": "Bảo trì",
+      "building": "Khách sạn",
+      "unitNumber": "Số phòng",
+      "floor": "Tầng",
+      "price": "Giá mỗi đêm",
+      "contactNow": "Liên hệ ngay",
+      "favorite": "Yêu thích",
+      "specifications": "Thông số",
+      "overview": "Tổng quan",
+      "defaultDescription": "Phòng tiện nghi với các dịch vụ cần thiết.",
+      "amenities": "Tiện nghi",
+      "bedrooms": "Phòng ngủ",
+      "bathrooms": "Phòng tắm",
+      "parking": "Bãi đỗ xe",
+      "balcony": "Ban công",
+      "unitInfo": "Thông tin phòng",
+      "area": "Diện tích",
+      "status": "Trạng thái",
+      "gallery": "Thư viện ảnh",
+      "feedback": "Đánh giá của khách",
+      "noFeedback": "Chưa có đánh giá",
+      "feedbackNote": "Đánh giá được xác thực từ khách thực tế",
+      "contact": "Liên hệ",
+      "scheduleVisit": "Đặt lịch tham quan",
+      "location": "Vị trí",
+      "nearby": "Lân cận",
+      "recommendations": "Phòng gợi ý",
+      "recommendationsDesc": "Có thể bạn cũng quan tâm đến các phòng này",
+      "noRecommendations": "Chưa có gợi ý",
+      "negotiable": "Thỏa thuận",
+      "capacity": "Sức chứa",
+      "singleBeds": "Giường đơn",
+      "doubleBeds": "Giường đôi",
+      "inventoryItem": "Dịch vụ phòng",
+      "inventoryQuantity": "Còn {{count}}",
+      "nearbyPlaces": [
+        "Ga metro: 500m",
+        "Trường quốc tế: 1km",
+        "Trung tâm thương mại: 800m",
+        "Bệnh viện: 1.2km"
+      ]
+    },
+    "contact": {
+      "title": "Liên hệ",
+      "subtitle": "Kết nối với đội ngũ của chúng tôi",
+      "salesTeam": "Đội ngũ kinh doanh",
+      "propertyManager": "Quản lý cơ sở",
+      "customerService": "Chăm sóc khách hàng",
+      "callNow": "Gọi ngay",
+      "sendMessage": "Gửi tin nhắn",
+      "phone": "Điện thoại",
+      "email": "Email",
+      "socialMedia": "Mạng xã hội",
+      "visitOffice": "Đến văn phòng",
+      "officeHours": "Giờ làm việc",
+      "available24h": "Phục vụ 24/7",
+      "responseTime": "Thời gian phản hồi",
+      "within1hour": "Trong vòng 1 giờ"
+    },
+    "hero": {
+      "badge": "Được tin tưởng bởi 100,000+ khách hàng",
+      "title": "Tìm Kiếm",
+      "titleHighlight": "Khách Sạn Hoàn Hảo",
+      "subtitle": "Khám phá những khách sạn tuyệt vời với chất lượng đã xác minh và giá tốt nhất. Đặt phòng tự tin và tận hưởng kỳ nghỉ khó quên.",
+      "searchTitle": "Tìm Phòng",
+      "dateRange": "Nhận phòng / Trả phòng",
+      "checkIn": "Nhận phòng",
+      "checkOut": "Trả phòng",
+      "guests": "Số khách",
+      "searchButton": "Tìm Phòng",
+      "popularDestinations": "Điểm đến phổ biến:",
+      "watchVideo": "Xem video giới thiệu",
+      "exploreRooms": "Khám Phá Phòng",
+      "contactUs": "Liên Hệ",
+      "stats": {
+        "hotels": "Khách Sạn Đối Tác",
+        "customers": "Khách Hàng Hài Lòng",
+        "rating": "Đánh Giá Trung Bình",
+        "support": "Hỗ Trợ 24/7"
+      },
+      "features": {
+        "verified": "Khách Sạn Xác Minh",
+        "secure": "Đặt Phòng An Toàn",
+        "guarantee": "Đảm Bảo Giá Tốt"
+      }
+    },
+    "featuredRooms": {
+      "badge": "Phòng Nổi Bật",
+      "title": "Khám Phá Phòng Tốt Nhất",
+      "subtitle": "Khám phá những phòng được chọn lọc kỹ càng với chất lượng đã xác minh và sự thoải mái tuyệt vời",
+      "available": "Còn trống",
+      "perNight": "đêm",
+      "singleBed": "đơn",
+      "doubleBed": "đôi",
+      "guests": "khách",
+      "balcony": "Ban công",
+      "bookNow": "Đặt Ngay",
+      "viewDetail": "Xem",
+      "viewAll": "Xem Tất Cả Phòng",
+      "noRooms": "Hiện không có phòng nào",
+      "defaultDescription": "Phòng thoải mái với tiện nghi hiện đại và dịch vụ xuất sắc"
+    },
+    "services": {
+      "badge": "Dịch Vụ",
+      "title": "Tiện Nghi Đẳng Cấp",
+      "subtitle": "Trải nghiệm dịch vụ và cơ sở vật chất cao cấp được thiết kế cho sự thoải mái của bạn",
+      "wifi": {
+        "title": "WiFi Miễn Phí",
+        "description": "Internet tốc độ cao trong toàn bộ khu vực"
+      },
+      "pool": {
+        "title": "Hồ Bơi",
+        "description": "Hồ bơi vô cực với tầm nhìn tuyệt đẹp"
+      },
+      "parking": {
+        "title": "Đỗ Xe Miễn Phí",
+        "description": "Bãi đỗ xe an toàn với trạm sạc EV"
+      },
+      "restaurant": {
+        "title": "Nhà Hàng",
+        "description": "Trải nghiệm ẩm thực đẳng cấp quốc tế"
+      },
+      "concierge": {
+        "title": "Lễ Tân",
+        "description": "Hỗ trợ cá nhân hóa 24/7"
+      },
+      "gym": {
+        "title": "Phòng Gym",
+        "description": "Thiết bị tập luyện hiện đại"
+      },
+      "spa": {
+        "title": "Spa & Thư Giãn",
+        "description": "Liệu pháp spa thư giãn"
+      },
+      "shuttle": {
+        "title": "Đưa Đón Sân Bay",
+        "description": "Dịch vụ đưa đón sân bay miễn phí"
+      },
+      "bannerTitle": "Trải Nghiệm Cuộc Sống Sang Trọng",
+      "bannerSubtitle": "Tất cả dịch vụ được thiết kế để kỳ nghỉ của bạn trở nên khó quên",
+      "roomService": "Dịch Vụ Phòng",
+      "express": "Nhanh Chóng",
+      "laundry": "Giặt Ủi"
+    },
+    "aboutSection": {
+      "badge": "Về Chúng Tôi",
+      "title": "Đối Tác Đặt Phòng Đáng Tin Cậy",
+      "description1": "Từ năm 2015, chúng tôi đã kết nối du khách với những chỗ ở tuyệt vời. Nền tảng của chúng tôi chỉ có những khách sạn đã xác minh đạt tiêu chuẩn chất lượng nghiêm ngặt.",
+      "description2": "Với hơn 500 khách sạn đối tác trên 50+ thành phố, chúng tôi giúp bạn dễ dàng tìm được nơi nghỉ hoàn hảo. Trải nghiệm đặt phòng liền mạch, giá minh bạch và hỗ trợ 24/7.",
+      "highlight1": "Chỉ Khách Sạn Xác Minh",
+      "highlight2": "Đảm Bảo Giá Tốt Nhất",
+      "highlight3": "Hỗ Trợ 24/7",
+      "highlight4": "Xác Nhận Ngay Lập Tức",
+      "yearsExp": "Năm Kinh Nghiệm",
+      "hotels": "Khách Sạn Đối Tác",
+      "customers": "Khách Hàng Hài Lòng",
+      "awardTitle": "Giải Thưởng Nền Tảng",
+      "awardYear": "2024",
+      "learnMore": "Tìm Hiểu Thêm",
+      "contactUs": "Liên Hệ"
+    },
+    "testimonials": {
+      "badge": "Đánh Giá",
+      "title": "Khách Hàng Nói Gì",
+      "subtitle": "Đánh giá thực từ khách hàng đã trải nghiệm dịch vụ của chúng tôi",
+      "role1": "Khách Công Tác",
+      "role2": "Du Lịch Gia Đình",
+      "role3": "Du Lịch Một Mình",
+      "quote1": "Quy trình đặt phòng rất thuận tiện và khách sạn vượt quá mong đợi. Rất khuyến khích!",
+      "quote2": "Hoàn hảo cho kỳ nghỉ gia đình. Phòng sạch sẽ, nhân viên thân thiện và vị trí tuyệt vời.",
+      "quote3": "Nền tảng đặt phòng tốt nhất tôi từng sử dụng. Giá tốt và dịch vụ khách hàng xuất sắc.",
+      "avgRating": "Đánh Giá Trung Bình",
+      "happyCustomers": "Khách Hàng Hài Lòng",
+      "satisfaction": "Tỷ Lệ Hài Lòng",
+      "verified": "Đánh Giá Xác Thực",
+      "secure": "Đặt Phòng An Toàn",
+      "bestPrice": "Đảm Bảo Giá Tốt"
+    },
+    "policy": {
+      "badge": "Tin Tưởng & Bảo Mật",
+      "title": "An Toàn Của Bạn Là Ưu Tiên",
+      "subtitle": "Chúng tôi áp dụng các tiêu chuẩn bảo mật cao nhất để bảo vệ dữ liệu và giao dịch của bạn",
+      "security": {
+        "title": "Bảo Mật Dữ Liệu",
+        "description": "Mã hóa đầu cuối cho tất cả dữ liệu cá nhân"
+      },
+      "privacy": {
+        "title": "Bảo Vệ Quyền Riêng Tư",
+        "description": "Thông tin của bạn không bao giờ được chia sẻ với bên thứ ba"
+      },
+      "terms": {
+        "title": "Điều Khoản Rõ Ràng",
+        "description": "Chính sách minh bạch không có phí ẩn"
+      },
+      "guarantee": {
+        "title": "Đảm Bảo Hoàn Tiền",
+        "description": "Hoàn tiền đầy đủ nếu không hài lòng"
+      },
+      "certTitle": "Chứng Nhận & Tuân Thủ",
+      "certDescription": "Chúng tôi đáp ứng các tiêu chuẩn bảo mật và quyền riêng tư quốc tế cao nhất"
+    },
+    "homeContact": {
+      "badge": "Liên Hệ",
+      "title": "Kết Nối Với Chúng Tôi",
+      "subtitle": "Có câu hỏi? Chúng tôi sẵn sàng hỗ trợ bạn 24/7",
+      "phone": "Điện Thoại",
+      "email": "Email",
+      "address": "Địa Chỉ",
+      "hours": "Giờ Hỗ Trợ",
+      "followUs": "Theo Dõi Chúng Tôi",
+      "formTitle": "Gửi tin nhắn cho chúng tôi",
+      "name": "Họ Tên",
+      "namePlaceholder": "Nhập họ tên của bạn",
+      "nameRequired": "Vui lòng nhập họ tên",
+      "emailPlaceholder": "Nhập email của bạn",
+      "emailRequired": "Vui lòng nhập email",
+      "emailInvalid": "Vui lòng nhập email hợp lệ",
+      "phonePlaceholder": "Nhập số điện thoại",
+      "message": "Tin Nhắn",
+      "messagePlaceholder": "Chúng tôi có thể giúp gì cho bạn?",
+      "messageRequired": "Vui lòng nhập tin nhắn",
+      "submit": "Gửi Tin Nhắn",
+      "successMessage": "Gửi tin nhắn thành công! Chúng tôi sẽ liên hệ lại sớm."
+    },
+    "cta": {
+      "badge": "Bắt Đầu Ngay",
+      "title": "Sẵn Sàng Đặt Kỳ Nghỉ Hoàn Hảo?",
+      "subtitle": "Tham gia cùng hàng nghìn khách hàng hài lòng và tìm nơi nghỉ mơ ước ngay hôm nay",
+      "exploreRooms": "Khám Phá Phòng",
+      "contactUs": "Liên Hệ",
+      "hotline": "Hotline",
+      "email": "Email"
+    }
+  }
+}

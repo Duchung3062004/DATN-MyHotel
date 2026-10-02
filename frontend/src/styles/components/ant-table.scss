@@ -1,0 +1,8 @@
+.ant-table-wrapper {
+  .ant-table-tbody > tr.ant-table-row:hover > td.ant-table-cell-fix-right,
+  .ant-table-tbody
+    > tr.ant-table-row:hover
+    > td.ant-table-cell-fix-right-first {
+    background: var(--ant-table-row-hover-bg) !important;
+  }
+}

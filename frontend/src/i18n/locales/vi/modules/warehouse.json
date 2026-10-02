@@ -1,0 +1,136 @@
+{
+  "warehouse": {
+    "title": "Quản lý kho",
+    "description": "Quản lý danh mục kho, tồn theo khách sạn và nhập xuất (có thể liên kết phụ phí booking khi phát sinh từ bán hàng).",
+    "searchPlaceholder": "Tìm kiếm dữ liệu kho...",
+    "filterHotel": "Lọc theo khách sạn",
+    "tabs": {
+      "items": "Danh mục kho",
+      "inventory": "Tồn kho",
+      "transactions": "Nhập / xuất kho"
+    },
+    "stats": {
+      "supplyItems": "Mặt hàng kho",
+      "inventoryRecords": "Bản ghi tồn kho",
+      "movements": "Giao dịch kho"
+    },
+    "actions": {
+      "addSupplyItem": "Thêm mặt hàng kho",
+      "stockIn": "Nhập thêm hàng",
+      "addHotelProducts": "Thêm sản phẩm cho KS"
+    },
+    "linkHotelProducts": {
+      "title": "Gắn mặt hàng danh mục vào khách sạn",
+      "description": "Chọn khách sạn, sau đó chọn mặt hàng danh mục chưa gán. Nhập giá bán và giá vốn riêng cho từng dòng được tích.",
+      "columnItemType": "Loại",
+      "hotelLabel": "Khách sạn",
+      "hotelPlaceholder": "Chọn khách sạn",
+      "hotelRequired": "Vui lòng chọn khách sạn",
+      "selectHotelInModal": "Chọn khách sạn ở trên để tải danh sách mặt hàng có thể gắn.",
+      "rowSellPrice": "Giá bán",
+      "rowCostPrice": "Giá vốn",
+      "rowSellPlaceholder": "Bắt buộc",
+      "rowCostPlaceholder": "Tùy chọn",
+      "rowSellPriceRequired": "Nhập giá bán hợp lệ (≥ 0) cho mọi dòng đã chọn.",
+      "submit": "Tạo mặt hàng KS",
+      "empty": "Không còn mặt hàng danh mục nào chưa gán — đã liên kết đủ với khách sạn này.",
+      "hint": "Tích từng dòng và nhập giá cho từng mặt hàng, rồi lưu.",
+      "success": "Đã tạo {{count}} mặt hàng khách sạn.",
+      "error": "Không thể tạo mặt hàng khách sạn.",
+      "noneSelected": "Vui lòng chọn ít nhất một mặt hàng trong danh mục."
+    },
+    "supplyCreate": {
+      "title": "Thêm mặt hàng vào danh mục kho",
+      "editTitle": "Sửa mặt hàng danh mục kho",
+      "submit": "Tạo",
+      "itemType": "Loại mặt hàng",
+      "itemTypeRequired": "Vui lòng chọn loại",
+      "itemTypePlaceholder": "Chọn loại",
+      "nameRequired": "Vui lòng nhập tên",
+      "namePlaceholder": "Tên mặt hàng",
+      "categoryPlaceholder": "Chọn trong danh sách hoặc nhập danh mục mới (không bắt buộc)",
+      "unitRequired": "Vui lòng nhập đơn vị",
+      "unitPlaceholder": "Chọn trong danh sách hoặc nhập đơn vị mới (VD: chai, gói, kg)"
+    },
+    "stockIn": {
+      "selectHotelFirst": "Chọn khách sạn để tải mặt hàng đã gán và nhập số lượng nhập kho.",
+      "hotelRequired": "Vui lòng chọn khách sạn",
+      "currentStock": "Tồn hiện tại",
+      "columnItemType": "Loại",
+      "quantityIn": "SL nhập",
+      "quantityPlaceholder": "0",
+      "notes": "Ghi chú",
+      "notesPlaceholder": "Ghi chú chung (tùy chọn)",
+      "submit": "Tạo phiếu nhập",
+      "noHotelItems": "Khách sạn chưa có mặt hàng kho đang hoạt động. Hãy gán mặt hàng kho cho khách sạn trước.",
+      "dateRequired": "Vui lòng chọn ngày giờ"
+    },
+    "table": {
+      "actions": "Thao tác"
+    },
+    "confirm": {
+      "deleteSupplyItem": "Xóa mặt hàng kho này?",
+      "deleteInventory": "Xóa bản ghi tồn kho này?",
+      "deleteTransaction": "Xóa giao dịch này?"
+    },
+    "recordDetail": {
+      "title": "Chi tiết bản ghi"
+    },
+    "inventoryDetail": {
+      "title": "Chi tiết tồn kho",
+      "close": "Đóng",
+      "supplyItemSection": "Mặt hàng kho",
+      "hotelSection": "Khách sạn",
+      "stockSection": "Tồn hiện tại",
+      "transactionsSection": "Giao dịch kho",
+      "minQuantity": "Tồn tối thiểu",
+      "phone": "Điện thoại",
+      "email": "Email",
+      "address": "Địa chỉ",
+      "noTransactions": "Chưa có giao dịch nào cho tồn kho này.",
+      "loadError": "Không tải được chi tiết tồn kho."
+    },
+    "inventoryTransactionEdit": {
+      "title": "Sửa giao dịch kho",
+      "typeRequired": "Vui lòng chọn loại",
+      "quantityRequired": "Vui lòng nhập số lượng",
+      "dateRequired": "Vui lòng chọn ngày giờ"
+    },
+    "exportColumns": {
+      "name": "Tên",
+      "category": "Danh mục",
+      "unit": "Đơn vị",
+      "supplyItem": "Mặt hàng kho",
+      "hotel": "Khách sạn",
+      "location": "Vị trí",
+      "quantity": "Số lượng",
+      "type": "Loại",
+      "date": "Ngày",
+      "notes": "Ghi chú",
+      "room": "Phòng",
+      "customer": "Khách hàng",
+      "consumedAt": "Thời điểm tiêu thụ",
+      "bookingChargeId": "Phụ phí booking"
+    },
+    "messages": {
+      "exportNoData": "Không có dữ liệu để xuất",
+      "exportSuccess": "Xuất file thành công",
+      "deleteSuccess": "Đã xóa thành công",
+      "deleteFailed": "Xóa thất bại",
+      "updateSuccess": "Cập nhật thành công",
+      "updateFailed": "Cập nhật thất bại",
+      "stockInSuccess": "Đã tạo phiếu nhập kho",
+      "stockInFailed": "Không thể tạo phiếu nhập kho",
+      "batchStockInSuccess": "Đã tạo {{count}} phiếu nhập kho.",
+      "stockInNothing": "Nhập số lượng lớn hơn 0 cho ít nhất một mặt hàng.",
+      "createSupplySuccess": "Đã tạo mặt hàng kho",
+      "createSupplyFailed": "Không thể tạo mặt hàng kho"
+    },
+    "create": "Tạo mới",
+    "edit": "Sửa",
+    "delete": "Xóa",
+    "search": "Tìm kiếm",
+    "exportFile": "Xuất file",
+    "refresh": "Làm mới"
+  }
+}

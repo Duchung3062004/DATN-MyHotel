@@ -1,0 +1,141 @@
+{
+  "technician": {
+    "dashboard": {
+      "title": "Technician Dashboard",
+      "description": "Overview of your work and performance",
+      "stats": {
+        "totalTickets": "Total Tickets",
+        "openTickets": "Open Tickets",
+        "inProgress": "In Progress",
+        "completed": "Completed"
+      },
+      "recentTickets": "Recent Tickets",
+      "recentWorkLogs": "Recent Work Logs",
+      "noTickets": "No recent tickets",
+      "noWorkLogs": "No recent work logs",
+      "performance": {
+        "title": "Performance Overview",
+        "completionRate": "Completion Rate",
+        "avgResponseTime": "Avg Response Time",
+        "customerSatisfaction": "Customer Satisfaction"
+      },
+      "thisWeek": {
+        "title": "This Week",
+        "ticketsCompleted": "Tickets Completed",
+        "hoursWorked": "Hours Worked",
+        "avgTicketTime": "Avg Ticket Time"
+      },
+      "quickActions": {
+        "title": "Quick Actions",
+        "viewTickets": "View All Tickets",
+        "viewWorkLogs": "View Work Logs",
+        "openTickets": "Open Tickets"
+      }
+    },
+    "tickets": {
+      "title": "My Tickets",
+      "description": "Manage your assigned tickets",
+      "stats": {
+        "total": "Total",
+        "open": "Open",
+        "inProgress": "In Progress",
+        "completed": "Completed"
+      },
+      "table": {
+        "title": "Title",
+        "unit": "Unit",
+        "priority": "Priority",
+        "status": "Status",
+        "createdAt": "Created At",
+        "actions": "Actions"
+      },
+      "priority": {
+        "high": "High",
+        "medium": "Medium",
+        "low": "Low"
+      },
+      "status": {
+        "open": "Open",
+        "in_progress": "In Progress",
+        "completed": "Completed",
+        "cancelled": "Cancelled"
+      },
+      "detail": {
+        "title": "Ticket Details",
+        "description": "Description",
+        "location": "Location",
+        "unit": "Unit",
+        "building": "Building",
+        "floor": "Floor",
+        "category": "Category",
+        "timeline": "Timeline",
+        "createdAt": "Created At",
+        "updatedAt": "Updated At",
+        "comments": "Comments"
+      },
+      "updateStatus": {
+        "title": "Update Status",
+        "status": "Status",
+        "statusRequired": "Please select status"
+      },
+      "addComment": {
+        "title": "Add Comment",
+        "comment": "Comment",
+        "commentRequired": "Please enter comment"
+      },
+      "addComment": "Add Comment",
+      "updateStatus": "Update Status",
+      "updateStatusSuccess": "Status updated successfully",
+      "addCommentSuccess": "Comment added successfully"
+    },
+    "workLogs": {
+      "title": "Work Logs",
+      "description": "Track your work activities and time",
+      "create": "Create Work Log",
+      "stats": {
+        "total": "Total Logs",
+        "thisWeek": "This Week",
+        "thisMonth": "This Month",
+        "totalHours": "Total Hours"
+      },
+      "table": {
+        "date": "Date",
+        "ticket": "Ticket",
+        "location": "Location",
+        "time": "Time",
+        "type": "Type",
+        "actions": "Actions"
+      },
+      "workType": {
+        "maintenance": "Maintenance",
+        "repair": "Repair",
+        "inspection": "Inspection",
+        "installation": "Installation"
+      },
+      "create": {
+        "title": "Create Work Log"
+      },
+      "edit": {
+        "title": "Edit Work Log"
+      },
+      "form": {
+        "date": "Date",
+        "dateRequired": "Please select date",
+        "timeRange": "Time Range",
+        "timeRangeRequired": "Please select time range",
+        "ticket": "Ticket",
+        "ticketRequired": "Please select ticket",
+        "selectTicket": "Select ticket",
+        "workType": "Work Type",
+        "workTypeRequired": "Please select work type",
+        "description": "Description",
+        "descriptionRequired": "Please enter description"
+      },
+      "createSuccess": "Work log created successfully",
+      "updateSuccess": "Work log updated successfully",
+      "deleteSuccess": "Work log deleted successfully",
+      "deleteConfirm": "Delete Work Log",
+      "deleteConfirmContent": "Are you sure you want to delete this work log?"
+    }
+  }
+}

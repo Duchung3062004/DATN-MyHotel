@@ -1,0 +1,141 @@
+{
+  "technician": {
+    "dashboard": {
+      "title": "Bảng điều khiển kỹ thuật viên",
+      "description": "Tổng quan về công việc và hiệu suất của bạn",
+      "stats": {
+        "totalTickets": "Tổng phiếu yêu cầu",
+        "openTickets": "Phiếu mở",
+        "inProgress": "Đang xử lý",
+        "completed": "Hoàn thành"
+      },
+      "recentTickets": "Phiếu yêu cầu gần đây",
+      "recentWorkLogs": "Nhật ký công việc gần đây",
+      "noTickets": "Không có phiếu yêu cầu gần đây",
+      "noWorkLogs": "Không có nhật ký công việc gần đây",
+      "performance": {
+        "title": "Tổng quan hiệu suất",
+        "completionRate": "Tỷ lệ hoàn thành",
+        "avgResponseTime": "Thời gian phản hồi trung bình",
+        "customerSatisfaction": "Sự hài lòng khách hàng"
+      },
+      "thisWeek": {
+        "title": "Tuần này",
+        "ticketsCompleted": "Phiếu hoàn thành",
+        "hoursWorked": "Giờ làm việc",
+        "avgTicketTime": "Thời gian trung bình/phiếu"
+      },
+      "quickActions": {
+        "title": "Thao tác nhanh",
+        "viewTickets": "Xem tất cả phiếu",
+        "viewWorkLogs": "Xem nhật ký công việc",
+        "openTickets": "Phiếu mở"
+      }
+    },
+    "tickets": {
+      "title": "Phiếu yêu cầu của tôi",
+      "description": "Quản lý các phiếu yêu cầu được giao",
+      "stats": {
+        "total": "Tổng",
+        "open": "Mở",
+        "inProgress": "Đang xử lý",
+        "completed": "Hoàn thành"
+      },
+      "table": {
+        "title": "Tiêu đề",
+        "unit": "Căn hộ",
+        "priority": "Độ ưu tiên",
+        "status": "Trạng thái",
+        "createdAt": "Ngày tạo",
+        "actions": "Thao tác"
+      },
+      "priority": {
+        "high": "Cao",
+        "medium": "Trung bình",
+        "low": "Thấp"
+      },
+      "status": {
+        "open": "Mở",
+        "in_progress": "Đang xử lý",
+        "completed": "Hoàn thành",
+        "cancelled": "Hủy"
+      },
+      "detail": {
+        "title": "Chi tiết phiếu yêu cầu",
+        "description": "Mô tả",
+        "location": "Vị trí",
+        "unit": "Căn hộ",
+        "building": "Tòa nhà",
+        "floor": "Tầng",
+        "category": "Danh mục",
+        "timeline": "Thời gian",
+        "createdAt": "Ngày tạo",
+        "updatedAt": "Ngày cập nhật",
+        "comments": "Bình luận"
+      },
+      "updateStatus": {
+        "title": "Cập nhật trạng thái",
+        "status": "Trạng thái",
+        "statusRequired": "Vui lòng chọn trạng thái"
+      },
+      "addComment": {
+        "title": "Thêm bình luận",
+        "comment": "Bình luận",
+        "commentRequired": "Vui lòng nhập bình luận"
+      },
+      "addComment": "Thêm bình luận",
+      "updateStatus": "Cập nhật trạng thái",
+      "updateStatusSuccess": "Cập nhật trạng thái thành công",
+      "addCommentSuccess": "Thêm bình luận thành công"
+    },
+    "workLogs": {
+      "title": "Nhật ký công việc",
+      "description": "Theo dõi hoạt động và thời gian làm việc",
+      "create": "Tạo nhật ký",
+      "stats": {
+        "total": "Tổng nhật ký",
+        "thisWeek": "Tuần này",
+        "thisMonth": "Tháng này",
+        "totalHours": "Tổng giờ"
+      },
+      "table": {
+        "date": "Ngày",
+        "ticket": "Phiếu",
+        "location": "Vị trí",
+        "time": "Thời gian",
+        "type": "Loại",
+        "actions": "Thao tác"
+      },
+      "workType": {
+        "maintenance": "Bảo trì",
+        "repair": "Sửa chữa",
+        "inspection": "Kiểm tra",
+        "installation": "Lắp đặt"
+      },
+      "create": {
+        "title": "Tạo nhật ký công việc"
+      },
+      "edit": {
+        "title": "Chỉnh sửa nhật ký công việc"
+      },
+      "form": {
+        "date": "Ngày",
+        "dateRequired": "Vui lòng chọn ngày",
+        "timeRange": "Khung giờ",
+        "timeRangeRequired": "Vui lòng chọn khung giờ",
+        "ticket": "Phiếu",
+        "ticketRequired": "Vui lòng chọn phiếu",
+        "selectTicket": "Chọn phiếu",
+        "workType": "Loại công việc",
+        "workTypeRequired": "Vui lòng chọn loại công việc",
+        "description": "Mô tả",
+        "descriptionRequired": "Vui lòng nhập mô tả"
+      },
+      "createSuccess": "Tạo nhật ký thành công",
+      "updateSuccess": "Cập nhật nhật ký thành công",
+      "deleteSuccess": "Xóa nhật ký thành công",
+      "deleteConfirm": "Xóa nhật ký công việc",
+      "deleteConfirmContent": "Bạn có chắc chắn muốn xóa nhật ký này?"
+    }
+  }
+}

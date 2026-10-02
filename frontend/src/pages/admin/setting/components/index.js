@@ -1,0 +1,6 @@
+export { default as SettingGeneralTab } from './SettingGeneralTab'
+export { default as SettingSecurityTab } from './SettingSecurityTab'
+export { default as SettingNotificationsTab } from './SettingNotificationsTab'
+export { default as SettingIntegrationsTab } from './SettingIntegrationsTab'
+export { default as SettingMaintenanceTab } from './SettingMaintenanceTab'
+export { default as SettingActionButtons } from './SettingActionButtons'

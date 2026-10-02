@@ -1,0 +1,100 @@
+{
+  "common": {
+    "add": "Add",
+    "all": "All",
+    "back": "Back",
+    "cancel": "Cancel",
+    "comingSoon": "Coming soon",
+    "confirm": "Confirm",
+    "copied": "Copied to clipboard",
+    "create": "Create New",
+    "delete": "Delete",
+    "edit": "Edit",
+    "filter": "Filter",
+    "items": "items",
+    "loading": "Loading...",
+    "next": "Next",
+    "no": "No",
+    "noData": "No data available",
+    "notFound": "Not found",
+    "of": "of",
+    "page": "Page",
+    "photos": "Photos",
+    "previous": "Previous",
+    "reset": "Reset",
+    "save": "Save",
+    "search": "Search",
+    "submit": "Submit",
+    "total": "Total",
+    "view": "View",
+    "yes": "Yes",
+    "buttons": {
+      "submit": "Submit",
+      "cancel": "Cancel",
+      "save": "Save",
+      "delete": "Delete",
+      "edit": "Edit",
+      "view": "View",
+      "search": "Search",
+      "filter": "Filter",
+      "export": "Export",
+      "back": "Back",
+      "confirm": "Confirm"
+    },
+    "labels": {
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone",
+      "address": "Address",
+      "date": "Date",
+      "status": "Status",
+      "action": "Action"
+    },
+    "dateRanges": {
+      "today": "Today",
+      "last7Days": "Last 7 Days",
+      "last30Days": "Last 30 Days",
+      "yesterday": "Yesterday",
+      "thisWeek": "This Week",
+      "lastWeek": "Last Week",
+      "thisMonth": "This Month",
+      "lastMonth": "Last Month"
+    },
+    "messages": {
+      "success": "Operation completed successfully",
+      "error": "An error occurred",
+      "warning": "Warning",
+      "info": "Information",
+      "sessionExpired": "Session expired. Please sign in again.",
+      "forbidden": "You do not have permission to perform this action.",
+      "notFound": "The requested resource was not found.",
+      "validationFailed": "Validation failed. Please check your input.",
+      "serverError": "Server error. Please try again later.",
+      "unknownError": "An unexpected error occurred.",
+      "networkError": "Network error. Please check your connection."
+    }
+  },
+  "forms": {
+    "required": "This field is required",
+    "invalidEmail": "Invalid email format",
+    "passwordTooShort": "Password must be at least 6 characters",
+    "passwordsNotMatch": "Passwords do not match",
+    "invalidPhone": "Invalid phone number"
+  },
+  "resident": {
+    "dashboard": "Resident Dashboard",
+    "myBills": "My Bills",
+    "myTickets": "My Tickets",
+    "announcements": "Announcements"
+  },
+  "guard": {
+    "attendance": "Attendance Management"
+  },
+  "cleaner": {
+    "taskList": "Task List",
+    "uploadProof": "Upload Proof of Work"
+  },
+  "footer": {
+    "allRightsReserved": "All rights reserved"
+  }
+}

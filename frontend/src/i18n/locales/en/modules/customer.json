@@ -1,0 +1,66 @@
+{
+  "customer": {
+    "myBookings": {
+      "empty": "You have no bookings yet.",
+      "reviewAction": "Review",
+      "reviewModal": {
+        "title": "Booking Review",
+        "description": "Please share your stay experience.",
+        "submit": "Submit Review",
+        "update": "Update Review",
+        "ratingLabel": "Rating",
+        "ratingRequired": "Please select a rating",
+        "commentLabel": "Comment",
+        "commentPlaceholder": "Enter your comment",
+        "commentMax": "Comment must be less than 1000 characters",
+        "createSuccess": "Review submitted successfully",
+        "updateSuccess": "Review updated successfully",
+        "submitError": "Unable to submit review. Please try again."
+      }
+    },
+    "bookingDetail": {
+      "title": "Booking Detail"
+    },
+    "payment": {
+      "title": "Payment"
+    },
+    "review": {
+      "title": "Write a Review"
+    },
+    "myVouchers": {
+      "empty": "You have no vouchers."
+    },
+    "notifications": {
+      "empty": "No notifications."
+    }
+  },
+  "profile": {
+    "title": "My Profile",
+    "personalInfo": "Personal Information",
+    "fullName": "Full Name",
+    "fullNamePlaceholder": "Enter your full name",
+    "emailPlaceholder": "Enter your email",
+    "phonePlaceholder": "Enter your phone number",
+    "idNumber": "ID Number",
+    "idNumberPlaceholder": "Enter your ID number",
+    "addressPlaceholder": "Enter your address",
+    "unnamed": "Unnamed User",
+    "updateSuccess": "Profile updated successfully",
+    "updateError": "Failed to update profile",
+    "avatarUpdateSuccess": "Avatar updated successfully",
+    "avatarUpdateError": "Failed to update avatar",
+    "avatarInvalidType": "Please upload an image file",
+    "avatarTooLarge": "Image must be smaller than 5MB",
+    "changePassword": "Change Password",
+    "changePasswordDesc": "Update your password to keep your account secure",
+    "currentPassword": "Current Password",
+    "currentPasswordPlaceholder": "Enter current password",
+    "newPassword": "New Password",
+    "newPasswordPlaceholder": "Enter new password",
+    "confirmPassword": "Confirm Password",
+    "confirmPasswordPlaceholder": "Confirm new password",
+    "updatePassword": "Update Password",
+    "passwordChangeSuccess": "Password changed successfully",
+    "passwordChangeError": "Failed to change password"
+  }
+}

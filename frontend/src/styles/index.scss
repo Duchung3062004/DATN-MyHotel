@@ -1,0 +1,24 @@
+@use "./pages/public/header-container.scss";
+@use "./components/text.scss";
+@use "./components/scrollbar.scss";
+@use "./components/carousel-custom.scss";
+@use "./components/hero.scss";
+@use "./components/ant-table.scss";
+
+:root,
+html[data-theme="light"] {
+  --ant-table-fixed-cell-bg: #ffffff;
+  --ant-table-row-hover-bg: #ffffff;
+  --ant-table-selected-row-bg: #e6f4ff;
+}
+
+html.dark,
+html[data-theme="dark"] {
+  --ant-table-fixed-cell-bg: #1f1f1f;
+  --ant-table-row-hover-bg: #1f1f1f;
+  --ant-table-selected-row-bg: rgba(24, 144, 255, 0.2);
+}
+/* Smooth scrolling for the entire page */
+html {
+  scroll-behavior: smooth;
+}

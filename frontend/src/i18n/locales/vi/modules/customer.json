@@ -1,0 +1,66 @@
+{
+  "customer": {
+    "myBookings": {
+      "empty": "Bạn chưa có đặt phòng nào.",
+      "reviewAction": "Đánh giá",
+      "reviewModal": {
+        "title": "Đánh giá đặt phòng",
+        "description": "Vui lòng chia sẻ trải nghiệm của bạn về lần lưu trú này.",
+        "submit": "Gửi đánh giá",
+        "update": "Cập nhật đánh giá",
+        "ratingLabel": "Số sao",
+        "ratingRequired": "Vui lòng chọn số sao",
+        "commentLabel": "Nhận xét",
+        "commentPlaceholder": "Nhập nhận xét của bạn",
+        "commentMax": "Nhận xét không được vượt quá 1000 ký tự",
+        "createSuccess": "Gửi đánh giá thành công",
+        "updateSuccess": "Cập nhật đánh giá thành công",
+        "submitError": "Không thể gửi đánh giá. Vui lòng thử lại."
+      }
+    },
+    "bookingDetail": {
+      "title": "Chi tiết đặt phòng"
+    },
+    "payment": {
+      "title": "Thanh toán"
+    },
+    "review": {
+      "title": "Viết đánh giá"
+    },
+    "myVouchers": {
+      "empty": "Bạn chưa có voucher nào."
+    },
+    "notifications": {
+      "empty": "Chưa có thông báo."
+    }
+  },
+  "profile": {
+    "title": "Hồ sơ của tôi",
+    "personalInfo": "Thông tin cá nhân",
+    "fullName": "Họ và tên",
+    "fullNamePlaceholder": "Nhập họ và tên",
+    "emailPlaceholder": "Nhập email",
+    "phonePlaceholder": "Nhập số điện thoại",
+    "idNumber": "Số CMND/CCCD",
+    "idNumberPlaceholder": "Nhập số CMND/CCCD",
+    "addressPlaceholder": "Nhập địa chỉ",
+    "unnamed": "Chưa đặt tên",
+    "updateSuccess": "Cập nhật hồ sơ thành công",
+    "updateError": "Cập nhật hồ sơ thất bại",
+    "avatarUpdateSuccess": "Cập nhật ảnh đại diện thành công",
+    "avatarUpdateError": "Cập nhật ảnh đại diện thất bại",
+    "avatarInvalidType": "Vui lòng tải lên file ảnh",
+    "avatarTooLarge": "Ảnh phải nhỏ hơn 5MB",
+    "changePassword": "Đổi mật khẩu",
+    "changePasswordDesc": "Cập nhật mật khẩu để bảo mật tài khoản",
+    "currentPassword": "Mật khẩu hiện tại",
+    "currentPasswordPlaceholder": "Nhập mật khẩu hiện tại",
+    "newPassword": "Mật khẩu mới",
+    "newPasswordPlaceholder": "Nhập mật khẩu mới",
+    "confirmPassword": "Xác nhận mật khẩu",
+    "confirmPasswordPlaceholder": "Xác nhận mật khẩu mới",
+    "updatePassword": "Cập nhật mật khẩu",
+    "passwordChangeSuccess": "Đổi mật khẩu thành công",
+    "passwordChangeError": "Đổi mật khẩu thất bại"
+  }
+}

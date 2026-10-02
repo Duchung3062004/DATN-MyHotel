@@ -1,0 +1,12 @@
+{
+  "toast": {
+    "roomTaken": "Room is already taken",
+    "roomNumberTaken": "Room number already exists",
+    "createRoomSuccess": "Room created successfully",
+    "updateRoomSuccess": "Room updated successfully",
+    "deleteRoomSuccess": "Room deleted successfully",
+    "createRoomError": "Failed to create room",
+    "updateRoomError": "Failed to update room",
+    "deleteRoomError": "Failed to delete room"
+  }
+}

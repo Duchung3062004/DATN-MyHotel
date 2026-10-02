@@ -1,0 +1,17 @@
+{
+  "staff": {
+    "dashboard": {
+      "title": "Dashboard",
+      "todayBookings": "Today's Bookings",
+      "checkIns": "Check-ins Today",
+      "checkOuts": "Check-outs Today",
+      "todayRevenue": "Today's Revenue",
+      "roomsToClean": "Rooms to Clean",
+      "revenueTrend": "Revenue Trend",
+      "roomStatus": "Room Status",
+      "todayTasks": "Today's Tasks",
+      "recentBookings": "Recent Bookings",
+      "viewAll": "View All"
+    }
+  }
+}

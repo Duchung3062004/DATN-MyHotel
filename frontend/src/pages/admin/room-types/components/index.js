@@ -1,0 +1,5 @@
+export { default as RoomTypeStats } from './RoomTypeStats'
+export { default as RoomTypeToolbar } from './RoomTypeToolbar'
+export { default as RoomTypeTable } from './RoomTypeTable'
+export { default as RoomTypeDetailModal } from './RoomTypeDetailModal'
+export { default as RoomTypeFormDrawer } from './RoomTypeFormDrawer'
