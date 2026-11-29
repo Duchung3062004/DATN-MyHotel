@@ -85,7 +85,7 @@ class RoomService {
         attributes: [],
         required: false,
         where: {
-          status: { [Op.ne]: 'CANCELLED' },
+          status: { [Op.in]: ['PENDING', 'CONFIRMED', 'CHECKED_IN'] },
           checkinDate: { [Op.lt]: new Date(checkoutDate) },
           checkoutDate: { [Op.gt]: new Date(checkinDate) }
         }
@@ -127,7 +127,7 @@ class RoomService {
     };
   }
 
-  async getRoomsWithBookings(filters = {}) {
+  async getRoomsWithBookings(filters = {}, hotelIds) {
     const {
       page = 1,
       limit = 10,
@@ -141,7 +141,12 @@ class RoomService {
     const offset = (normalizedPage - 1) * normalizedLimit;
 
     const whereClause = {};
-    if (hotelId) whereClause.hotelId = hotelId;
+    if (hotelIds) {
+      const allowed = hotelId ? hotelIds.filter(id => id.toLowerCase() === hotelId.toLowerCase()) : hotelIds;
+      whereClause.hotelId = { [Op.in]: allowed };
+    } else if (hotelId) {
+      whereClause.hotelId = hotelId;
+    }
     if (capacity !== undefined) whereClause.capacity = parseInt(capacity, 10);
     if (bedSingle !== undefined) whereClause.bedSingle = parseInt(bedSingle, 10);
     if (bedDouble !== undefined) whereClause.bedDouble = parseInt(bedDouble, 10);

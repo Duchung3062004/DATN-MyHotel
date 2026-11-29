@@ -1,12 +1,16 @@
 import express from 'express';
 import roomController from './room.controller.js';
 import roomValidation from './room.validation.js';
-import { authenticate } from '../../middlewares/auth.middleware.js';
+import { authenticate, authorize } from '../../middlewares/auth.middleware.js';
+import { getHotelAccess } from '../../middlewares/hotel-access.js';
 
 const router = express.Router();
-router.get('/booking', roomValidation.getRoomsWithBookings, roomController.getRoomsWithBookings);
+router.get('/booking', authenticate, authorize('Staff', 'staff', 'Admin', 'admin'),
+  roomValidation.getRoomsWithBookings, async (req, res, next) => {
+    req.hotelAccess = await getHotelAccess(req.user);
+    next();
+  }, roomController.getRoomsWithBookings);
 router.get('/', roomValidation.getAllRooms, roomController.getAllRooms);
-// router.use(authenticate);
 
 router.post('/', roomValidation.createRoom, roomController.createRoom);
 router.get('/statistic', roomController.getStatistics);

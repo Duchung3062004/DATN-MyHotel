@@ -115,9 +115,10 @@ router.use('/api', (req, res) => {
 
 // Global error handler
 router.use((error, req, res, next) => {
-  console.error('Global error handler:', error);
+  const status = error.status || 500;
+  if (status >= 500) console.error('Global error handler:', error);
 
-  res.status(error.status || 500).json({
+  res.status(status).json({
     success: false,
     message: error.message || 'Internal server error',
     code: error.code || 'INTERNAL_ERROR',

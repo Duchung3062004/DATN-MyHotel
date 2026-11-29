@@ -1,17 +1,26 @@
 import bookingService from './booking.service.js';
+import { accessError } from '../../middlewares/hotel-access.js';
+
+const bookingFields = [
+  'roomId', 'customerId', 'checkinDate', 'checkoutDate', 'status', 'voucherId', 'createdByStaffId',
+  'extraAmount', 'pricePerNight', 'discountAmount', 'roomSubtotal', 'totalPrice', 'paymentStatus', 'note'
+];
+
+function bookingFieldsFrom(data) {
+  return Object.fromEntries(bookingFields.filter(field => Object.hasOwn(data, field)).map(field => [field, data[field]]));
+}
 
 class BookingController {
   async getAllBookings(req, res, next) {
     try {
       const filters = req.query;
-      const result = await bookingService.getAllBookings(filters);
+      const result = await bookingService.getAllBookings(filters, req.hotelAccess);
 
       res.status(200).json({
         success: true,
         data: result
       });
     } catch (error) {
-      console.error('Get all bookings error:', error);
       next(error);
     }
   }
@@ -19,7 +28,7 @@ class BookingController {
   async getBookingById(req, res, next) {
     try {
       const { id } = req.params;
-      const booking = await bookingService.getBookingById(id);
+      const booking = await bookingService.getBookingById(id, false, req.hotelAccess);
 
       if (!booking) {
         return res.status(404).json({
@@ -34,21 +43,19 @@ class BookingController {
         data: booking
       });
     } catch (error) {
-      console.error('Get booking by ID error:', error);
       next(error);
     }
   }
 
   async createBooking(req, res, next) {
     try {
-      const booking = await bookingService.createBooking(req.body);
+      const booking = await bookingService.createBooking(bookingFieldsFrom(req.body), req.hotelAccess);
 
       res.status(201).json({
         success: true,
         data: booking
       });
     } catch (error) {
-      console.error('Create booking error:', error);
       next(error);
     }
   }
@@ -56,14 +63,18 @@ class BookingController {
   async updateBooking(req, res, next) {
     try {
       const { id } = req.params;
-      const booking = await bookingService.updateBooking(id, req.body);
+      const changes = bookingFieldsFrom(req.body);
+      if (req.hotelAccess.customerId &&
+          (changes.status !== 'CANCELLED' || Object.keys(changes).length !== 1)) {
+        throw accessError(403, 'INSUFFICIENT_PERMISSIONS', 'Customers may only cancel their own bookings');
+      }
+      const booking = await bookingService.updateBooking(id, changes, req.hotelAccess);
 
       res.status(200).json({
         success: true,
         data: booking
       });
     } catch (error) {
-      console.error('Update booking error:', error);
       next(error);
     }
   }
@@ -71,14 +82,13 @@ class BookingController {
   async deleteBooking(req, res, next) {
     try {
       const { id } = req.params;
-      await bookingService.deleteBooking(id);
+      await bookingService.deleteBooking(id, req.hotelAccess);
 
       res.status(200).json({
         success: true,
         data: true
       });
     } catch (error) {
-      console.error('Delete booking error:', error);
       next(error);
     }
   }
@@ -92,7 +102,6 @@ class BookingController {
         data: result
       });
     } catch (error) {
-      console.error('Get booking statistics error:', error);
       next(error);
     }
   }
@@ -100,14 +109,13 @@ class BookingController {
   async restoreBooking(req, res, next) {
     try {
       const { id } = req.params;
-      const booking = await bookingService.restoreBooking(id);
+      const booking = await bookingService.restoreBooking(id, req.hotelAccess);
 
       res.status(200).json({
         success: true,
         data: booking
       });
     } catch (error) {
-      console.error('Restore booking error:', error);
       next(error);
     }
   }

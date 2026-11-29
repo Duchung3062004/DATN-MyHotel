@@ -44,7 +44,10 @@ class PaymentService {
   async createPayment(data) {
     const transaction = await sequelize.transaction();
     try {
-      const booking = await Booking.findByPk(data.bookingId, { transaction });
+      const booking = await Booking.findByPk(data.bookingId, {
+        transaction,
+        lock: transaction.LOCK.UPDATE
+      });
       if (!booking) {
         throw new Error('Booking not found');
       }

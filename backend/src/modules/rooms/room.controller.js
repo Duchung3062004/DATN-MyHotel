@@ -3,7 +3,7 @@ import roomService from './room.service.js';
 class RoomController {
   async getRoomsWithBookings(req, res) {
     try {
-      const result = await roomService.getRoomsWithBookings(req.query);
+      const result = await roomService.getRoomsWithBookings(req.query, req.hotelAccess.hotelIds);
       res.status(200).json({
         success: true,
         message: 'Rooms with active and upcoming bookings retrieved successfully',

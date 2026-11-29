@@ -12,37 +12,80 @@ const toInt = (v) => {
   return Number.isFinite(x) ? x : 0;
 };
 
+const scopedDashboard = `
+  WITH dashboard_rooms AS (
+    SELECT * FROM rooms WHERE hotelId IN (:dashboardHotelIds)
+  ), dashboard_bookings AS (
+    SELECT b.* FROM bookings b INNER JOIN dashboard_rooms r ON r.id = b.roomId
+  ), dashboard_payments AS (
+    SELECT p.* FROM payments p INNER JOIN dashboard_bookings b ON b.id = p.bookingId
+  ), dashboard_users AS (
+    SELECT u.* FROM users u WHERE EXISTS (
+      SELECT 1 FROM dashboard_bookings b WHERE b.customerId = u.id AND b.deletedAt IS NULL
+    )
+  ), dashboard_hotel_staffs AS (
+    SELECT * FROM hotel_staffs WHERE hotelId IN (:dashboardHotelIds)
+  ), dashboard_reviews AS (
+    SELECT rv.* FROM reviews rv INNER JOIN dashboard_bookings b ON b.id = rv.bookingId
+  ), dashboard_expense_vouchers AS (
+    SELECT * FROM expense_vouchers WHERE hotelId IN (:dashboardHotelIds)
+  ), dashboard_booking_charges AS (
+    SELECT bc.* FROM booking_charges bc INNER JOIN dashboard_bookings b ON b.id = bc.bookingId
+  ), dashboard_inventories AS (
+    SELECT * FROM inventories WHERE hotelId IN (:dashboardHotelIds)
+  )
+`;
+
 class DashboardService {
+  constructor(hotelIds = null) {
+    this.hotelIds = hotelIds;
+  }
+
+  forHotels(hotelIds) {
+    return new DashboardService(hotelIds);
+  }
+
+  _table(name) {
+    return this.hotelIds ? 'dashboard_' + name : name;
+  }
+
+  _query(sql, replacements) {
+    if (!this.hotelIds) return sequelize.query(sql, { replacements });
+    return sequelize.query(scopedDashboard + sql, {
+      replacements: { ...replacements, dashboardHotelIds: this.hotelIds }
+    });
+  }
+
   async _qOne(sql, replacements = {}) {
-    const [rows] = await sequelize.query(sql, { replacements });
+    const [rows] = await this._query(sql, replacements);
     return rows?.[0] ?? null;
   }
 
   async _qAll(sql, replacements = {}) {
-    const [rows] = await sequelize.query(sql, { replacements });
+    const [rows] = await this._query(sql, replacements);
     return rows ?? [];
   }
 
   async getOverview() {
     const revenueTodayRow = await this._qOne(`
       SELECT COALESCE(SUM(amount), 0) AS v
-      FROM payments
+      FROM ${this._table('payments')}
       WHERE deletedAt IS NULL AND DATE(createdAt) = CURDATE()
     `);
     const revenueMonthRow = await this._qOne(`
       SELECT COALESCE(SUM(amount), 0) AS v
-      FROM payments
+      FROM ${this._table('payments')}
       WHERE deletedAt IS NULL
         AND YEAR(createdAt) = YEAR(CURDATE()) AND MONTH(createdAt) = MONTH(CURDATE())
     `);
     const revenueYearRow = await this._qOne(`
       SELECT COALESCE(SUM(amount), 0) AS v
-      FROM payments
+      FROM ${this._table('payments')}
       WHERE deletedAt IS NULL AND YEAR(createdAt) = YEAR(CURDATE())
     `);
     const revenueLastMonthRow = await this._qOne(`
       SELECT COALESCE(SUM(amount), 0) AS v
-      FROM payments
+      FROM ${this._table('payments')}
       WHERE deletedAt IS NULL
         AND createdAt >= DATE_SUB(DATE_FORMAT(CURDATE(), '%Y-%m-01'), INTERVAL 1 MONTH)
         AND createdAt < DATE_FORMAT(CURDATE(), '%Y-%m-01')
@@ -59,7 +102,7 @@ class DashboardService {
 
     const bookingStatusRows = await this._qAll(`
       SELECT status, COUNT(*) AS cnt
-      FROM bookings
+      FROM ${this._table('bookings')}
       WHERE deletedAt IS NULL
       GROUP BY status
     `);
@@ -68,30 +111,30 @@ class DashboardService {
     );
 
     const bookingsTotalRow = await this._qOne(`
-      SELECT COUNT(*) AS cnt FROM bookings WHERE deletedAt IS NULL
+      SELECT COUNT(*) AS cnt FROM ${this._table('bookings')} WHERE deletedAt IS NULL
     `);
     const bookingsTodayRow = await this._qOne(`
-      SELECT COUNT(*) AS cnt FROM bookings WHERE deletedAt IS NULL AND DATE(createdAt) = CURDATE()
+      SELECT COUNT(*) AS cnt FROM ${this._table('bookings')} WHERE deletedAt IS NULL AND DATE(createdAt) = CURDATE()
     `);
 
     const roomsTotalRow = await this._qOne(`
-      SELECT COUNT(*) AS cnt FROM rooms WHERE deletedAt IS NULL
+      SELECT COUNT(*) AS cnt FROM ${this._table('rooms')} WHERE deletedAt IS NULL
     `);
     const maintenanceRow = await this._qOne(`
-      SELECT COUNT(*) AS cnt FROM rooms WHERE deletedAt IS NULL AND status = 'LOCK'
+      SELECT COUNT(*) AS cnt FROM ${this._table('rooms')} WHERE deletedAt IS NULL AND status = 'LOCK'
     `);
     const occupiedRow = await this._qOne(`
       SELECT COUNT(DISTINCT roomId) AS cnt
-      FROM bookings
+      FROM ${this._table('bookings')}
       WHERE deletedAt IS NULL AND status = 'CHECKED_IN'
     `);
     const availableRow = await this._qOne(`
       SELECT COUNT(*) AS cnt
-      FROM rooms r
+      FROM ${this._table('rooms')} r
       WHERE r.deletedAt IS NULL
         AND r.status = 'AVAILABLE'
         AND r.id NOT IN (
-          SELECT DISTINCT b.roomId FROM bookings b
+          SELECT DISTINCT b.roomId FROM ${this._table('bookings')} b
           WHERE b.deletedAt IS NULL AND b.status = 'CHECKED_IN'
         )
     `);
@@ -104,23 +147,23 @@ class DashboardService {
 
     const customersRow = await this._qOne(`
       SELECT COUNT(*) AS cnt
-      FROM users u
+      FROM ${this._table('users')} u
       INNER JOIN roles r ON r.id = u.role_id AND r.deletedAt IS NULL
       WHERE u.deletedAt IS NULL AND r.name = 'Customer'
     `);
     const newCustomersRow = await this._qOne(`
       SELECT COUNT(*) AS cnt
-      FROM users u
+      FROM ${this._table('users')} u
       INNER JOIN roles r ON r.id = u.role_id AND r.deletedAt IS NULL
       WHERE u.deletedAt IS NULL AND r.name = 'Customer'
         AND YEAR(u.createdAt) = YEAR(CURDATE()) AND MONTH(u.createdAt) = MONTH(CURDATE())
     `);
 
     const staffTotalRow = await this._qOne(`
-      SELECT COUNT(*) AS cnt FROM hotel_staffs WHERE deletedAt IS NULL
+      SELECT COUNT(*) AS cnt FROM ${this._table('hotel_staffs')} WHERE deletedAt IS NULL
     `);
     const staffActiveRow = await this._qOne(`
-      SELECT COUNT(*) AS cnt FROM hotel_staffs WHERE deletedAt IS NULL AND isActive = 1
+      SELECT COUNT(*) AS cnt FROM ${this._table('hotel_staffs')} WHERE deletedAt IS NULL AND isActive = 1
     `);
 
     return {
@@ -191,7 +234,7 @@ class DashboardService {
         ${groupExpr} AS bucket,
         COALESCE(SUM(i.amount), 0) AS revenue,
         COUNT(DISTINCT i.bookingId) AS bookingCount
-      FROM payments i
+      FROM ${this._table('payments')} i
       WHERE i.deletedAt IS NULL AND i.createdAt >= ${startSql}
       GROUP BY ${groupExpr}
       ORDER BY bucket ASC
@@ -257,7 +300,7 @@ class DashboardService {
   async getBookingStatusChart() {
     const rows = await this._qAll(`
       SELECT status, COUNT(*) AS cnt
-      FROM bookings
+      FROM ${this._table('bookings')}
       WHERE deletedAt IS NULL
       GROUP BY status
       ORDER BY status ASC
@@ -284,10 +327,10 @@ class DashboardService {
         rt.name AS roomTypeName,
         COUNT(b.id) AS bookingCount,
         COALESCE(SUM(i.amount), 0) AS revenue
-      FROM bookings b
-      INNER JOIN rooms r ON r.id = b.roomId AND r.deletedAt IS NULL
+      FROM ${this._table('bookings')} b
+      INNER JOIN ${this._table('rooms')} r ON r.id = b.roomId AND r.deletedAt IS NULL
       INNER JOIN room_types rt ON rt.id = r.typeId AND rt.deletedAt IS NULL
-      LEFT JOIN payments i ON i.bookingId = b.id AND i.deletedAt IS NULL
+      LEFT JOIN ${this._table('payments')} i ON i.bookingId = b.id AND i.deletedAt IS NULL
       WHERE b.deletedAt IS NULL AND b.createdAt >= ${startSql}
       GROUP BY rt.id, rt.name
       ORDER BY bookingCount DESC
@@ -319,9 +362,9 @@ class DashboardService {
         b.totalPrice AS totalAmount,
         b.status AS status,
         b.createdAt AS createdAt
-      FROM bookings b
-      INNER JOIN users u ON u.id = b.customerId AND u.deletedAt IS NULL
-      INNER JOIN rooms r ON r.id = b.roomId AND r.deletedAt IS NULL
+      FROM ${this._table('bookings')} b
+      INNER JOIN ${this._table('users')} u ON u.id = b.customerId AND u.deletedAt IS NULL
+      INNER JOIN ${this._table('rooms')} r ON r.id = b.roomId AND r.deletedAt IS NULL
       INNER JOIN room_types rt ON rt.id = r.typeId AND rt.deletedAt IS NULL
       WHERE b.deletedAt IS NULL
       ORDER BY b.createdAt DESC
@@ -354,8 +397,8 @@ class DashboardService {
         rv.rating AS rating,
         rv.comment AS comment,
         rv.createdAt AS createdAt
-      FROM reviews rv
-      INNER JOIN users u ON u.id = rv.userId AND u.deletedAt IS NULL
+      FROM ${this._table('reviews')} rv
+      INNER JOIN ${this._table('users')} u ON u.id = rv.userId AND u.deletedAt IS NULL
       WHERE rv.deletedAt IS NULL
       ORDER BY rv.createdAt DESC
       LIMIT :limit
@@ -365,7 +408,7 @@ class DashboardService {
 
     const avgRow = await this._qOne(`
       SELECT COALESCE(AVG(rating), 0) AS avgRating
-      FROM reviews
+      FROM ${this._table('reviews')}
       WHERE deletedAt IS NULL
     `);
 
@@ -388,21 +431,21 @@ class DashboardService {
     const revenueRow = await this._qOne(
       `
       SELECT COALESCE(SUM(amount), 0) AS v
-      FROM payments
+      FROM ${this._table('payments')}
       WHERE deletedAt IS NULL AND createdAt >= ${startSql}
     `
     );
     const expenseRow = await this._qOne(
       `
       SELECT COALESCE(SUM(amount), 0) AS v
-      FROM expense_vouchers
+      FROM ${this._table('expense_vouchers')}
       WHERE deletedAt IS NULL AND createdAt >= ${startSql}
     `
     );
     const supplyRow = await this._qOne(
       `
       SELECT COALESCE(SUM(bc.quantity * COALESCE(hi.costPrice, 0)), 0) AS v
-      FROM booking_charges bc
+      FROM ${this._table('booking_charges')} bc
       INNER JOIN hotel_items hi ON hi.id = bc.hotelItemId AND hi.deletedAt IS NULL
       INNER JOIN supply_items si ON si.id = hi.supplyItemId AND si.deletedAt IS NULL AND si.itemType = 'PRODUCT'
       WHERE bc.deletedAt IS NULL AND bc.chargedAt >= ${startSql}
@@ -434,7 +477,7 @@ class DashboardService {
         si.unit AS unit,
         i.quantity AS currentQuantity,
         i.minQuantity AS minQuantity
-      FROM inventories i
+      FROM ${this._table('inventories')} i
       INNER JOIN supply_items si ON si.id = i.supplyItemId AND si.deletedAt IS NULL
       INNER JOIN hotels h ON h.id = i.hotelId AND h.deletedAt IS NULL
       WHERE i.deletedAt IS NULL

@@ -1,9 +1,7 @@
-import dashboardService from './dashboard.service.js';
-
 class DashboardController {
   async getOverview(req, res, next) {
     try {
-      const data = await dashboardService.getOverview();
+      const data = await req.dashboardService.getOverview();
       res.status(200).json({
         success: true,
         message: 'Dashboard overview retrieved successfully',
@@ -18,7 +16,7 @@ class DashboardController {
   async getRevenueChart(req, res, next) {
     try {
       const period = req.query.period || 'month';
-      const data = await dashboardService.getRevenueChart(period);
+      const data = await req.dashboardService.getRevenueChart(period);
       res.status(200).json({
         success: true,
         message: 'Revenue chart data retrieved successfully',
@@ -32,7 +30,7 @@ class DashboardController {
 
   async getBookingStatusChart(req, res, next) {
     try {
-      const data = await dashboardService.getBookingStatusChart();
+      const data = await req.dashboardService.getBookingStatusChart();
       res.status(200).json({
         success: true,
         message: 'Booking status chart data retrieved successfully',
@@ -48,7 +46,7 @@ class DashboardController {
     try {
       const limit = req.query.limit;
       const period = req.query.period || 'month';
-      const data = await dashboardService.getTopRooms(limit, period);
+      const data = await req.dashboardService.getTopRooms(limit, period);
       res.status(200).json({
         success: true,
         message: 'Top room types retrieved successfully',
@@ -62,7 +60,7 @@ class DashboardController {
 
   async getRecentBookings(req, res, next) {
     try {
-      const data = await dashboardService.getRecentBookings(req.query.limit);
+      const data = await req.dashboardService.getRecentBookings(req.query.limit);
       res.status(200).json({
         success: true,
         message: 'Recent bookings retrieved successfully',
@@ -76,7 +74,7 @@ class DashboardController {
 
   async getRecentReviews(req, res, next) {
     try {
-      const data = await dashboardService.getRecentReviews(req.query.limit);
+      const data = await req.dashboardService.getRecentReviews(req.query.limit);
       res.status(200).json({
         success: true,
         message: 'Recent reviews retrieved successfully',
@@ -91,7 +89,7 @@ class DashboardController {
   async getExpenseSummary(req, res, next) {
     try {
       const period = req.query.period || 'month';
-      const data = await dashboardService.getExpenseSummary(period);
+      const data = await req.dashboardService.getExpenseSummary(period);
       res.status(200).json({
         success: true,
         message: 'Expense summary retrieved successfully',
@@ -105,7 +103,7 @@ class DashboardController {
 
   async getLowInventory(req, res, next) {
     try {
-      const data = await dashboardService.getLowInventory();
+      const data = await req.dashboardService.getLowInventory();
       res.status(200).json({
         success: true,
         message: 'Low inventory items retrieved successfully',

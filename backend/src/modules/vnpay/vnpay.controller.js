@@ -2,6 +2,7 @@ import { createVNPayURL, verifyVNPayReturn } from '../../utils/vnpay.js';
 import bookingService from '../bookings/booking.service.js';
 import paymentService from '../payments/payment.service.js';
 import { getPaymentSummary } from '../payments/payment-summary.service.js';
+import { getHotelAccess } from '../../middlewares/hotel-access.js';
 
 function extractClientIp(req) {
   return String(req.ip || req.socket?.remoteAddress || '127.0.0.1')
@@ -92,14 +93,15 @@ class VNPayController {
     }
   }
 
-  async getPaymentStatus(req, res) {
+  async getPaymentStatus(req, res, next) {
     const { bookingId } = req.params;
     try {
-      const booking = await bookingService.getBookingById(bookingId);
+      const scope = await getHotelAccess(req.user);
+      const booking = await bookingService.getBookingById(bookingId, false, scope);
       if (!booking) return res.status(404).json({ success: false, message: 'Booking not found' });
-      return res.json({ success: true, data: await getPaymentSummary(bookingId) });
+      return res.json({ success: true, data: booking.paymentSummary });
     } catch (err) {
-      return res.status(500).json({ success: false, message: err.message });
+      return next(err);
     }
   }
 }

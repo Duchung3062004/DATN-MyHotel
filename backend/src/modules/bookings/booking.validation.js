@@ -47,16 +47,18 @@ const bookingValidations = {
     param('id')
       .isUUID()
       .withMessage('Invalid booking ID'),
+    body('roomId').optional().isUUID().withMessage('Invalid room ID'),
+    body('customerId').optional().isUUID().withMessage('Invalid customer ID'),
     body('checkinDate')
-      .optional({ nullable: true })
+      .optional()
       .isISO8601()
       .withMessage('Check-in date must be a valid date'),
     body('checkoutDate')
-      .optional({ nullable: true })
+      .optional()
       .isISO8601()
       .withMessage('Check-out date must be a valid date'),
     body('status')
-      .optional({ nullable: true })
+      .optional()
       .isIn(['PENDING', 'CONFIRMED', 'CANCELLED', 'CHECKED_IN', 'CHECKED_OUT'])
       .withMessage('Status must be PENDING, CONFIRMED, CANCELLED, CHECKED_IN, or CHECKED_OUT'),
     body('unitPrice')
