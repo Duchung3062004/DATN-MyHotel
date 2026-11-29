@@ -1,0 +1,42 @@
+[
+  {
+    "name": "03-activity-dat-phong",
+    "title": "2.4.1 Đặt phòng trực tuyến",
+    "width": 1000,
+    "height": 1180,
+    "nodes": 18,
+    "edges": 17
+  },
+  {
+    "name": "04-activity-xu-ly-booking",
+    "title": "2.4.2 Xử lý lưu trú tại quầy",
+    "width": 1000,
+    "height": 1250,
+    "nodes": 16,
+    "edges": 16
+  },
+  {
+    "name": "09-activity-tim-phong",
+    "title": "2.4.3 Tìm phòng theo ngày",
+    "width": 1000,
+    "height": 1220,
+    "nodes": 18,
+    "edges": 19
+  },
+  {
+    "name": "10-activity-thanh-toan",
+    "title": "2.4.4 Thanh toán VNPay",
+    "width": 1000,
+    "height": 1330,
+    "nodes": 18,
+    "edges": 17
+  },
+  {
+    "name": "14-activity-tro-ly-ai",
+    "title": "2.4.5 Tra cứu bằng chatbot",
+    "width": 1000,
+    "height": 1320,
+    "nodes": 15,
+    "edges": 15
+  }
+]

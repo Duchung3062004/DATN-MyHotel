@@ -1,0 +1,22 @@
+[
+  {
+    "name": "MyHotel 2.7.1 - Tài khoản và nhân viên",
+    "url": "https://dbdiagram.io/d/MyHotel-2-7-1-Tai-khoan-va-nhan-vien-6ae0ddaded134e407e21f096",
+    "file": "01-tai-khoan-nhan-vien.dbml"
+  },
+  {
+    "name": "MyHotel 2.7.2 - Đặt phòng và phòng",
+    "url": "https://dbdiagram.io/d/MyHotel-2-7-2-DJat-phong-va-phong-6ae0de1caac330141038eb1a",
+    "file": "02-phong-dat-phong.dbml"
+  },
+  {
+    "name": "MyHotel 2.7.3 - Xử lý phòng và đặt phòng",
+    "url": "https://dbdiagram.io/d/MyHotel-2-7-3-Xu-ly-phong-va-djat-phong-6ae0de7aed134e407e22022b",
+    "file": "03-xu-ly-don-dich-vu-kho.dbml"
+  },
+  {
+    "name": "MyHotel 2.7.4 - Thanh toán và đánh giá",
+    "url": "https://dbdiagram.io/d/MyHotel-2-7-4-Thanh-toan-va-djanh-gia-6ae0ded1ed134e407e22089b",
+    "file": "04-thanh-toan-danh-gia.dbml"
+  }
+]

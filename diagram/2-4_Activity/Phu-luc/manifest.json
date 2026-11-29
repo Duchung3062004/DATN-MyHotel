@@ -1,0 +1,42 @@
+[
+  {
+    "name": "08-activity-dang-nhap",
+    "title": "PL2.5 Hoạt động đăng nhập",
+    "width": 1000,
+    "height": 1150,
+    "nodes": 15,
+    "edges": 14
+  },
+  {
+    "name": "11-activity-huy-booking",
+    "title": "PL2.6 Hoạt động hủy đặt phòng",
+    "width": 1000,
+    "height": 1360,
+    "nodes": 16,
+    "edges": 16
+  },
+  {
+    "name": "12-activity-danh-gia",
+    "title": "PL2.7 Hoạt động đánh giá sau lưu trú",
+    "width": 1000,
+    "height": 1210,
+    "nodes": 17,
+    "edges": 17
+  },
+  {
+    "name": "13-activity-quan-ly-kho",
+    "title": "PL2.8 Hoạt động quản lý kho",
+    "width": 1000,
+    "height": 1230,
+    "nodes": 17,
+    "edges": 17
+  },
+  {
+    "name": "15-activity-quan-ly-voucher",
+    "title": "PL2.9 Hoạt động quản lý voucher",
+    "width": 1000,
+    "height": 1200,
+    "nodes": 17,
+    "edges": 17
+  }
+]

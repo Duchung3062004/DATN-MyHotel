@@ -1,0 +1,452 @@
+[
+  {
+    "name": "22-class-tai-khoan",
+    "title": "2.6.1 Tài khoản và nhân viên",
+    "width": 1200,
+    "height": 1047,
+    "classes": [
+      {
+        "name": "Role",
+        "source": "backend\\src\\modules\\roles\\role.model.js",
+        "attributes": [
+          "+ id: UUID {PK}",
+          "+ name: String(100)",
+          "+ description: Text?",
+          "+ isActive: Boolean"
+        ],
+        "methods": [
+          "+ create(data) {ORM}",
+          "+ findByPk(id) {ORM}",
+          "+ update(data) {ORM}"
+        ],
+        "reference": false
+      },
+      {
+        "name": "User",
+        "source": "backend\\src\\modules\\users\\user.model.js",
+        "attributes": [
+          "+ id: UUID {PK}",
+          "+ fullName: String(50)",
+          "+ email: String(100) {UQ}",
+          "+ phone: String(20)?",
+          "+ role_id: UUID {FK}",
+          "+ password: String(255)?"
+        ],
+        "methods": [
+          "+ create(data) {ORM}",
+          "+ findByPk(id) {ORM}",
+          "+ update(data) {ORM}"
+        ],
+        "reference": false
+      },
+      {
+        "name": "UserService",
+        "source": "backend\\src\\modules\\users\\user.service.js",
+        "attributes": [],
+        "methods": [
+          "+ createUser(userData)",
+          "+ getAllUsers(filters?)",
+          "+ getUserById(id)",
+          "+ updateUser(id, updateData)",
+          "+ deleteUser(id, currentUserId)",
+          "+ getStatistics()"
+        ],
+        "reference": false
+      },
+      {
+        "name": "Hotel",
+        "source": "backend\\src\\modules\\hotels\\hotel.model.js",
+        "attributes": [
+          "+ id: UUID {PK}",
+          "+ name: String(255)",
+          "+ bannerURL: String(255)?",
+          "+ address: String(255)?",
+          "+ phone: String(20)?",
+          "+ email: String(100)?",
+          "+ hasParking: Boolean"
+        ],
+        "methods": [
+          "+ create(data) {ORM}",
+          "+ findByPk(id) {ORM}",
+          "+ update(data) {ORM}"
+        ],
+        "reference": false
+      },
+      {
+        "name": "HotelStaff",
+        "source": "backend\\src\\modules\\hotel-staff\\hotel-staff.model.js",
+        "attributes": [
+          "+ id: UUID {PK}",
+          "+ hotelId: UUID {FK}",
+          "+ userId: UUID {FK}",
+          "+ position: String(50)?",
+          "+ hireDate: Date?",
+          "+ isActive: Boolean"
+        ],
+        "methods": [
+          "+ create(data) {ORM}",
+          "+ findByPk(id) {ORM}",
+          "+ update(data) {ORM}"
+        ],
+        "reference": false
+      },
+      {
+        "name": "HotelStaffService",
+        "source": "backend\\src\\modules\\hotel-staff\\hotel-staff.service.js",
+        "attributes": [],
+        "methods": [
+          "+ getAllHotelStaffs(filters?)",
+          "+ getHotelStaffById(id,",
+          "  includeDeleted?)",
+          "+ createHotelStaff(data)",
+          "+ updateHotelStaff(id, data)",
+          "+ deleteHotelStaff(id)",
+          "+ restoreHotelStaff(id)",
+          "+ getStatistics()"
+        ],
+        "reference": false
+      }
+    ]
+  },
+  {
+    "name": "23-class-dat-phong",
+    "title": "2.6.2 Mô hình phòng và đặt phòng",
+    "width": 1200,
+    "height": 1463,
+    "classes": [
+      {
+        "name": "RoomType",
+        "source": "backend\\src\\modules\\room-types\\room-type.model.js",
+        "attributes": [
+          "+ id: UUID {PK}",
+          "+ name: String(50)",
+          "+ description: Text?",
+          "+ pricePerNight: Decimal(20,2)",
+          "+ hotelId: UUID {FK}"
+        ],
+        "methods": [
+          "+ create(data) {ORM}",
+          "+ findByPk(id) {ORM}",
+          "+ update(data) {ORM}"
+        ],
+        "reference": false
+      },
+      {
+        "name": "Room",
+        "source": "backend\\src\\modules\\rooms\\room.model.js",
+        "attributes": [
+          "+ id: UUID {PK}",
+          "+ number: String(10)",
+          "+ floor: Integer?",
+          "+ bedSingle: Integer",
+          "+ bedDouble: Integer",
+          "+ hasBalcony: Boolean",
+          "+ capacity: Integer",
+          "+ status: Enum",
+          "+ hotelId: UUID {FK}",
+          "+ typeId: UUID {FK}"
+        ],
+        "methods": [
+          "+ create(data) {ORM}",
+          "+ findByPk(id) {ORM}",
+          "+ update(data) {ORM}"
+        ],
+        "reference": false
+      },
+      {
+        "name": "Voucher",
+        "source": "backend\\src\\modules\\vouchers\\voucher.model.js",
+        "attributes": [
+          "+ id: UUID {PK}",
+          "+ hotelId: UUID? {FK}",
+          "+ code: String(30) {UQ}",
+          "+ name: String(120)?",
+          "+ description: Text?",
+          "+ discountType: Enum",
+          "+ discountValue: Decimal(",
+          "  10,2)",
+          "+ maxDiscount: Decimal(",
+          "  10,2)?",
+          "+ minOrderAmount: Decimal(",
+          "  10,2)?",
+          "+ startAt: DateTime?",
+          "+ endAt: DateTime?",
+          "+ usageLimit: Integer?",
+          "+ perUserLimit: Integer?",
+          "+ appliesTo: Enum",
+          "+ isActive: Boolean"
+        ],
+        "methods": [
+          "+ create(data) {ORM}",
+          "+ findByPk(id) {ORM}",
+          "+ update(data) {ORM}"
+        ],
+        "reference": false
+      },
+      {
+        "name": "RoomImage",
+        "source": "backend\\src\\modules\\room-images\\room-image.model.js",
+        "attributes": [
+          "+ id: UUID {PK}",
+          "+ roomId: UUID {FK}",
+          "+ imageURL: String(255)",
+          "+ displayOrder: Integer",
+          "+ isMain: Boolean"
+        ],
+        "methods": [
+          "+ create(data) {ORM}",
+          "+ findByPk(id) {ORM}",
+          "+ update(data) {ORM}"
+        ],
+        "reference": false
+      },
+      {
+        "name": "Booking",
+        "source": "backend\\src\\modules\\bookings\\booking.model.js",
+        "attributes": [
+          "+ id: UUID {PK}",
+          "+ checkinDate: DateTime",
+          "+ checkoutDate: DateTime",
+          "+ status: Enum",
+          "+ pricePerNight: Decimal(",
+          "  10,2)?",
+          "+ roomSubtotal: Decimal(",
+          "  10,2)?",
+          "+ extraAmount: Decimal(10,2)?",
+          "+ discountAmount: Decimal(",
+          "  10,2)?",
+          "+ totalPrice: Decimal(10,2)?",
+          "+ paymentStatus: Enum",
+          "+ note: Text?",
+          "+ createdByStaffId:",
+          "  UUID? {FK}",
+          "+ customerId: UUID {FK}",
+          "+ roomId: UUID {FK}",
+          "+ voucherId: UUID? {FK}"
+        ],
+        "methods": [
+          "+ create(data) {ORM}",
+          "+ findByPk(id) {ORM}",
+          "+ update(data) {ORM}"
+        ],
+        "reference": false
+      },
+      {
+        "name": "VoucherUsage",
+        "source": "backend\\src\\modules\\voucher-usages\\voucher-usage.model.js",
+        "attributes": [
+          "+ id: UUID {PK}",
+          "+ voucherId: UUID {FK}",
+          "+ userId: UUID {FK}",
+          "+ bookingId: UUID {FK}",
+          "+ usedAt: DateTime"
+        ],
+        "methods": [
+          "+ create(data) {ORM}",
+          "+ findByPk(id) {ORM}",
+          "+ update(data) {ORM}"
+        ],
+        "reference": false
+      }
+    ]
+  },
+  {
+    "name": "23b-class-dich-vu-dat-phong",
+    "title": "2.6.2 Phương thức xử lý phòng và đặt phòng",
+    "width": 1200,
+    "height": 1043,
+    "classes": [
+      {
+        "name": "RoomService",
+        "source": "backend\\src\\modules\\rooms\\room.service.js",
+        "attributes": [],
+        "methods": [
+          "+ normalizeRoomTakenError(error)",
+          "+ assertActiveRoomNumberFree(hotelId, number,",
+          "  { excludeRoomId, transaction }?)",
+          "+ getAllRooms(filters?)",
+          "+ getRoomsWithBookings(filters?)",
+          "+ getRoomById(id, includeDeleted?)",
+          "+ createRoom(data)",
+          "+ updateRoom(id, data)",
+          "+ deleteRoom(id)",
+          "+ restoreRoom(id)",
+          "+ getStatistics()"
+        ],
+        "reference": false
+      },
+      {
+        "name": "BookingService",
+        "source": "backend\\src\\modules\\bookings\\booking.service.js",
+        "attributes": [],
+        "methods": [
+          "+ calculateBookingAmount(pricePerNight, rentalDay,",
+          "  extraAmount?, discountAmount?)",
+          "+ getAllBookings(filters?)",
+          "+ getBookingById(id, includeDeleted?)",
+          "+ createBooking(data)",
+          "+ updateBooking(id, data)",
+          "+ cancelBooking(id, staffId?)",
+          "+ deleteBooking(id)",
+          "+ getStatistics()",
+          "+ restoreBooking(id)"
+        ],
+        "reference": false
+      },
+      {
+        "name": "Room",
+        "source": "backend\\src\\modules\\rooms\\room.model.js",
+        "attributes": [
+          "+ id: UUID {PK}",
+          "+ number: String(10)",
+          "+ status: Enum",
+          "+ hotelId: UUID {FK}",
+          "+ typeId: UUID {FK}"
+        ],
+        "methods": [
+          "+ create(data) {ORM}",
+          "+ findByPk(id) {ORM}",
+          "+ update(data) {ORM}"
+        ],
+        "reference": true
+      },
+      {
+        "name": "Booking",
+        "source": "backend\\src\\modules\\bookings\\booking.model.js",
+        "attributes": [
+          "+ id: UUID {PK}",
+          "+ status: Enum",
+          "+ totalPrice: Decimal(10,2)?",
+          "+ customerId: UUID {FK}",
+          "+ roomId: UUID {FK}"
+        ],
+        "methods": [
+          "+ create(data) {ORM}",
+          "+ findByPk(id) {ORM}",
+          "+ update(data) {ORM}"
+        ],
+        "reference": true
+      }
+    ]
+  },
+  {
+    "name": "25-class-danh-gia-thanh-toan",
+    "title": "2.6.3 Thanh toán và đánh giá",
+    "width": 1200,
+    "height": 1330,
+    "classes": [
+      {
+        "name": "Payment",
+        "source": "backend\\src\\modules\\payments\\payment.model.js",
+        "attributes": [
+          "+ id: UUID {PK}",
+          "+ amount: Decimal(10,2)",
+          "+ method: Enum",
+          "+ gatewayTransactionId:",
+          "  String(100)?",
+          "+ transactionRef: String(",
+          "  100)? {UQ}",
+          "+ paidAt: DateTime?",
+          "+ status: Enum",
+          "+ type: Enum",
+          "+ bookingId: UUID {FK}"
+        ],
+        "methods": [
+          "+ create(data) {ORM}",
+          "+ findByPk(id) {ORM}",
+          "+ update(data) {ORM}"
+        ],
+        "reference": false
+      },
+      {
+        "name": "Booking",
+        "source": "backend\\src\\modules\\bookings\\booking.model.js",
+        "attributes": [
+          "+ id: UUID {PK}",
+          "+ totalPrice: Decimal(10,2)?",
+          "+ paymentStatus: Enum",
+          "+ customerId: UUID {FK}"
+        ],
+        "methods": [
+          "+ create(data) {ORM}",
+          "+ findByPk(id) {ORM}",
+          "+ update(data) {ORM}"
+        ],
+        "reference": true
+      },
+      {
+        "name": "Review",
+        "source": "backend\\src\\modules\\reviews\\review.model.js",
+        "attributes": [
+          "+ id: UUID {PK}",
+          "+ rating: Integer",
+          "+ comment: Text?",
+          "+ userId: UUID {FK}",
+          "+ bookingId: UUID {FK, UQ}"
+        ],
+        "methods": [
+          "+ create(data) {ORM}",
+          "+ findByPk(id) {ORM}",
+          "+ update(data) {ORM}"
+        ],
+        "reference": false
+      },
+      {
+        "name": "PaymentService",
+        "source": "backend\\src\\modules\\payments\\payment.service.js",
+        "attributes": [],
+        "methods": [
+          "+ getAllPayments(filters?)",
+          "+ getPaymentById(id,",
+          "  includeDeleted?)",
+          "+ createPayment(data)",
+          "+ updatePayment(id, data)",
+          "+ deletePayment(id)",
+          "+ restorePayment(id)",
+          "+ getStatistics()",
+          "+ getPaymentSummaryByBookingId(",
+          "  bookingId)",
+          "+ getPaymentsByBooking(bookingId,",
+          "  includeDeleted?)",
+          "+ settleVnpayPayment(",
+          "  transactionRef, gatewayData?)",
+          "+ refundPayment(bookingId, staffId?,",
+          "  externalTransaction?,",
+          "  skipRecalculate?)"
+        ],
+        "reference": false
+      },
+      {
+        "name": "User",
+        "source": "backend\\src\\modules\\users\\user.model.js",
+        "attributes": [
+          "+ id: UUID {PK}",
+          "+ fullName: String(50)",
+          "+ email: String(100) {UQ}"
+        ],
+        "methods": [
+          "+ create(data) {ORM}",
+          "+ findByPk(id) {ORM}",
+          "+ update(data) {ORM}"
+        ],
+        "reference": true
+      },
+      {
+        "name": "ReviewService",
+        "source": "backend\\src\\modules\\reviews\\review.service.js",
+        "attributes": [],
+        "methods": [
+          "+ getAllReviews(filters?)",
+          "+ getReviewById(id,",
+          "  includeDeleted?)",
+          "+ createReview(data)",
+          "+ updateReview(id, data)",
+          "+ deleteReview(id)",
+          "+ restoreReview(id)",
+          "+ getStatistics()"
+        ],
+        "reference": false
+      }
+    ]
+  }
+]

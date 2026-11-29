@@ -1,0 +1,397 @@
+// MyHotel: schema from all 18 migrations; no application records.
+// UUID -> MySQL char(36); timestamps and soft-delete fields are included.
+Project MyHotel {
+  database_type: 'MySQL'
+}
+
+// View: Toàn bộ cơ sở dữ liệu
+
+Enum room_state {
+  AVAILABLE
+  LOCK
+}
+
+Enum discount_type {
+  PERCENT
+  FIXED
+}
+
+Enum discount_scope {
+  ROOM
+  EXTRA
+  TOTAL
+}
+
+Enum booking_state {
+  PENDING
+  CONFIRMED
+  CHECKED_IN
+  CHECKED_OUT
+  CANCELLED
+}
+
+Enum paid_state {
+  PAID
+  PARTIALLY_PAID
+  UNPAID
+}
+
+Enum supply_items_itemType {
+  PRODUCT
+  SERVICE
+  FEE
+}
+
+Enum inventory_transactions_transaction_type {
+  IN
+  OUT
+}
+
+Enum pay_method {
+  CASH
+  BANK_TRANSFER
+  VNPAY
+}
+
+Enum payment_state {
+  PENDING
+  SUCCESS
+  FAILED
+  REFUNDED
+}
+
+Enum payment_type {
+  CHARGE
+  REFUND
+}
+
+Table roles {
+  id char(36) [pk, not null]
+  name varchar(100) [not null]
+  description text [null]
+  isActive boolean [not null, default: true]
+  createdAt datetime [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt datetime [not null, default: `CURRENT_TIMESTAMP`]
+  deletedAt datetime [null]
+}
+
+Table users {
+  id char(36) [pk, not null]
+  fullName varchar(50) [not null]
+  email varchar(100) [not null, unique]
+  phone varchar(20) [null]
+  role_id char(36) [not null]
+  password varchar(255) [null]
+  createdAt datetime [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt datetime [not null, default: `CURRENT_TIMESTAMP`]
+  deletedAt datetime [null]
+}
+
+Table hotels {
+  id char(36) [pk, not null]
+  name varchar(255) [not null]
+  bannerURL varchar(255) [null]
+  address varchar(255) [null]
+  phone varchar(20) [null]
+  email varchar(100) [null]
+  hasParking boolean [not null, default: false]
+  createdAt datetime [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt datetime [not null, default: `CURRENT_TIMESTAMP`]
+  deletedAt datetime [null]
+}
+
+Table hotel_staffs {
+  id char(36) [pk, not null]
+  hotelId char(36) [not null]
+  userId char(36) [not null]
+  position varchar(50) [null]
+  hireDate date [null]
+  isActive boolean [not null, default: true]
+  createdAt datetime [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt datetime [not null, default: `CURRENT_TIMESTAMP`]
+  deletedAt datetime [null]
+
+  indexes {
+    (hotelId, userId) [unique, name: 'hotel_staffs_hotel_user_unique']
+  }
+}
+
+Table room_types {
+  id char(36) [pk, not null]
+  name varchar(50) [not null]
+  description text [null]
+  pricePerNight decimal(20,2) [not null]
+  hotelId char(36) [not null]
+  createdAt datetime [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt datetime [not null, default: `CURRENT_TIMESTAMP`]
+  deletedAt datetime [null]
+}
+
+Table rooms {
+  id char(36) [pk, not null]
+  number varchar(10) [not null]
+  floor int [null]
+  bedSingle int [not null, default: 0]
+  bedDouble int [not null, default: 0]
+  hasBalcony boolean [not null, default: false]
+  capacity int [not null]
+  status room_state [not null, default: 'AVAILABLE']
+  hotelId char(36) [not null]
+  typeId char(36) [not null]
+  createdAt datetime [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt datetime [not null, default: `CURRENT_TIMESTAMP`]
+  deletedAt datetime [null]
+
+  indexes {
+    (hotelId, number) [name: 'rooms_hotel_number_idx']
+  }
+}
+
+Table vouchers {
+  id char(36) [pk, not null]
+  hotelId char(36) [null]
+  code varchar(30) [not null, unique]
+  name varchar(120) [null]
+  description text [null]
+  discountType discount_type [not null]
+  discountValue decimal(10,2) [not null]
+  maxDiscount decimal(10,2) [null]
+  minOrderAmount decimal(10,2) [null]
+  startAt datetime [null]
+  endAt datetime [null]
+  usageLimit int [null]
+  perUserLimit int [null]
+  appliesTo discount_scope [not null, default: 'TOTAL']
+  isActive boolean [not null, default: true]
+  createdAt datetime [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt datetime [not null, default: `CURRENT_TIMESTAMP`]
+  deletedAt datetime [null]
+}
+
+Table bookings {
+  id char(36) [pk, not null]
+  checkinDate datetime [not null]
+  checkoutDate datetime [not null]
+  status booking_state [not null, default: 'PENDING']
+  pricePerNight decimal(10,2) [null]
+  roomSubtotal decimal(10,2) [null]
+  extraAmount decimal(10,2) [null, default: 0]
+  discountAmount decimal(10,2) [null, default: 0]
+  totalPrice decimal(10,2) [null]
+  paymentStatus paid_state [not null, default: 'UNPAID']
+  note text [null]
+  createdByStaffId char(36) [null]
+  customerId char(36) [not null]
+  roomId char(36) [not null]
+  voucherId char(36) [null]
+  createdAt datetime [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt datetime [not null, default: `CURRENT_TIMESTAMP`]
+  deletedAt datetime [null]
+}
+
+Table reviews {
+  id char(36) [pk, not null]
+  rating int [not null]
+  comment text [null]
+  userId char(36) [not null]
+  bookingId char(36) [not null, unique]
+  createdAt datetime [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt datetime [not null, default: `CURRENT_TIMESTAMP`]
+  deletedAt datetime [null]
+}
+
+Table supply_items {
+  id char(36) [pk, not null]
+  name varchar(100) [not null]
+  category varchar(50) [null]
+  unit varchar(20) [not null]
+  itemType supply_items_itemType [not null, default: 'PRODUCT']
+  createdAt datetime [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt datetime [not null, default: `CURRENT_TIMESTAMP`]
+  deletedAt datetime [null]
+}
+
+Table inventories {
+  id char(36) [pk, not null]
+  quantity int [not null, default: 0]
+  minQuantity int [null]
+  location varchar(100) [null]
+  supplyItemId char(36) [not null]
+  hotelId char(36) [not null]
+  createdAt datetime [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt datetime [not null, default: `CURRENT_TIMESTAMP`]
+  deletedAt datetime [null]
+}
+
+Table inventory_transactions {
+  id char(36) [pk, not null]
+  quantity int [not null]
+  transaction_type inventory_transactions_transaction_type [not null]
+  transaction_date datetime [not null, default: `CURRENT_TIMESTAMP`]
+  notes varchar(255) [null]
+  staffId char(36) [null]
+  inventoryId char(36) [not null]
+  createdAt datetime [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt datetime [not null, default: `CURRENT_TIMESTAMP`]
+  deletedAt datetime [null]
+  bookingChargeId char(36) [null]
+
+  indexes {
+    bookingChargeId [name: 'inventory_transactions_booking_charge_idx']
+  }
+}
+
+Table expense_vouchers {
+  id char(36) [pk, not null]
+  description text [null]
+  amount decimal(10,2) [not null]
+  hotelId char(36) [not null]
+  staffId char(36) [not null]
+  createdAt datetime [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt datetime [not null, default: `CURRENT_TIMESTAMP`]
+  deletedAt datetime [null]
+}
+
+Table hotel_items {
+  id char(36) [pk, not null]
+  hotelId char(36) [not null]
+  costPrice decimal(10,2) [null]
+  sellPrice decimal(10,2) [not null]
+  isActive boolean [not null, default: true]
+  supplyItemId char(36) [not null]
+  createdAt datetime [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt datetime [not null, default: `CURRENT_TIMESTAMP`]
+  deletedAt datetime [null]
+
+  indexes {
+    (hotelId, supplyItemId) [unique, name: 'hotel_items_hotel_supply_unique']
+  }
+}
+
+Table booking_charges {
+  id char(36) [pk, not null]
+  bookingId char(36) [not null]
+  hotelItemId char(36) [not null]
+  staffId char(36) [null]
+  quantity decimal(10,2) [not null, default: 1]
+  unitPrice decimal(10,2) [not null]
+  amount decimal(10,2) [not null]
+  chargedAt datetime [not null, default: `CURRENT_TIMESTAMP`]
+  createdAt datetime [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt datetime [not null, default: `CURRENT_TIMESTAMP`]
+  deletedAt datetime [null]
+
+  indexes {
+    (bookingId, chargedAt) [name: 'booking_charges_booking_charged_idx']
+  }
+}
+
+Table payments {
+  id char(36) [pk, not null]
+  amount decimal(10,2) [not null]
+  method pay_method [not null]
+  gatewayTransactionId varchar(100) [null]
+  transactionRef varchar(100) [null, unique]
+  paidAt datetime [null]
+  status payment_state [not null, default: 'PENDING']
+  type payment_type [not null, default: 'CHARGE']
+  bookingId char(36) [not null]
+  createdAt datetime [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt datetime [not null, default: `CURRENT_TIMESTAMP`]
+  deletedAt datetime [null]
+}
+
+Table voucher_usages {
+  id char(36) [pk, not null]
+  voucherId char(36) [not null]
+  userId char(36) [not null]
+  bookingId char(36) [not null]
+  usedAt datetime [not null, default: `CURRENT_TIMESTAMP`]
+  createdAt datetime [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt datetime [not null, default: `CURRENT_TIMESTAMP`]
+  deletedAt datetime [null]
+
+  indexes {
+    (voucherId, userId) [name: 'voucher_usages_voucher_user_idx']
+    voucherId [name: 'voucher_usages_voucher_idx']
+    userId [name: 'voucher_usages_user_idx']
+    bookingId [name: 'voucher_usages_booking_idx']
+  }
+}
+
+Table room_images {
+  id char(36) [pk, not null]
+  roomId char(36) [not null]
+  imageURL varchar(255) [not null]
+  displayOrder int [not null, default: 0]
+  isMain boolean [not null, default: false]
+  createdAt datetime [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt datetime [not null, default: `CURRENT_TIMESTAMP`]
+  deletedAt datetime [null]
+
+  indexes {
+    roomId [name: 'room_images_room_idx']
+    displayOrder [name: 'room_images_display_order_idx']
+    isMain [name: 'room_images_is_main_idx']
+  }
+}
+
+Ref fk_users_role_id: users.role_id > roles.id [delete: restrict, update: cascade]
+
+Ref fk_hotel_staffs_hotelId: hotel_staffs.hotelId > hotels.id [delete: cascade, update: cascade]
+
+Ref fk_hotel_staffs_userId: hotel_staffs.userId > users.id [delete: cascade, update: cascade]
+
+Ref fk_room_types_hotelId: room_types.hotelId > hotels.id [delete: cascade, update: cascade]
+
+Ref fk_rooms_hotelId: rooms.hotelId > hotels.id [delete: cascade, update: cascade]
+
+Ref fk_rooms_typeId: rooms.typeId > room_types.id [delete: restrict, update: cascade]
+
+Ref fk_vouchers_hotelId: vouchers.hotelId >? hotels.id [delete: set null, update: cascade]
+
+Ref fk_bookings_createdByStaffId: bookings.createdByStaffId >? hotel_staffs.id [delete: set null, update: cascade]
+
+Ref fk_bookings_customerId: bookings.customerId > users.id [delete: restrict, update: cascade]
+
+Ref fk_bookings_roomId: bookings.roomId > rooms.id [delete: restrict, update: cascade]
+
+Ref fk_bookings_voucherId: bookings.voucherId >? vouchers.id [delete: set null, update: cascade]
+
+Ref fk_reviews_userId: reviews.userId > users.id [delete: cascade, update: cascade]
+
+Ref fk_reviews_bookingId: reviews.bookingId - bookings.id [delete: cascade, update: cascade]
+
+Ref fk_inventories_supplyItemId: inventories.supplyItemId > supply_items.id [delete: cascade, update: cascade]
+
+Ref fk_inventories_hotelId: inventories.hotelId > hotels.id [delete: cascade, update: cascade]
+
+Ref fk_inventory_transactions_staffId: inventory_transactions.staffId >? users.id [delete: set null, update: cascade]
+
+Ref fk_inventory_transactions_inventoryId: inventory_transactions.inventoryId > inventories.id [delete: restrict, update: cascade]
+
+Ref fk_inventory_transactions_bookingChargeId: inventory_transactions.bookingChargeId >? booking_charges.id [delete: set null, update: cascade]
+
+Ref fk_expense_vouchers_hotelId: expense_vouchers.hotelId > hotels.id [delete: cascade, update: cascade]
+
+Ref fk_expense_vouchers_staffId: expense_vouchers.staffId > users.id [delete: restrict, update: cascade]
+
+Ref fk_hotel_items_hotelId: hotel_items.hotelId > hotels.id [delete: cascade, update: cascade]
+
+Ref fk_hotel_items_supplyItemId: hotel_items.supplyItemId > supply_items.id [delete: restrict, update: cascade]
+
+Ref fk_booking_charges_bookingId: booking_charges.bookingId > bookings.id [delete: cascade, update: cascade]
+
+Ref fk_booking_charges_hotelItemId: booking_charges.hotelItemId > hotel_items.id [delete: restrict, update: cascade]
+
+Ref fk_booking_charges_staffId: booking_charges.staffId >? users.id [delete: set null, update: cascade]
+
+Ref fk_payments_bookingId: payments.bookingId > bookings.id [delete: cascade, update: cascade]
+
+Ref fk_voucher_usages_voucherId: voucher_usages.voucherId > vouchers.id [delete: restrict, update: cascade]
+
+Ref fk_voucher_usages_userId: voucher_usages.userId > users.id [delete: restrict, update: cascade]
+
+Ref fk_voucher_usages_bookingId: voucher_usages.bookingId > bookings.id [delete: restrict, update: cascade]
+
+Ref fk_room_images_roomId: room_images.roomId > rooms.id [delete: cascade, update: cascade]

@@ -1,0 +1,3793 @@
+{
+  "tables": [
+    {
+      "name": "roles",
+      "attrs": {
+        "id": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "defaultValue": {
+            "kind": "UUIDV4",
+            "args": []
+          },
+          "primaryKey": true,
+          "allowNull": false
+        },
+        "name": {
+          "type": {
+            "kind": "STRING",
+            "args": [
+              100
+            ]
+          },
+          "allowNull": false
+        },
+        "description": {
+          "type": {
+            "kind": "TEXT",
+            "args": []
+          },
+          "allowNull": true
+        },
+        "isActive": {
+          "type": {
+            "kind": "BOOLEAN",
+            "args": []
+          },
+          "defaultValue": true,
+          "allowNull": false
+        },
+        "createdAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": {
+            "literal": "CURRENT_TIMESTAMP"
+          }
+        },
+        "updatedAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": {
+            "literal": "CURRENT_TIMESTAMP"
+          }
+        },
+        "deletedAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": true
+        }
+      },
+      "indexes": [],
+      "migration": "backend\\src\\database\\migrations\\20240101000001-create-roles.cjs",
+      "sha": "ad836c562b5db310b21d624f3d324e507005fcc77aa4c3a5279fb5ed33c6803b"
+    },
+    {
+      "name": "users",
+      "attrs": {
+        "id": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "defaultValue": {
+            "kind": "UUIDV4",
+            "args": []
+          },
+          "primaryKey": true,
+          "allowNull": false
+        },
+        "fullName": {
+          "type": {
+            "kind": "STRING",
+            "args": [
+              50
+            ]
+          },
+          "allowNull": false
+        },
+        "email": {
+          "type": {
+            "kind": "STRING",
+            "args": [
+              100
+            ]
+          },
+          "allowNull": false,
+          "unique": true
+        },
+        "phone": {
+          "type": {
+            "kind": "STRING",
+            "args": [
+              20
+            ]
+          },
+          "allowNull": true
+        },
+        "role_id": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": false,
+          "references": {
+            "model": "roles",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "RESTRICT"
+        },
+        "password": {
+          "type": {
+            "kind": "STRING",
+            "args": [
+              255
+            ]
+          },
+          "allowNull": true
+        },
+        "createdAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": {
+            "literal": "CURRENT_TIMESTAMP"
+          }
+        },
+        "updatedAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": {
+            "literal": "CURRENT_TIMESTAMP"
+          }
+        },
+        "deletedAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": true
+        }
+      },
+      "indexes": [
+        {
+          "fields": [
+            "email"
+          ],
+          "unique": true,
+          "name": "users_email_unique"
+        }
+      ],
+      "migration": "backend\\src\\database\\migrations\\20240101000002-create-users.cjs",
+      "sha": "6555d394907b0f65eb66e934cb83f73c06fac35eff6bb5eaec9f5dd6bb8194e4"
+    },
+    {
+      "name": "hotels",
+      "attrs": {
+        "id": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "defaultValue": {
+            "kind": "UUIDV4",
+            "args": []
+          },
+          "primaryKey": true,
+          "allowNull": false
+        },
+        "name": {
+          "type": {
+            "kind": "STRING",
+            "args": [
+              255
+            ]
+          },
+          "allowNull": false
+        },
+        "bannerURL": {
+          "type": {
+            "kind": "STRING",
+            "args": [
+              255
+            ]
+          },
+          "allowNull": true
+        },
+        "address": {
+          "type": {
+            "kind": "STRING",
+            "args": [
+              255
+            ]
+          },
+          "allowNull": true
+        },
+        "phone": {
+          "type": {
+            "kind": "STRING",
+            "args": [
+              20
+            ]
+          },
+          "allowNull": true
+        },
+        "email": {
+          "type": {
+            "kind": "STRING",
+            "args": [
+              100
+            ]
+          },
+          "allowNull": true
+        },
+        "hasParking": {
+          "type": {
+            "kind": "BOOLEAN",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": false
+        },
+        "createdAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": {
+            "literal": "CURRENT_TIMESTAMP"
+          }
+        },
+        "updatedAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": {
+            "literal": "CURRENT_TIMESTAMP"
+          }
+        },
+        "deletedAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": true
+        }
+      },
+      "indexes": [],
+      "migration": "backend\\src\\database\\migrations\\20240101000003-create-hotels.cjs",
+      "sha": "bd4185d5e89a935e39a14cc00712e4259c940abdc9749aadf560fddeddaae635"
+    },
+    {
+      "name": "hotel_staffs",
+      "attrs": {
+        "id": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "defaultValue": {
+            "kind": "UUIDV4",
+            "args": []
+          },
+          "primaryKey": true,
+          "allowNull": false
+        },
+        "hotelId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": false,
+          "references": {
+            "model": "hotels",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "CASCADE"
+        },
+        "userId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": false,
+          "references": {
+            "model": "users",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "CASCADE"
+        },
+        "position": {
+          "type": {
+            "kind": "STRING",
+            "args": [
+              50
+            ]
+          },
+          "allowNull": true
+        },
+        "hireDate": {
+          "type": {
+            "kind": "DATEONLY",
+            "args": []
+          },
+          "allowNull": true
+        },
+        "isActive": {
+          "type": {
+            "kind": "BOOLEAN",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": true
+        },
+        "createdAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": {
+            "literal": "CURRENT_TIMESTAMP"
+          }
+        },
+        "updatedAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": {
+            "literal": "CURRENT_TIMESTAMP"
+          }
+        },
+        "deletedAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": true
+        }
+      },
+      "indexes": [
+        {
+          "fields": [
+            "hotelId",
+            "userId"
+          ],
+          "unique": true,
+          "name": "hotel_staffs_hotel_user_unique"
+        }
+      ],
+      "migration": "backend\\src\\database\\migrations\\20240101000004-create-hotel-staffs.cjs",
+      "sha": "95a262b5db45b28afd8eeb800cd4b36dbe1452182162ef0ece20da10c37112cc"
+    },
+    {
+      "name": "room_types",
+      "attrs": {
+        "id": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "defaultValue": {
+            "kind": "UUIDV4",
+            "args": []
+          },
+          "primaryKey": true,
+          "allowNull": false
+        },
+        "name": {
+          "type": {
+            "kind": "STRING",
+            "args": [
+              50
+            ]
+          },
+          "allowNull": false
+        },
+        "description": {
+          "type": {
+            "kind": "TEXT",
+            "args": []
+          },
+          "allowNull": true
+        },
+        "pricePerNight": {
+          "type": {
+            "kind": "DECIMAL",
+            "args": [
+              20,
+              2
+            ]
+          },
+          "allowNull": false
+        },
+        "hotelId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": false,
+          "references": {
+            "model": "hotels",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "CASCADE"
+        },
+        "createdAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": {
+            "literal": "CURRENT_TIMESTAMP"
+          }
+        },
+        "updatedAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": {
+            "literal": "CURRENT_TIMESTAMP"
+          }
+        },
+        "deletedAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": true
+        }
+      },
+      "indexes": [],
+      "migration": "backend\\src\\database\\migrations\\20240101000005-create-room-types.cjs",
+      "sha": "63d5af6bf7d52d4f766b9d8df3425cbe39f0aab6892c98eab8369be41f4ca6c2"
+    },
+    {
+      "name": "rooms",
+      "attrs": {
+        "id": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "defaultValue": {
+            "kind": "UUIDV4",
+            "args": []
+          },
+          "primaryKey": true,
+          "allowNull": false
+        },
+        "number": {
+          "type": {
+            "kind": "STRING",
+            "args": [
+              10
+            ]
+          },
+          "allowNull": false
+        },
+        "floor": {
+          "type": {
+            "kind": "INTEGER",
+            "args": []
+          },
+          "allowNull": true
+        },
+        "bedSingle": {
+          "type": {
+            "kind": "INTEGER",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": 0
+        },
+        "bedDouble": {
+          "type": {
+            "kind": "INTEGER",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": 0
+        },
+        "hasBalcony": {
+          "type": {
+            "kind": "BOOLEAN",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": false
+        },
+        "capacity": {
+          "type": {
+            "kind": "INTEGER",
+            "args": []
+          },
+          "allowNull": false
+        },
+        "status": {
+          "type": {
+            "kind": "ENUM",
+            "args": [
+              "AVAILABLE",
+              "LOCK"
+            ]
+          },
+          "allowNull": false,
+          "defaultValue": "AVAILABLE"
+        },
+        "hotelId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": false,
+          "references": {
+            "model": "hotels",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "CASCADE"
+        },
+        "typeId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": false,
+          "references": {
+            "model": "room_types",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "RESTRICT"
+        },
+        "createdAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": {
+            "literal": "CURRENT_TIMESTAMP"
+          }
+        },
+        "updatedAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": {
+            "literal": "CURRENT_TIMESTAMP"
+          }
+        },
+        "deletedAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": true
+        }
+      },
+      "indexes": [
+        {
+          "fields": [
+            "hotelId",
+            "number"
+          ],
+          "unique": false,
+          "name": "rooms_hotel_number_idx"
+        }
+      ],
+      "migration": "backend\\src\\database\\migrations\\20240101000006-create-rooms.cjs",
+      "sha": "61d64521d0adf9b43398ff0e23a69dd7670cf5d83b673a296db12dbe81cbb741"
+    },
+    {
+      "name": "vouchers",
+      "attrs": {
+        "id": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "defaultValue": {
+            "kind": "UUIDV4",
+            "args": []
+          },
+          "primaryKey": true,
+          "allowNull": false
+        },
+        "hotelId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": true,
+          "references": {
+            "model": "hotels",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "SET NULL"
+        },
+        "code": {
+          "type": {
+            "kind": "STRING",
+            "args": [
+              30
+            ]
+          },
+          "allowNull": false,
+          "unique": true
+        },
+        "name": {
+          "type": {
+            "kind": "STRING",
+            "args": [
+              120
+            ]
+          },
+          "allowNull": true
+        },
+        "description": {
+          "type": {
+            "kind": "TEXT",
+            "args": []
+          },
+          "allowNull": true
+        },
+        "discountType": {
+          "type": {
+            "kind": "ENUM",
+            "args": [
+              "PERCENT",
+              "FIXED"
+            ]
+          },
+          "allowNull": false
+        },
+        "discountValue": {
+          "type": {
+            "kind": "DECIMAL",
+            "args": [
+              10,
+              2
+            ]
+          },
+          "allowNull": false
+        },
+        "maxDiscount": {
+          "type": {
+            "kind": "DECIMAL",
+            "args": [
+              10,
+              2
+            ]
+          },
+          "allowNull": true
+        },
+        "minOrderAmount": {
+          "type": {
+            "kind": "DECIMAL",
+            "args": [
+              10,
+              2
+            ]
+          },
+          "allowNull": true
+        },
+        "startAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": true
+        },
+        "endAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": true
+        },
+        "usageLimit": {
+          "type": {
+            "kind": "INTEGER",
+            "args": []
+          },
+          "allowNull": true
+        },
+        "perUserLimit": {
+          "type": {
+            "kind": "INTEGER",
+            "args": []
+          },
+          "allowNull": true
+        },
+        "appliesTo": {
+          "type": {
+            "kind": "ENUM",
+            "args": [
+              "ROOM",
+              "EXTRA",
+              "TOTAL"
+            ]
+          },
+          "allowNull": false,
+          "defaultValue": "TOTAL"
+        },
+        "isActive": {
+          "type": {
+            "kind": "BOOLEAN",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": true
+        },
+        "createdAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": {
+            "literal": "CURRENT_TIMESTAMP"
+          }
+        },
+        "updatedAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": {
+            "literal": "CURRENT_TIMESTAMP"
+          }
+        },
+        "deletedAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": true
+        }
+      },
+      "indexes": [
+        {
+          "fields": [
+            "code"
+          ],
+          "unique": true,
+          "name": "vouchers_code_unique"
+        }
+      ],
+      "migration": "backend\\src\\database\\migrations\\20240101000007-create-vouchers.cjs",
+      "sha": "67b7fcf93c001bf25fcbaf854c78b2891969e092c3457c0eca2a416102562617"
+    },
+    {
+      "name": "bookings",
+      "attrs": {
+        "id": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "defaultValue": {
+            "kind": "UUIDV4",
+            "args": []
+          },
+          "primaryKey": true,
+          "allowNull": false
+        },
+        "checkinDate": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": false
+        },
+        "checkoutDate": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": false
+        },
+        "status": {
+          "type": {
+            "kind": "ENUM",
+            "args": [
+              "PENDING",
+              "CONFIRMED",
+              "CHECKED_IN",
+              "CHECKED_OUT",
+              "CANCELLED"
+            ]
+          },
+          "allowNull": false,
+          "defaultValue": "PENDING"
+        },
+        "pricePerNight": {
+          "type": {
+            "kind": "DECIMAL",
+            "args": [
+              10,
+              2
+            ]
+          },
+          "allowNull": true
+        },
+        "roomSubtotal": {
+          "type": {
+            "kind": "DECIMAL",
+            "args": [
+              10,
+              2
+            ]
+          },
+          "allowNull": true
+        },
+        "extraAmount": {
+          "type": {
+            "kind": "DECIMAL",
+            "args": [
+              10,
+              2
+            ]
+          },
+          "allowNull": true,
+          "defaultValue": 0
+        },
+        "discountAmount": {
+          "type": {
+            "kind": "DECIMAL",
+            "args": [
+              10,
+              2
+            ]
+          },
+          "allowNull": true,
+          "defaultValue": 0
+        },
+        "totalPrice": {
+          "type": {
+            "kind": "DECIMAL",
+            "args": [
+              10,
+              2
+            ]
+          },
+          "allowNull": true
+        },
+        "paymentStatus": {
+          "type": {
+            "kind": "ENUM",
+            "args": [
+              "PAID",
+              "PARTIALLY_PAID",
+              "UNPAID"
+            ]
+          },
+          "allowNull": false,
+          "defaultValue": "UNPAID"
+        },
+        "note": {
+          "type": {
+            "kind": "TEXT",
+            "args": []
+          },
+          "allowNull": true
+        },
+        "createdByStaffId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": true,
+          "references": {
+            "model": "hotel_staffs",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "SET NULL"
+        },
+        "customerId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": false,
+          "references": {
+            "model": "users",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "RESTRICT"
+        },
+        "roomId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": false,
+          "references": {
+            "model": "rooms",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "RESTRICT"
+        },
+        "voucherId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": true,
+          "references": {
+            "model": "vouchers",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "SET NULL"
+        },
+        "createdAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": {
+            "literal": "CURRENT_TIMESTAMP"
+          }
+        },
+        "updatedAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": {
+            "literal": "CURRENT_TIMESTAMP"
+          }
+        },
+        "deletedAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": true
+        }
+      },
+      "indexes": [],
+      "migration": "backend\\src\\database\\migrations\\20240101000008-create-bookings.cjs",
+      "sha": "782f3480710d980cd2f7d679aa78276e31a5774ef3b73eedd8a2433ca0dc252e"
+    },
+    {
+      "name": "reviews",
+      "attrs": {
+        "id": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "defaultValue": {
+            "kind": "UUIDV4",
+            "args": []
+          },
+          "primaryKey": true,
+          "allowNull": false
+        },
+        "rating": {
+          "type": {
+            "kind": "INTEGER",
+            "args": []
+          },
+          "allowNull": false
+        },
+        "comment": {
+          "type": {
+            "kind": "TEXT",
+            "args": []
+          },
+          "allowNull": true
+        },
+        "userId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": false,
+          "references": {
+            "model": "users",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "CASCADE"
+        },
+        "bookingId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": false,
+          "references": {
+            "model": "bookings",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "CASCADE"
+        },
+        "createdAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": {
+            "literal": "CURRENT_TIMESTAMP"
+          }
+        },
+        "updatedAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": {
+            "literal": "CURRENT_TIMESTAMP"
+          }
+        },
+        "deletedAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": true
+        }
+      },
+      "indexes": [
+        {
+          "fields": [
+            "bookingId"
+          ],
+          "unique": true,
+          "name": "reviews_booking_unique"
+        }
+      ],
+      "migration": "backend\\src\\database\\migrations\\20240101000009-create-reviews.cjs",
+      "sha": "d6913d879430e966d69b9121bc94465ebb1fb9e87a4dc59182bc52e5f1c7c4cc"
+    },
+    {
+      "name": "supply_items",
+      "attrs": {
+        "id": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "defaultValue": {
+            "kind": "UUIDV4",
+            "args": []
+          },
+          "primaryKey": true,
+          "allowNull": false
+        },
+        "name": {
+          "type": {
+            "kind": "STRING",
+            "args": [
+              100
+            ]
+          },
+          "allowNull": false
+        },
+        "category": {
+          "type": {
+            "kind": "STRING",
+            "args": [
+              50
+            ]
+          },
+          "allowNull": true
+        },
+        "unit": {
+          "type": {
+            "kind": "STRING",
+            "args": [
+              20
+            ]
+          },
+          "allowNull": false
+        },
+        "itemType": {
+          "type": {
+            "kind": "ENUM",
+            "args": [
+              "PRODUCT",
+              "SERVICE",
+              "FEE"
+            ]
+          },
+          "allowNull": false,
+          "defaultValue": "PRODUCT"
+        },
+        "createdAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": {
+            "literal": "CURRENT_TIMESTAMP"
+          }
+        },
+        "updatedAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": {
+            "literal": "CURRENT_TIMESTAMP"
+          }
+        },
+        "deletedAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": true
+        }
+      },
+      "indexes": [],
+      "migration": "backend\\src\\database\\migrations\\20240101000010-create-supply-items.cjs",
+      "sha": "fd46d5b882d1a962fad26190c26344e6d1e48aefad1fe32a50040458cff4c740"
+    },
+    {
+      "name": "inventories",
+      "attrs": {
+        "id": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "defaultValue": {
+            "kind": "UUIDV4",
+            "args": []
+          },
+          "primaryKey": true,
+          "allowNull": false
+        },
+        "quantity": {
+          "type": {
+            "kind": "INTEGER",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": 0
+        },
+        "minQuantity": {
+          "type": {
+            "kind": "INTEGER",
+            "args": []
+          },
+          "allowNull": true
+        },
+        "location": {
+          "type": {
+            "kind": "STRING",
+            "args": [
+              100
+            ]
+          },
+          "allowNull": true
+        },
+        "supplyItemId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": false,
+          "references": {
+            "model": "supply_items",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "CASCADE"
+        },
+        "hotelId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": false,
+          "references": {
+            "model": "hotels",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "CASCADE"
+        },
+        "createdAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": {
+            "literal": "CURRENT_TIMESTAMP"
+          }
+        },
+        "updatedAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": {
+            "literal": "CURRENT_TIMESTAMP"
+          }
+        },
+        "deletedAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": true
+        }
+      },
+      "indexes": [],
+      "migration": "backend\\src\\database\\migrations\\20240101000011-create-inventories.cjs",
+      "sha": "c8fba2c991f261d808245ea583aeb0efff6932935939ebb553b33cf42d29d733"
+    },
+    {
+      "name": "inventory_transactions",
+      "attrs": {
+        "id": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "defaultValue": {
+            "kind": "UUIDV4",
+            "args": []
+          },
+          "primaryKey": true,
+          "allowNull": false
+        },
+        "quantity": {
+          "type": {
+            "kind": "INTEGER",
+            "args": []
+          },
+          "allowNull": false
+        },
+        "transaction_type": {
+          "type": {
+            "kind": "ENUM",
+            "args": [
+              "IN",
+              "OUT"
+            ]
+          },
+          "allowNull": false
+        },
+        "transaction_date": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": {
+            "literal": "CURRENT_TIMESTAMP"
+          }
+        },
+        "notes": {
+          "type": {
+            "kind": "STRING",
+            "args": []
+          },
+          "allowNull": true
+        },
+        "staffId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": true,
+          "references": {
+            "model": "users",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "SET NULL"
+        },
+        "inventoryId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": false,
+          "references": {
+            "model": "inventories",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "RESTRICT"
+        },
+        "createdAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": {
+            "literal": "CURRENT_TIMESTAMP"
+          }
+        },
+        "updatedAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": {
+            "literal": "CURRENT_TIMESTAMP"
+          }
+        },
+        "deletedAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": true
+        },
+        "bookingChargeId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": true,
+          "references": {
+            "model": "booking_charges",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "SET NULL"
+        }
+      },
+      "indexes": [
+        {
+          "fields": [
+            "bookingChargeId"
+          ],
+          "name": "inventory_transactions_booking_charge_idx"
+        }
+      ],
+      "migration": "backend\\src\\database\\migrations\\20240101000012-create-inventory-transactions.cjs",
+      "sha": "701d2229abdbdd1378d89a84a20831f6fb7ef3f3ca8d6f737c04423a93417eb8"
+    },
+    {
+      "name": "expense_vouchers",
+      "attrs": {
+        "id": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "defaultValue": {
+            "kind": "UUIDV4",
+            "args": []
+          },
+          "primaryKey": true,
+          "allowNull": false
+        },
+        "description": {
+          "type": {
+            "kind": "TEXT",
+            "args": []
+          },
+          "allowNull": true
+        },
+        "amount": {
+          "type": {
+            "kind": "DECIMAL",
+            "args": [
+              10,
+              2
+            ]
+          },
+          "allowNull": false
+        },
+        "hotelId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": false,
+          "references": {
+            "model": "hotels",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "CASCADE"
+        },
+        "staffId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": false,
+          "references": {
+            "model": "users",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "RESTRICT"
+        },
+        "createdAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": {
+            "literal": "CURRENT_TIMESTAMP"
+          }
+        },
+        "updatedAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": {
+            "literal": "CURRENT_TIMESTAMP"
+          }
+        },
+        "deletedAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": true
+        }
+      },
+      "indexes": [],
+      "migration": "backend\\src\\database\\migrations\\20240101000014-create-expense-vouchers.cjs",
+      "sha": "9b7f452218b353a3fc078aa8a58239b7572d44e44ff88cbcfa0b96ed06875ba5"
+    },
+    {
+      "name": "hotel_items",
+      "attrs": {
+        "id": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "defaultValue": {
+            "kind": "UUIDV4",
+            "args": []
+          },
+          "primaryKey": true,
+          "allowNull": false
+        },
+        "hotelId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": false,
+          "references": {
+            "model": "hotels",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "CASCADE"
+        },
+        "costPrice": {
+          "type": {
+            "kind": "DECIMAL",
+            "args": [
+              10,
+              2
+            ]
+          },
+          "allowNull": true
+        },
+        "sellPrice": {
+          "type": {
+            "kind": "DECIMAL",
+            "args": [
+              10,
+              2
+            ]
+          },
+          "allowNull": false
+        },
+        "isActive": {
+          "type": {
+            "kind": "BOOLEAN",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": true
+        },
+        "supplyItemId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": false,
+          "references": {
+            "model": "supply_items",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "RESTRICT"
+        },
+        "createdAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": {
+            "literal": "CURRENT_TIMESTAMP"
+          }
+        },
+        "updatedAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": {
+            "literal": "CURRENT_TIMESTAMP"
+          }
+        },
+        "deletedAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": true
+        }
+      },
+      "indexes": [
+        {
+          "fields": [
+            "hotelId",
+            "supplyItemId"
+          ],
+          "unique": true,
+          "name": "hotel_items_hotel_supply_unique"
+        }
+      ],
+      "migration": "backend\\src\\database\\migrations\\20240101000015-create-hotel-items.cjs",
+      "sha": "7695ad4245cc6c1c557ef3c5dadece4d8e6b081db0b2bfaff34a2498cbb46479"
+    },
+    {
+      "name": "booking_charges",
+      "attrs": {
+        "id": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "defaultValue": {
+            "kind": "UUIDV4",
+            "args": []
+          },
+          "primaryKey": true,
+          "allowNull": false
+        },
+        "bookingId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": false,
+          "references": {
+            "model": "bookings",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "CASCADE"
+        },
+        "hotelItemId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": false,
+          "references": {
+            "model": "hotel_items",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "RESTRICT"
+        },
+        "staffId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": true,
+          "references": {
+            "model": "users",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "SET NULL"
+        },
+        "quantity": {
+          "type": {
+            "kind": "DECIMAL",
+            "args": [
+              10,
+              2
+            ]
+          },
+          "allowNull": false,
+          "defaultValue": 1
+        },
+        "unitPrice": {
+          "type": {
+            "kind": "DECIMAL",
+            "args": [
+              10,
+              2
+            ]
+          },
+          "allowNull": false
+        },
+        "amount": {
+          "type": {
+            "kind": "DECIMAL",
+            "args": [
+              10,
+              2
+            ]
+          },
+          "allowNull": false
+        },
+        "chargedAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": {
+            "literal": "CURRENT_TIMESTAMP"
+          }
+        },
+        "createdAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": {
+            "literal": "CURRENT_TIMESTAMP"
+          }
+        },
+        "updatedAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": {
+            "literal": "CURRENT_TIMESTAMP"
+          }
+        },
+        "deletedAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": true
+        }
+      },
+      "indexes": [
+        {
+          "fields": [
+            "bookingId",
+            "chargedAt"
+          ],
+          "name": "booking_charges_booking_charged_idx"
+        }
+      ],
+      "migration": "backend\\src\\database\\migrations\\20240101000016-create-booking-charges.cjs",
+      "sha": "5175f361d571f806c9a2f822a9de863e34d6fff5cd9540dc4f232b0683adcdf0"
+    },
+    {
+      "name": "payments",
+      "attrs": {
+        "id": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "defaultValue": {
+            "kind": "UUIDV4",
+            "args": []
+          },
+          "primaryKey": true,
+          "allowNull": false
+        },
+        "amount": {
+          "type": {
+            "kind": "DECIMAL",
+            "args": [
+              10,
+              2
+            ]
+          },
+          "allowNull": false
+        },
+        "method": {
+          "type": {
+            "kind": "ENUM",
+            "args": [
+              "CASH",
+              "BANK_TRANSFER",
+              "VNPAY"
+            ]
+          },
+          "allowNull": false
+        },
+        "gatewayTransactionId": {
+          "type": {
+            "kind": "STRING",
+            "args": [
+              100
+            ]
+          },
+          "allowNull": true
+        },
+        "transactionRef": {
+          "type": {
+            "kind": "STRING",
+            "args": [
+              100
+            ]
+          },
+          "allowNull": true
+        },
+        "paidAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": true
+        },
+        "status": {
+          "type": {
+            "kind": "ENUM",
+            "args": [
+              "PENDING",
+              "SUCCESS",
+              "FAILED",
+              "REFUNDED"
+            ]
+          },
+          "allowNull": false,
+          "defaultValue": "PENDING"
+        },
+        "type": {
+          "type": {
+            "kind": "ENUM",
+            "args": [
+              "CHARGE",
+              "REFUND"
+            ]
+          },
+          "allowNull": false,
+          "defaultValue": "CHARGE"
+        },
+        "bookingId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": false,
+          "references": {
+            "model": "bookings",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "CASCADE"
+        },
+        "createdAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": {
+            "literal": "CURRENT_TIMESTAMP"
+          }
+        },
+        "updatedAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": {
+            "literal": "CURRENT_TIMESTAMP"
+          }
+        },
+        "deletedAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": true
+        }
+      },
+      "indexes": [
+        {
+          "fields": [
+            "transactionRef"
+          ],
+          "unique": true,
+          "name": "payments_transaction_ref_unique"
+        }
+      ],
+      "migration": "backend\\src\\database\\migrations\\20240101000020-create-payments.cjs",
+      "sha": "bf8858fc2c46dfc0122cfa17f61f271d47f550527c165054d49804b08b76ecc5"
+    },
+    {
+      "name": "voucher_usages",
+      "attrs": {
+        "id": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "defaultValue": {
+            "kind": "UUIDV4",
+            "args": []
+          },
+          "primaryKey": true,
+          "allowNull": false
+        },
+        "voucherId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": false,
+          "references": {
+            "model": "vouchers",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "RESTRICT"
+        },
+        "userId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": false,
+          "references": {
+            "model": "users",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "RESTRICT"
+        },
+        "bookingId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": false,
+          "references": {
+            "model": "bookings",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "RESTRICT"
+        },
+        "usedAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": {
+            "literal": "CURRENT_TIMESTAMP"
+          }
+        },
+        "createdAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": {
+            "literal": "CURRENT_TIMESTAMP"
+          }
+        },
+        "updatedAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": {
+            "literal": "CURRENT_TIMESTAMP"
+          }
+        },
+        "deletedAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": true
+        }
+      },
+      "indexes": [
+        {
+          "fields": [
+            "voucherId",
+            "userId"
+          ],
+          "name": "voucher_usages_voucher_user_idx"
+        },
+        {
+          "fields": [
+            "voucherId"
+          ],
+          "name": "voucher_usages_voucher_idx"
+        },
+        {
+          "fields": [
+            "userId"
+          ],
+          "name": "voucher_usages_user_idx"
+        },
+        {
+          "fields": [
+            "bookingId"
+          ],
+          "name": "voucher_usages_booking_idx"
+        }
+      ],
+      "migration": "backend\\src\\database\\migrations\\20240101000022-create-voucher-usages.cjs",
+      "sha": "fa46864faebeb915b27f94fe738161f7b26cb040b1213111e11aa1969d80cd5f"
+    },
+    {
+      "name": "room_images",
+      "attrs": {
+        "id": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "defaultValue": {
+            "kind": "UUIDV4",
+            "args": []
+          },
+          "primaryKey": true,
+          "allowNull": false
+        },
+        "roomId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": false,
+          "references": {
+            "model": "rooms",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "CASCADE"
+        },
+        "imageURL": {
+          "type": {
+            "kind": "STRING",
+            "args": [
+              255
+            ]
+          },
+          "allowNull": false
+        },
+        "displayOrder": {
+          "type": {
+            "kind": "INTEGER",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": 0
+        },
+        "isMain": {
+          "type": {
+            "kind": "BOOLEAN",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": false
+        },
+        "createdAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": {
+            "literal": "CURRENT_TIMESTAMP"
+          }
+        },
+        "updatedAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": {
+            "literal": "CURRENT_TIMESTAMP"
+          }
+        },
+        "deletedAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": true
+        }
+      },
+      "indexes": [
+        {
+          "fields": [
+            "roomId"
+          ],
+          "name": "room_images_room_idx"
+        },
+        {
+          "fields": [
+            "displayOrder"
+          ],
+          "name": "room_images_display_order_idx"
+        },
+        {
+          "fields": [
+            "isMain"
+          ],
+          "name": "room_images_is_main_idx"
+        }
+      ],
+      "migration": "backend\\src\\database\\migrations\\20240101000023-create-room-images.cjs",
+      "sha": "0af958821945ffa7d7025317e6d05151eaba48e0ccb2a14c83530e55c39dcd73"
+    }
+  ],
+  "models": [
+    {
+      "name": "BookingCharge",
+      "attrs": {
+        "id": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "defaultValue": {
+            "kind": "UUIDV4",
+            "args": []
+          },
+          "primaryKey": true,
+          "allowNull": false
+        },
+        "bookingId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": false,
+          "references": {
+            "model": "bookings",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "CASCADE"
+        },
+        "hotelItemId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": false,
+          "references": {
+            "model": "hotel_items",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "RESTRICT"
+        },
+        "staffId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": true,
+          "references": {
+            "model": "users",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "SET NULL"
+        },
+        "quantity": {
+          "type": {
+            "kind": "DECIMAL",
+            "args": [
+              10,
+              2
+            ]
+          },
+          "allowNull": false,
+          "defaultValue": 1
+        },
+        "unitPrice": {
+          "type": {
+            "kind": "DECIMAL",
+            "args": [
+              10,
+              2
+            ]
+          },
+          "allowNull": false
+        },
+        "amount": {
+          "type": {
+            "kind": "DECIMAL",
+            "args": [
+              10,
+              2
+            ]
+          },
+          "allowNull": false
+        },
+        "chargedAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": {
+            "kind": "NOW",
+            "args": []
+          }
+        }
+      },
+      "options": {
+        "tableName": "booking_charges",
+        "timestamps": true,
+        "paranoid": true,
+        "indexes": [
+          {
+            "fields": [
+              "bookingId",
+              "chargedAt"
+            ]
+          }
+        ]
+      },
+      "path": "backend\\src\\modules\\booking-charges\\booking-charge.model.js",
+      "sha": "15174961671c525d6a0c4a3f96eb450b5cd1952d3751ce7cab0c814a867b9640"
+    },
+    {
+      "name": "Booking",
+      "attrs": {
+        "id": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "defaultValue": {
+            "kind": "UUIDV4",
+            "args": []
+          },
+          "primaryKey": true,
+          "allowNull": false
+        },
+        "checkinDate": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": false
+        },
+        "checkoutDate": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": false
+        },
+        "status": {
+          "type": {
+            "kind": "ENUM",
+            "args": [
+              "PENDING",
+              "CONFIRMED",
+              "CHECKED_IN",
+              "CHECKED_OUT",
+              "CANCELLED"
+            ]
+          },
+          "allowNull": false,
+          "defaultValue": "PENDING"
+        },
+        "pricePerNight": {
+          "type": {
+            "kind": "DECIMAL",
+            "args": [
+              10,
+              2
+            ]
+          },
+          "allowNull": true
+        },
+        "roomSubtotal": {
+          "type": {
+            "kind": "DECIMAL",
+            "args": [
+              10,
+              2
+            ]
+          },
+          "allowNull": true
+        },
+        "extraAmount": {
+          "type": {
+            "kind": "DECIMAL",
+            "args": [
+              10,
+              2
+            ]
+          },
+          "allowNull": true,
+          "defaultValue": 0
+        },
+        "discountAmount": {
+          "type": {
+            "kind": "DECIMAL",
+            "args": [
+              10,
+              2
+            ]
+          },
+          "allowNull": true,
+          "defaultValue": 0
+        },
+        "totalPrice": {
+          "type": {
+            "kind": "DECIMAL",
+            "args": [
+              10,
+              2
+            ]
+          },
+          "allowNull": true
+        },
+        "paymentStatus": {
+          "type": {
+            "kind": "ENUM",
+            "args": [
+              "PAID",
+              "PARTIALLY_PAID",
+              "UNPAID"
+            ]
+          },
+          "allowNull": false,
+          "defaultValue": "UNPAID"
+        },
+        "note": {
+          "type": {
+            "kind": "TEXT",
+            "args": []
+          },
+          "allowNull": true
+        },
+        "createdByStaffId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": true,
+          "references": {
+            "model": "hotel_staffs",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "SET NULL"
+        },
+        "customerId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": false,
+          "references": {
+            "model": "users",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "RESTRICT"
+        },
+        "roomId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": false,
+          "references": {
+            "model": "rooms",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "RESTRICT"
+        },
+        "voucherId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": true,
+          "references": {
+            "model": "vouchers",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "SET NULL"
+        }
+      },
+      "options": {
+        "tableName": "bookings",
+        "timestamps": true,
+        "paranoid": true
+      },
+      "path": "backend\\src\\modules\\bookings\\booking.model.js",
+      "sha": "4e7b048c2df7efe986647fa1c525dd42fed0675520a6ef7b4a79cfcb185515d8"
+    },
+    {
+      "name": "ExpenseVoucher",
+      "attrs": {
+        "id": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "defaultValue": {
+            "kind": "UUIDV4",
+            "args": []
+          },
+          "primaryKey": true,
+          "allowNull": false
+        },
+        "description": {
+          "type": {
+            "kind": "TEXT",
+            "args": []
+          },
+          "allowNull": true
+        },
+        "amount": {
+          "type": {
+            "kind": "DECIMAL",
+            "args": [
+              10,
+              2
+            ]
+          },
+          "allowNull": false
+        },
+        "hotelId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": false,
+          "references": {
+            "model": "hotels",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "CASCADE"
+        },
+        "staffId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": false,
+          "references": {
+            "model": "users",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "RESTRICT"
+        }
+      },
+      "options": {
+        "tableName": "expense_vouchers",
+        "timestamps": true,
+        "paranoid": true
+      },
+      "path": "backend\\src\\modules\\expense-vouchers\\expense-voucher.model.js",
+      "sha": "5bf42e6fb9f369457762306ecdf02526542c2cc1c4a6607d7e027179792e61f1"
+    },
+    {
+      "name": "HotelItem",
+      "attrs": {
+        "id": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "defaultValue": {
+            "kind": "UUIDV4",
+            "args": []
+          },
+          "primaryKey": true,
+          "allowNull": false
+        },
+        "hotelId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": false,
+          "references": {
+            "model": "hotels",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "CASCADE"
+        },
+        "costPrice": {
+          "type": {
+            "kind": "DECIMAL",
+            "args": [
+              10,
+              2
+            ]
+          },
+          "allowNull": true
+        },
+        "sellPrice": {
+          "type": {
+            "kind": "DECIMAL",
+            "args": [
+              10,
+              2
+            ]
+          },
+          "allowNull": false
+        },
+        "isActive": {
+          "type": {
+            "kind": "BOOLEAN",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": true
+        },
+        "supplyItemId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": false,
+          "references": {
+            "model": "supply_items",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "RESTRICT"
+        }
+      },
+      "options": {
+        "tableName": "hotel_items",
+        "timestamps": true,
+        "paranoid": true,
+        "indexes": [
+          {
+            "unique": true,
+            "fields": [
+              "hotelId",
+              "supplyItemId"
+            ],
+            "name": "hotel_items_hotel_supply_unique"
+          }
+        ]
+      },
+      "path": "backend\\src\\modules\\hotel-items\\hotel-item.model.js",
+      "sha": "34c76e881875734ae51e219e6944f302a1a2fb14326cef4dfcdf431f8695fba4"
+    },
+    {
+      "name": "HotelStaff",
+      "attrs": {
+        "id": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "defaultValue": {
+            "kind": "UUIDV4",
+            "args": []
+          },
+          "primaryKey": true,
+          "allowNull": false
+        },
+        "hotelId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": false,
+          "references": {
+            "model": "hotels",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "CASCADE"
+        },
+        "userId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": false,
+          "references": {
+            "model": "users",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "CASCADE"
+        },
+        "position": {
+          "type": {
+            "kind": "STRING",
+            "args": [
+              50
+            ]
+          },
+          "allowNull": true
+        },
+        "hireDate": {
+          "type": {
+            "kind": "DATEONLY",
+            "args": []
+          },
+          "allowNull": true
+        },
+        "isActive": {
+          "type": {
+            "kind": "BOOLEAN",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": true
+        }
+      },
+      "options": {
+        "tableName": "hotel_staffs",
+        "timestamps": true,
+        "paranoid": true,
+        "indexes": [
+          {
+            "unique": true,
+            "fields": [
+              "hotelId",
+              "userId"
+            ]
+          }
+        ]
+      },
+      "path": "backend\\src\\modules\\hotel-staff\\hotel-staff.model.js",
+      "sha": "651b6a6f73f5ce73b4621bfb0a1ae0f3851880bf3918dc7144e597daeb5a1ab6"
+    },
+    {
+      "name": "Hotel",
+      "attrs": {
+        "id": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "defaultValue": {
+            "kind": "UUIDV4",
+            "args": []
+          },
+          "primaryKey": true,
+          "allowNull": false
+        },
+        "name": {
+          "type": {
+            "kind": "STRING",
+            "args": [
+              255
+            ]
+          },
+          "allowNull": false
+        },
+        "bannerURL": {
+          "type": {
+            "kind": "STRING",
+            "args": [
+              255
+            ]
+          },
+          "allowNull": true
+        },
+        "address": {
+          "type": {
+            "kind": "STRING",
+            "args": [
+              255
+            ]
+          },
+          "allowNull": true
+        },
+        "phone": {
+          "type": {
+            "kind": "STRING",
+            "args": [
+              20
+            ]
+          },
+          "allowNull": true
+        },
+        "email": {
+          "type": {
+            "kind": "STRING",
+            "args": [
+              100
+            ]
+          },
+          "allowNull": true
+        },
+        "hasParking": {
+          "type": {
+            "kind": "BOOLEAN",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": false
+        }
+      },
+      "options": {
+        "tableName": "hotels",
+        "timestamps": true,
+        "paranoid": true
+      },
+      "path": "backend\\src\\modules\\hotels\\hotel.model.js",
+      "sha": "d9e4a9246f70f16d8ef167a2b2f9210529bf88fdd137e3a6e7e9fab00a5b2d16"
+    },
+    {
+      "name": "Inventory",
+      "attrs": {
+        "id": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "defaultValue": {
+            "kind": "UUIDV4",
+            "args": []
+          },
+          "primaryKey": true,
+          "allowNull": false
+        },
+        "quantity": {
+          "type": {
+            "kind": "INTEGER",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": 0
+        },
+        "minQuantity": {
+          "type": {
+            "kind": "INTEGER",
+            "args": []
+          },
+          "allowNull": true
+        },
+        "location": {
+          "type": {
+            "kind": "STRING",
+            "args": [
+              100
+            ]
+          },
+          "allowNull": true
+        },
+        "supplyItemId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": false,
+          "references": {
+            "model": "supply_items",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "CASCADE"
+        },
+        "hotelId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": false,
+          "references": {
+            "model": "hotels",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "CASCADE"
+        }
+      },
+      "options": {
+        "tableName": "inventories",
+        "timestamps": true,
+        "paranoid": true
+      },
+      "path": "backend\\src\\modules\\inventories\\inventory.model.js",
+      "sha": "d338fbb851cd395a742878bd25e09adcce41465106f8688cd1296d6a8ab39b61"
+    },
+    {
+      "name": "InventoryTransaction",
+      "attrs": {
+        "id": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "defaultValue": {
+            "kind": "UUIDV4",
+            "args": []
+          },
+          "primaryKey": true,
+          "allowNull": false
+        },
+        "quantity": {
+          "type": {
+            "kind": "INTEGER",
+            "args": []
+          },
+          "allowNull": false
+        },
+        "transaction_type": {
+          "type": {
+            "kind": "ENUM",
+            "args": [
+              "IN",
+              "OUT"
+            ]
+          },
+          "allowNull": false
+        },
+        "transaction_date": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": {
+            "kind": "NOW",
+            "args": []
+          }
+        },
+        "notes": {
+          "type": {
+            "kind": "STRING",
+            "args": []
+          },
+          "allowNull": true
+        },
+        "staffId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": true,
+          "references": {
+            "model": "users",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "SET NULL"
+        },
+        "inventoryId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": false,
+          "references": {
+            "model": "inventories",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "RESTRICT"
+        },
+        "bookingChargeId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": true,
+          "references": {
+            "model": "booking_charges",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "SET NULL"
+        }
+      },
+      "options": {
+        "tableName": "inventory_transactions",
+        "timestamps": true,
+        "paranoid": true,
+        "indexes": [
+          {
+            "fields": [
+              "bookingChargeId"
+            ]
+          }
+        ]
+      },
+      "path": "backend\\src\\modules\\inventory-transactions\\inventory-transaction.model.js",
+      "sha": "79e92cf6d5ac1b231bd0ce072666bd3fa5e3dffbce1bc6f8773d214b2742f726"
+    },
+    {
+      "name": "Payment",
+      "attrs": {
+        "id": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "defaultValue": {
+            "kind": "UUIDV4",
+            "args": []
+          },
+          "primaryKey": true,
+          "allowNull": false
+        },
+        "amount": {
+          "type": {
+            "kind": "DECIMAL",
+            "args": [
+              10,
+              2
+            ]
+          },
+          "allowNull": false
+        },
+        "method": {
+          "type": {
+            "kind": "ENUM",
+            "args": [
+              "CASH",
+              "BANK_TRANSFER",
+              "VNPAY"
+            ]
+          },
+          "allowNull": false
+        },
+        "gatewayTransactionId": {
+          "type": {
+            "kind": "STRING",
+            "args": [
+              100
+            ]
+          },
+          "allowNull": true
+        },
+        "transactionRef": {
+          "type": {
+            "kind": "STRING",
+            "args": [
+              100
+            ]
+          },
+          "allowNull": true,
+          "unique": true
+        },
+        "paidAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": true
+        },
+        "status": {
+          "type": {
+            "kind": "ENUM",
+            "args": [
+              "PENDING",
+              "SUCCESS",
+              "FAILED",
+              "REFUNDED"
+            ]
+          },
+          "allowNull": false,
+          "defaultValue": "PENDING"
+        },
+        "type": {
+          "type": {
+            "kind": "ENUM",
+            "args": [
+              "CHARGE",
+              "REFUND"
+            ]
+          },
+          "allowNull": false,
+          "defaultValue": "CHARGE"
+        },
+        "bookingId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": false,
+          "references": {
+            "model": "bookings",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "CASCADE"
+        }
+      },
+      "options": {
+        "tableName": "payments",
+        "timestamps": true,
+        "paranoid": true
+      },
+      "path": "backend\\src\\modules\\payments\\payment.model.js",
+      "sha": "304bc173175b28bd4e53999a37293d92ccba01173993ef2919905951646ce187"
+    },
+    {
+      "name": "Review",
+      "attrs": {
+        "id": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "defaultValue": {
+            "kind": "UUIDV4",
+            "args": []
+          },
+          "primaryKey": true,
+          "allowNull": false
+        },
+        "rating": {
+          "type": {
+            "kind": "INTEGER",
+            "args": []
+          },
+          "allowNull": false
+        },
+        "comment": {
+          "type": {
+            "kind": "TEXT",
+            "args": []
+          },
+          "allowNull": true
+        },
+        "userId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": false,
+          "references": {
+            "model": "users",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "CASCADE"
+        },
+        "bookingId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": false,
+          "references": {
+            "model": "bookings",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "CASCADE"
+        }
+      },
+      "options": {
+        "tableName": "reviews",
+        "timestamps": true,
+        "paranoid": true,
+        "indexes": [
+          {
+            "unique": true,
+            "fields": [
+              "bookingId"
+            ]
+          }
+        ]
+      },
+      "path": "backend\\src\\modules\\reviews\\review.model.js",
+      "sha": "7bf396a63a8766c4b5e33d99aa5de5d44389c5ac1ef9d5e030dd98353f4b36e8"
+    },
+    {
+      "name": "Role",
+      "attrs": {
+        "id": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "defaultValue": {
+            "kind": "UUIDV4",
+            "args": []
+          },
+          "primaryKey": true,
+          "allowNull": false
+        },
+        "name": {
+          "type": {
+            "kind": "STRING",
+            "args": [
+              100
+            ]
+          },
+          "allowNull": false
+        },
+        "description": {
+          "type": {
+            "kind": "TEXT",
+            "args": []
+          },
+          "allowNull": true
+        },
+        "isActive": {
+          "type": {
+            "kind": "BOOLEAN",
+            "args": []
+          },
+          "defaultValue": true,
+          "allowNull": false
+        }
+      },
+      "options": {
+        "tableName": "roles",
+        "timestamps": true,
+        "paranoid": true
+      },
+      "path": "backend\\src\\modules\\roles\\role.model.js",
+      "sha": "91190c4f34462af886bedbbcefaf6a798933839cecf6a0d0acb06ac3d0f4be25"
+    },
+    {
+      "name": "RoomImage",
+      "attrs": {
+        "id": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "defaultValue": {
+            "kind": "UUIDV4",
+            "args": []
+          },
+          "primaryKey": true,
+          "allowNull": false
+        },
+        "roomId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": false,
+          "references": {
+            "model": "rooms",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "CASCADE"
+        },
+        "imageURL": {
+          "type": {
+            "kind": "STRING",
+            "args": [
+              255
+            ]
+          },
+          "allowNull": false
+        },
+        "displayOrder": {
+          "type": {
+            "kind": "INTEGER",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": 0
+        },
+        "isMain": {
+          "type": {
+            "kind": "BOOLEAN",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": false
+        }
+      },
+      "options": {
+        "tableName": "room_images",
+        "timestamps": true,
+        "paranoid": true,
+        "indexes": [
+          {
+            "fields": [
+              "roomId"
+            ]
+          },
+          {
+            "fields": [
+              "displayOrder"
+            ]
+          },
+          {
+            "fields": [
+              "isMain"
+            ]
+          }
+        ]
+      },
+      "path": "backend\\src\\modules\\room-images\\room-image.model.js",
+      "sha": "72293ac97c7bd695c24feba5a8c7a6043155f9fca08c5b2865008f26b0e34f30"
+    },
+    {
+      "name": "RoomType",
+      "attrs": {
+        "id": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "defaultValue": {
+            "kind": "UUIDV4",
+            "args": []
+          },
+          "primaryKey": true,
+          "allowNull": false
+        },
+        "name": {
+          "type": {
+            "kind": "STRING",
+            "args": [
+              50
+            ]
+          },
+          "allowNull": false
+        },
+        "description": {
+          "type": {
+            "kind": "TEXT",
+            "args": []
+          },
+          "allowNull": true
+        },
+        "pricePerNight": {
+          "type": {
+            "kind": "DECIMAL",
+            "args": [
+              20,
+              2
+            ]
+          },
+          "allowNull": false
+        },
+        "hotelId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": false,
+          "references": {
+            "model": "hotels",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "CASCADE"
+        }
+      },
+      "options": {
+        "tableName": "room_types",
+        "timestamps": true,
+        "paranoid": true
+      },
+      "path": "backend\\src\\modules\\room-types\\room-type.model.js",
+      "sha": "ddc16343ff95130a12615f42d9fdd715f1469cb50b6dc34114baf4a8dcb89113"
+    },
+    {
+      "name": "Room",
+      "attrs": {
+        "id": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "defaultValue": {
+            "kind": "UUIDV4",
+            "args": []
+          },
+          "primaryKey": true,
+          "allowNull": false
+        },
+        "number": {
+          "type": {
+            "kind": "STRING",
+            "args": [
+              10
+            ]
+          },
+          "allowNull": false
+        },
+        "floor": {
+          "type": {
+            "kind": "INTEGER",
+            "args": []
+          },
+          "allowNull": true
+        },
+        "bedSingle": {
+          "type": {
+            "kind": "INTEGER",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": 0
+        },
+        "bedDouble": {
+          "type": {
+            "kind": "INTEGER",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": 0
+        },
+        "hasBalcony": {
+          "type": {
+            "kind": "BOOLEAN",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": false
+        },
+        "capacity": {
+          "type": {
+            "kind": "INTEGER",
+            "args": []
+          },
+          "allowNull": false
+        },
+        "status": {
+          "type": {
+            "kind": "ENUM",
+            "args": [
+              "AVAILABLE",
+              "LOCK"
+            ]
+          },
+          "allowNull": false,
+          "defaultValue": "AVAILABLE"
+        },
+        "hotelId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": false,
+          "references": {
+            "model": "hotels",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "CASCADE"
+        },
+        "typeId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": false,
+          "references": {
+            "model": "room_types",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "RESTRICT"
+        }
+      },
+      "options": {
+        "tableName": "rooms",
+        "timestamps": true,
+        "paranoid": true,
+        "indexes": [
+          {
+            "unique": false,
+            "fields": [
+              "hotelId",
+              "number"
+            ],
+            "name": "rooms_hotel_number_idx"
+          }
+        ]
+      },
+      "path": "backend\\src\\modules\\rooms\\room.model.js",
+      "sha": "0dab78a5c5c69e394385b496463db349527416731222505ed671f86f3577af36"
+    },
+    {
+      "name": "SupplyItem",
+      "attrs": {
+        "id": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "defaultValue": {
+            "kind": "UUIDV4",
+            "args": []
+          },
+          "primaryKey": true,
+          "allowNull": false
+        },
+        "name": {
+          "type": {
+            "kind": "STRING",
+            "args": [
+              100
+            ]
+          },
+          "allowNull": false
+        },
+        "category": {
+          "type": {
+            "kind": "STRING",
+            "args": [
+              50
+            ]
+          },
+          "allowNull": true
+        },
+        "unit": {
+          "type": {
+            "kind": "STRING",
+            "args": [
+              20
+            ]
+          },
+          "allowNull": false
+        },
+        "itemType": {
+          "type": {
+            "kind": "ENUM",
+            "args": [
+              "PRODUCT",
+              "SERVICE",
+              "FEE"
+            ]
+          },
+          "allowNull": false,
+          "defaultValue": "PRODUCT"
+        }
+      },
+      "options": {
+        "tableName": "supply_items",
+        "timestamps": true,
+        "paranoid": true
+      },
+      "path": "backend\\src\\modules\\supply-items\\supply-item.model.js",
+      "sha": "63bc1548ae64c9af2d0ee4b110866b4a236f925972327a65cc6e1f88bc93c4eb"
+    },
+    {
+      "name": "User",
+      "attrs": {
+        "id": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "defaultValue": {
+            "kind": "UUIDV4",
+            "args": []
+          },
+          "primaryKey": true,
+          "allowNull": false
+        },
+        "fullName": {
+          "type": {
+            "kind": "STRING",
+            "args": [
+              50
+            ]
+          },
+          "allowNull": false,
+          "validate": {
+            "len": [
+              1,
+              50
+            ]
+          }
+        },
+        "email": {
+          "type": {
+            "kind": "STRING",
+            "args": [
+              100
+            ]
+          },
+          "allowNull": false,
+          "unique": true,
+          "validate": {
+            "isEmail": true
+          }
+        },
+        "phone": {
+          "type": {
+            "kind": "STRING",
+            "args": [
+              20
+            ]
+          },
+          "allowNull": true
+        },
+        "role_id": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": false,
+          "references": {
+            "model": "roles",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "RESTRICT"
+        },
+        "password": {
+          "type": {
+            "kind": "STRING",
+            "args": [
+              255
+            ]
+          },
+          "allowNull": true
+        }
+      },
+      "options": {
+        "tableName": "users",
+        "timestamps": true,
+        "paranoid": true,
+        "underscored": false,
+        "indexes": [
+          {
+            "unique": true,
+            "fields": [
+              "email"
+            ]
+          },
+          {
+            "fields": [
+              "role_id"
+            ]
+          }
+        ]
+      },
+      "path": "backend\\src\\modules\\users\\user.model.js",
+      "sha": "9fca0d6118171b96414354a9eae837be2afbd360c550278f6c3922432b2f7164"
+    },
+    {
+      "name": "VoucherUsage",
+      "attrs": {
+        "id": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "defaultValue": {
+            "kind": "UUIDV4",
+            "args": []
+          },
+          "primaryKey": true,
+          "allowNull": false
+        },
+        "voucherId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": false,
+          "references": {
+            "model": "vouchers",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "RESTRICT"
+        },
+        "userId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": false,
+          "references": {
+            "model": "users",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "RESTRICT"
+        },
+        "bookingId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": false,
+          "references": {
+            "model": "bookings",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "RESTRICT"
+        },
+        "usedAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": {
+            "kind": "NOW",
+            "args": []
+          }
+        }
+      },
+      "options": {
+        "tableName": "voucher_usages",
+        "timestamps": true,
+        "paranoid": true,
+        "indexes": [
+          {
+            "fields": [
+              "voucherId",
+              "userId"
+            ],
+            "name": "voucher_usages_voucher_user"
+          },
+          {
+            "fields": [
+              "voucherId"
+            ]
+          },
+          {
+            "fields": [
+              "userId"
+            ]
+          },
+          {
+            "fields": [
+              "bookingId"
+            ]
+          }
+        ]
+      },
+      "path": "backend\\src\\modules\\voucher-usages\\voucher-usage.model.js",
+      "sha": "67c4876b0fd90b76185d8f0a90caf4a43e5874bda5d1c39633e109180170be1f"
+    },
+    {
+      "name": "Voucher",
+      "attrs": {
+        "id": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "defaultValue": {
+            "kind": "UUIDV4",
+            "args": []
+          },
+          "primaryKey": true,
+          "allowNull": false
+        },
+        "hotelId": {
+          "type": {
+            "kind": "UUID",
+            "args": []
+          },
+          "allowNull": true,
+          "references": {
+            "model": "hotels",
+            "key": "id"
+          },
+          "onUpdate": "CASCADE",
+          "onDelete": "SET NULL"
+        },
+        "code": {
+          "type": {
+            "kind": "STRING",
+            "args": [
+              30
+            ]
+          },
+          "allowNull": false,
+          "unique": true
+        },
+        "name": {
+          "type": {
+            "kind": "STRING",
+            "args": [
+              120
+            ]
+          },
+          "allowNull": true
+        },
+        "description": {
+          "type": {
+            "kind": "TEXT",
+            "args": []
+          },
+          "allowNull": true
+        },
+        "discountType": {
+          "type": {
+            "kind": "ENUM",
+            "args": [
+              "PERCENT",
+              "FIXED"
+            ]
+          },
+          "allowNull": false
+        },
+        "discountValue": {
+          "type": {
+            "kind": "DECIMAL",
+            "args": [
+              10,
+              2
+            ]
+          },
+          "allowNull": false
+        },
+        "maxDiscount": {
+          "type": {
+            "kind": "DECIMAL",
+            "args": [
+              10,
+              2
+            ]
+          },
+          "allowNull": true
+        },
+        "minOrderAmount": {
+          "type": {
+            "kind": "DECIMAL",
+            "args": [
+              10,
+              2
+            ]
+          },
+          "allowNull": true
+        },
+        "startAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": true
+        },
+        "endAt": {
+          "type": {
+            "kind": "DATE",
+            "args": []
+          },
+          "allowNull": true
+        },
+        "usageLimit": {
+          "type": {
+            "kind": "INTEGER",
+            "args": []
+          },
+          "allowNull": true
+        },
+        "perUserLimit": {
+          "type": {
+            "kind": "INTEGER",
+            "args": []
+          },
+          "allowNull": true
+        },
+        "appliesTo": {
+          "type": {
+            "kind": "ENUM",
+            "args": [
+              "ROOM",
+              "EXTRA",
+              "TOTAL"
+            ]
+          },
+          "allowNull": false,
+          "defaultValue": "TOTAL"
+        },
+        "isActive": {
+          "type": {
+            "kind": "BOOLEAN",
+            "args": []
+          },
+          "allowNull": false,
+          "defaultValue": true
+        }
+      },
+      "options": {
+        "tableName": "vouchers",
+        "timestamps": true,
+        "paranoid": true,
+        "indexes": [
+          {
+            "unique": true,
+            "fields": [
+              "code"
+            ]
+          }
+        ]
+      },
+      "path": "backend\\src\\modules\\vouchers\\voucher.model.js",
+      "sha": "11ef5eca3c650655a91613b9e1db3f9f46c86d8c9e462a9d1753069d2821be31"
+    }
+  ],
+  "model_migration_differences": [
+    {
+      "table": "payments",
+      "field": "transactionRef",
+      "key": "unique",
+      "model": true
+    }
+  ]
+}

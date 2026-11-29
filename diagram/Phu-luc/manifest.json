@@ -1,0 +1,166 @@
+{
+  "figures": [
+    {
+      "name": "PL1-01-tong-quat",
+      "title": "Phân rã chức năng tổng quát",
+      "folder": "PL1_Phan-ra-chuc-nang",
+      "width": 960,
+      "height": 1100
+    },
+    {
+      "name": "PL1-02-01",
+      "title": "Tài khoản và người dùng",
+      "folder": "PL1_Phan-ra-chuc-nang",
+      "width": 960,
+      "height": 984
+    },
+    {
+      "name": "PL1-03-02",
+      "title": "Khách sạn và phòng",
+      "folder": "PL1_Phan-ra-chuc-nang",
+      "width": 960,
+      "height": 1088
+    },
+    {
+      "name": "PL1-04-03",
+      "title": "Đặt phòng và lưu trú",
+      "folder": "PL1_Phan-ra-chuc-nang",
+      "width": 960,
+      "height": 1088
+    },
+    {
+      "name": "PL1-05-04a",
+      "title": "Danh mục dịch vụ và tồn kho",
+      "folder": "PL1_Phan-ra-chuc-nang",
+      "width": 960,
+      "height": 984
+    },
+    {
+      "name": "PL1-06-04b",
+      "title": "Phí phát sinh và giao dịch kho",
+      "folder": "PL1_Phan-ra-chuc-nang",
+      "width": 960,
+      "height": 1088
+    },
+    {
+      "name": "PL1-07-05",
+      "title": "Thanh toán và khuyến mãi",
+      "folder": "PL1_Phan-ra-chuc-nang",
+      "width": 960,
+      "height": 1088
+    },
+    {
+      "name": "PL1-08-06",
+      "title": "Đánh giá thống kê và trợ lý",
+      "folder": "PL1_Phan-ra-chuc-nang",
+      "width": 960,
+      "height": 1088
+    },
+    {
+      "name": "PL2-01-tai-quay",
+      "title": "Hỗ trợ đặt phòng tại quầy",
+      "folder": "PL2_UseCase",
+      "width": 1100,
+      "height": 1030
+    },
+    {
+      "name": "PL2-02-voucher",
+      "title": "Phân rã quản lý voucher",
+      "folder": "PL2_UseCase",
+      "width": 1100,
+      "height": 930
+    },
+    {
+      "name": "PL4-01-phi-phat-sinh",
+      "title": "Ghi một khoản phí phát sinh",
+      "folder": "PL4_Activity",
+      "width": 1000,
+      "height": 1180
+    },
+    {
+      "name": "PL4-02-huy-dat-phong",
+      "title": "Hủy đặt phòng trên giao diện",
+      "folder": "PL4_Activity",
+      "width": 1000,
+      "height": 1190
+    },
+    {
+      "name": "PL4-03-voucher",
+      "title": "Thêm hoặc sửa voucher",
+      "folder": "PL4_Activity",
+      "width": 1000,
+      "height": 1180
+    },
+    {
+      "name": "PL5-01-phi-phat-sinh",
+      "title": "Ghi một khoản phí phát sinh",
+      "width": 1100,
+      "height": 985,
+      "messages": 14,
+      "frames": 2,
+      "folder": "PL5_Sequence"
+    },
+    {
+      "name": "PL5-02-huy-dat-phong",
+      "title": "Cập nhật trạng thái hủy",
+      "width": 1100,
+      "height": 917,
+      "messages": 12,
+      "frames": 2,
+      "folder": "PL5_Sequence"
+    },
+    {
+      "name": "PL5-03-voucher",
+      "title": "Thêm hoặc sửa voucher",
+      "width": 1100,
+      "height": 915,
+      "messages": 12,
+      "frames": 2,
+      "folder": "PL5_Sequence"
+    }
+  ],
+  "module_coverage": {
+    "01": [
+      "auth",
+      "users",
+      "roles",
+      "hotel-staff"
+    ],
+    "02": [
+      "hotels",
+      "room-types",
+      "rooms",
+      "room-images"
+    ],
+    "03": [
+      "bookings"
+    ],
+    "04a": [
+      "supply-items",
+      "hotel-items",
+      "inventories"
+    ],
+    "04b": [
+      "booking-charges",
+      "inventory-transactions",
+      "expense-vouchers"
+    ],
+    "05": [
+      "payments",
+      "vnpay",
+      "vouchers",
+      "voucher-usages"
+    ],
+    "06": [
+      "reviews",
+      "dashboard",
+      "assistant"
+    ]
+  },
+  "selected_use_cases": [
+    "UC17",
+    "UC18",
+    "UC13",
+    "UC23"
+  ]
+}

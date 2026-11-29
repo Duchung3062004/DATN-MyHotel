@@ -2,7 +2,7 @@
 
 > Tài liệu được tổng hợp trực tiếp từ mã nguồn frontend `myhotel/` và backend `myhotel-backend/` tại thời điểm rà soát. Những nội dung không có đủ bằng chứng trong code được ghi rõ là chưa xác định; những tính năng mới có giao diện, cấu hình hoặc dependency nhưng chưa có luồng hoàn chỉnh cũng được đánh dấu riêng.
 
-## 1. Tổng quan dự án
+## 1. Tổng quan dự án  ob no
 
 ### 1.1. My Hotel dùng để làm gì?
 

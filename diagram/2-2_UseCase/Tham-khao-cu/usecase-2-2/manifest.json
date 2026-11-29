@@ -1,0 +1,1487 @@
+[
+  {
+    "name": "01 Tổng quát",
+    "w": 1120,
+    "h": 1320,
+    "nodes": [
+      {
+        "id": "sys",
+        "text": "MyHotel",
+        "x": 140,
+        "y": 20,
+        "w": 830,
+        "h": 1210,
+        "kind": "sys"
+      },
+      {
+        "id": "guest",
+        "text": "Khách truy cập",
+        "x": 20,
+        "y": 190,
+        "w": 55,
+        "h": 90,
+        "kind": "actor"
+      },
+      {
+        "id": "customer",
+        "text": "Khách hàng",
+        "x": 20,
+        "y": 570,
+        "w": 55,
+        "h": 90,
+        "kind": "actor"
+      },
+      {
+        "id": "staff",
+        "text": "Lễ tân",
+        "x": 20,
+        "y": 1000,
+        "w": 55,
+        "h": 90,
+        "kind": "actor"
+      },
+      {
+        "id": "admin",
+        "text": "Quản trị viên",
+        "x": 1020,
+        "y": 470,
+        "w": 55,
+        "h": 90,
+        "kind": "actor"
+      },
+      {
+        "id": "vnpay",
+        "text": "VNPay Sandbox",
+        "x": 1020,
+        "y": 950,
+        "w": 55,
+        "h": 90,
+        "kind": "actor"
+      },
+      {
+        "id": "gemini",
+        "text": "Gemini API",
+        "x": 1020,
+        "y": 1140,
+        "w": 55,
+        "h": 90,
+        "kind": "actor"
+      },
+      {
+        "id": "search",
+        "text": "Tìm phòng theo ngày",
+        "x": 185,
+        "y": 70,
+        "w": 230,
+        "h": 74,
+        "kind": "uc"
+      },
+      {
+        "id": "detail",
+        "text": "Xem chi tiết phòng",
+        "x": 185,
+        "y": 182,
+        "w": 230,
+        "h": 74,
+        "kind": "uc"
+      },
+      {
+        "id": "register",
+        "text": "Đăng ký tài khoản",
+        "x": 185,
+        "y": 294,
+        "w": 230,
+        "h": 74,
+        "kind": "uc"
+      },
+      {
+        "id": "booking",
+        "text": "Quản lý đặt phòng\ntrực tuyến",
+        "x": 185,
+        "y": 406,
+        "w": 230,
+        "h": 74,
+        "kind": "uc"
+      },
+      {
+        "id": "pay",
+        "text": "Thanh toán VNPay",
+        "x": 185,
+        "y": 518,
+        "w": 230,
+        "h": 74,
+        "kind": "uc"
+      },
+      {
+        "id": "profile",
+        "text": "Quản lý hồ sơ cá nhân",
+        "x": 185,
+        "y": 630,
+        "w": 230,
+        "h": 74,
+        "kind": "uc"
+      },
+      {
+        "id": "review",
+        "text": "Viết đánh giá",
+        "x": 185,
+        "y": 742,
+        "w": 230,
+        "h": 74,
+        "kind": "uc"
+      },
+      {
+        "id": "reception",
+        "text": "Xử lý lưu trú tại quầy",
+        "x": 185,
+        "y": 854,
+        "w": 230,
+        "h": 74,
+        "kind": "uc"
+      },
+      {
+        "id": "roomview",
+        "text": "Theo dõi phòng và đơn",
+        "x": 185,
+        "y": 966,
+        "w": 230,
+        "h": 74,
+        "kind": "uc"
+      },
+      {
+        "id": "chat",
+        "text": "Tra cứu bằng chatbot",
+        "x": 185,
+        "y": 1078,
+        "w": 230,
+        "h": 74,
+        "kind": "uc"
+      },
+      {
+        "id": "hotel",
+        "text": "Quản lý khách sạn",
+        "x": 695,
+        "y": 70,
+        "w": 230,
+        "h": 74,
+        "kind": "uc"
+      },
+      {
+        "id": "type",
+        "text": "Quản lý loại phòng",
+        "x": 695,
+        "y": 182,
+        "w": 230,
+        "h": 74,
+        "kind": "uc"
+      },
+      {
+        "id": "room",
+        "text": "Quản lý phòng",
+        "x": 695,
+        "y": 294,
+        "w": 230,
+        "h": 74,
+        "kind": "uc"
+      },
+      {
+        "id": "users",
+        "text": "Quản lý người dùng\nvà nhân viên",
+        "x": 695,
+        "y": 406,
+        "w": 230,
+        "h": 74,
+        "kind": "uc"
+      },
+      {
+        "id": "voucher",
+        "text": "Quản lý voucher",
+        "x": 695,
+        "y": 518,
+        "w": 230,
+        "h": 74,
+        "kind": "uc"
+      },
+      {
+        "id": "stock",
+        "text": "Quản lý kho và dịch vụ",
+        "x": 695,
+        "y": 630,
+        "w": 230,
+        "h": 74,
+        "kind": "uc"
+      },
+      {
+        "id": "reviews",
+        "text": "Quản lý đánh giá",
+        "x": 695,
+        "y": 742,
+        "w": 230,
+        "h": 74,
+        "kind": "uc"
+      },
+      {
+        "id": "stats",
+        "text": "Xem thống kê",
+        "x": 695,
+        "y": 854,
+        "w": 230,
+        "h": 74,
+        "kind": "uc"
+      },
+      {
+        "id": "adminbooking",
+        "text": "Quản lý đặt phòng",
+        "x": 695,
+        "y": 966,
+        "w": 230,
+        "h": 74,
+        "kind": "uc"
+      },
+      {
+        "id": "callback",
+        "text": "Xử lý kết quả thanh toán",
+        "x": 695,
+        "y": 1078,
+        "w": 230,
+        "h": 74,
+        "kind": "uc"
+      },
+      {
+        "id": "login",
+        "text": "Đăng nhập",
+        "x": 465,
+        "y": 510,
+        "w": 180,
+        "h": 76,
+        "kind": "uc"
+      },
+      {
+        "id": "logout",
+        "text": "Đăng xuất",
+        "x": 465,
+        "y": 1140,
+        "w": 180,
+        "h": 76,
+        "kind": "uc"
+      }
+    ],
+    "edges": [
+      {
+        "source": "guest",
+        "target": "login",
+        "relation": ""
+      },
+      {
+        "source": "guest",
+        "target": "search",
+        "relation": ""
+      },
+      {
+        "source": "guest",
+        "target": "detail",
+        "relation": ""
+      },
+      {
+        "source": "guest",
+        "target": "register",
+        "relation": ""
+      },
+      {
+        "source": "guest",
+        "target": "chat",
+        "relation": ""
+      },
+      {
+        "source": "customer",
+        "target": "search",
+        "relation": ""
+      },
+      {
+        "source": "customer",
+        "target": "detail",
+        "relation": ""
+      },
+      {
+        "source": "customer",
+        "target": "booking",
+        "relation": ""
+      },
+      {
+        "source": "customer",
+        "target": "pay",
+        "relation": ""
+      },
+      {
+        "source": "customer",
+        "target": "profile",
+        "relation": ""
+      },
+      {
+        "source": "customer",
+        "target": "review",
+        "relation": ""
+      },
+      {
+        "source": "customer",
+        "target": "chat",
+        "relation": ""
+      },
+      {
+        "source": "staff",
+        "target": "reception",
+        "relation": ""
+      },
+      {
+        "source": "staff",
+        "target": "roomview",
+        "relation": ""
+      },
+      {
+        "source": "admin",
+        "target": "hotel",
+        "relation": ""
+      },
+      {
+        "source": "admin",
+        "target": "type",
+        "relation": ""
+      },
+      {
+        "source": "admin",
+        "target": "room",
+        "relation": ""
+      },
+      {
+        "source": "admin",
+        "target": "users",
+        "relation": ""
+      },
+      {
+        "source": "admin",
+        "target": "voucher",
+        "relation": ""
+      },
+      {
+        "source": "admin",
+        "target": "stock",
+        "relation": ""
+      },
+      {
+        "source": "admin",
+        "target": "reviews",
+        "relation": ""
+      },
+      {
+        "source": "admin",
+        "target": "stats",
+        "relation": ""
+      },
+      {
+        "source": "admin",
+        "target": "adminbooking",
+        "relation": ""
+      },
+      {
+        "source": "vnpay",
+        "target": "callback",
+        "relation": ""
+      },
+      {
+        "source": "vnpay",
+        "target": "pay",
+        "relation": ""
+      },
+      {
+        "source": "gemini",
+        "target": "chat",
+        "relation": ""
+      },
+      {
+        "source": "booking",
+        "target": "login",
+        "relation": "include"
+      },
+      {
+        "source": "pay",
+        "target": "login",
+        "relation": "include"
+      },
+      {
+        "source": "profile",
+        "target": "login",
+        "relation": "include"
+      },
+      {
+        "source": "review",
+        "target": "login",
+        "relation": "include"
+      },
+      {
+        "source": "reception",
+        "target": "login",
+        "relation": "include"
+      },
+      {
+        "source": "roomview",
+        "target": "login",
+        "relation": "include"
+      },
+      {
+        "source": "hotel",
+        "target": "login",
+        "relation": "include"
+      },
+      {
+        "source": "type",
+        "target": "login",
+        "relation": "include"
+      },
+      {
+        "source": "room",
+        "target": "login",
+        "relation": "include"
+      },
+      {
+        "source": "users",
+        "target": "login",
+        "relation": "include"
+      },
+      {
+        "source": "voucher",
+        "target": "login",
+        "relation": "include"
+      },
+      {
+        "source": "stock",
+        "target": "login",
+        "relation": "include"
+      },
+      {
+        "source": "reviews",
+        "target": "login",
+        "relation": "include"
+      },
+      {
+        "source": "stats",
+        "target": "login",
+        "relation": "include"
+      },
+      {
+        "source": "adminbooking",
+        "target": "login",
+        "relation": "include"
+      },
+      {
+        "source": "logout",
+        "target": "login",
+        "relation": "include"
+      },
+      {
+        "source": "customer",
+        "target": "logout",
+        "relation": ""
+      },
+      {
+        "source": "admin",
+        "target": "logout",
+        "relation": ""
+      },
+      {
+        "source": "staff",
+        "target": "logout",
+        "relation": ""
+      }
+    ]
+  },
+  {
+    "name": "02 Đặt phòng trực tuyến",
+    "w": 1390,
+    "h": 900,
+    "nodes": [
+      {
+        "id": "sys",
+        "text": "MyHotel",
+        "x": 150,
+        "y": 20,
+        "w": 1110,
+        "h": 855,
+        "kind": "sys"
+      },
+      {
+        "id": "customer",
+        "text": "Khách hàng",
+        "x": 30,
+        "y": 385,
+        "w": 55,
+        "h": 90,
+        "kind": "actor"
+      },
+      {
+        "id": "vnpay",
+        "text": "VNPay Sandbox",
+        "x": 1300,
+        "y": 525,
+        "w": 55,
+        "h": 90,
+        "kind": "actor"
+      },
+      {
+        "id": "hub",
+        "text": "Quản lý đặt phòng\ntrực tuyến",
+        "x": 205,
+        "y": 370,
+        "w": 265,
+        "h": 100,
+        "kind": "uc"
+      },
+      {
+        "id": "login",
+        "text": "Đăng nhập",
+        "x": 210,
+        "y": 740,
+        "w": 255,
+        "h": 90,
+        "kind": "uc"
+      },
+      {
+        "id": "create",
+        "text": "Tạo đặt phòng",
+        "x": 655,
+        "y": 70,
+        "w": 265,
+        "h": 88,
+        "kind": "uc"
+      },
+      {
+        "id": "history",
+        "text": "Xem lịch sử đặt phòng",
+        "x": 655,
+        "y": 210,
+        "w": 265,
+        "h": 88,
+        "kind": "uc"
+      },
+      {
+        "id": "cancel",
+        "text": "Hủy đặt phòng",
+        "x": 655,
+        "y": 350,
+        "w": 265,
+        "h": 88,
+        "kind": "uc"
+      },
+      {
+        "id": "pay",
+        "text": "Thanh toán VNPay",
+        "x": 655,
+        "y": 490,
+        "w": 265,
+        "h": 88,
+        "kind": "uc"
+      },
+      {
+        "id": "review",
+        "text": "Viết đánh giá\nsau lưu trú",
+        "x": 655,
+        "y": 630,
+        "w": 265,
+        "h": 88,
+        "kind": "uc"
+      },
+      {
+        "id": "profile",
+        "text": "Cập nhật hồ sơ\ncá nhân",
+        "x": 655,
+        "y": 770,
+        "w": 265,
+        "h": 88,
+        "kind": "uc"
+      },
+      {
+        "id": "price",
+        "text": "Tính tiền phòng",
+        "x": 1025,
+        "y": 70,
+        "w": 220,
+        "h": 88,
+        "kind": "uc"
+      },
+      {
+        "id": "voucher",
+        "text": "Áp dụng voucher",
+        "x": 1025,
+        "y": 235,
+        "w": 220,
+        "h": 88,
+        "kind": "uc"
+      },
+      {
+        "id": "result",
+        "text": "Kiểm tra kết quả\nthanh toán",
+        "x": 1025,
+        "y": 630,
+        "w": 220,
+        "h": 88,
+        "kind": "uc"
+      }
+    ],
+    "edges": [
+      {
+        "source": "customer",
+        "target": "hub",
+        "relation": ""
+      },
+      {
+        "source": "hub",
+        "target": "login",
+        "relation": "include"
+      },
+      {
+        "source": "create",
+        "target": "hub",
+        "relation": "extend"
+      },
+      {
+        "source": "history",
+        "target": "hub",
+        "relation": "extend"
+      },
+      {
+        "source": "cancel",
+        "target": "hub",
+        "relation": "extend"
+      },
+      {
+        "source": "pay",
+        "target": "hub",
+        "relation": "extend"
+      },
+      {
+        "source": "review",
+        "target": "hub",
+        "relation": "extend"
+      },
+      {
+        "source": "profile",
+        "target": "hub",
+        "relation": "extend"
+      },
+      {
+        "source": "create",
+        "target": "price",
+        "relation": "include"
+      },
+      {
+        "source": "voucher",
+        "target": "create",
+        "relation": "extend"
+      },
+      {
+        "source": "pay",
+        "target": "result",
+        "relation": "include"
+      },
+      {
+        "source": "vnpay",
+        "target": "pay",
+        "relation": ""
+      },
+      {
+        "source": "vnpay",
+        "target": "result",
+        "relation": ""
+      }
+    ]
+  },
+  {
+    "name": "03 Xử lý tại quầy",
+    "w": 1390,
+    "h": 1040,
+    "nodes": [
+      {
+        "id": "sys",
+        "text": "MyHotel",
+        "x": 150,
+        "y": 20,
+        "w": 1110,
+        "h": 990,
+        "kind": "sys"
+      },
+      {
+        "id": "staff",
+        "text": "Lễ tân",
+        "x": 30,
+        "y": 365,
+        "w": 55,
+        "h": 90,
+        "kind": "actor"
+      },
+      {
+        "id": "admin",
+        "text": "Quản trị viên",
+        "x": 30,
+        "y": 665,
+        "w": 55,
+        "h": 90,
+        "kind": "actor"
+      },
+      {
+        "id": "hub",
+        "text": "Xử lý lưu trú\ntại quầy",
+        "x": 200,
+        "y": 440,
+        "w": 260,
+        "h": 100,
+        "kind": "uc"
+      },
+      {
+        "id": "login",
+        "text": "Đăng nhập",
+        "x": 205,
+        "y": 865,
+        "w": 250,
+        "h": 90,
+        "kind": "uc"
+      },
+      {
+        "id": "view",
+        "text": "Theo dõi phòng và đơn",
+        "x": 630,
+        "y": 70,
+        "w": 265,
+        "h": 88,
+        "kind": "uc"
+      },
+      {
+        "id": "create",
+        "text": "Tạo đặt phòng tại quầy",
+        "x": 630,
+        "y": 200,
+        "w": 265,
+        "h": 88,
+        "kind": "uc"
+      },
+      {
+        "id": "confirm",
+        "text": "Xác nhận / hủy đơn",
+        "x": 630,
+        "y": 330,
+        "w": 265,
+        "h": 88,
+        "kind": "uc"
+      },
+      {
+        "id": "in",
+        "text": "Nhận phòng cho khách",
+        "x": 630,
+        "y": 460,
+        "w": 265,
+        "h": 88,
+        "kind": "uc"
+      },
+      {
+        "id": "out",
+        "text": "Trả phòng cho khách",
+        "x": 630,
+        "y": 590,
+        "w": 265,
+        "h": 88,
+        "kind": "uc"
+      },
+      {
+        "id": "charge",
+        "text": "Ghi dịch vụ phát sinh",
+        "x": 630,
+        "y": 720,
+        "w": 265,
+        "h": 88,
+        "kind": "uc"
+      },
+      {
+        "id": "payment",
+        "text": "Ghi nhận thanh toán",
+        "x": 630,
+        "y": 850,
+        "w": 265,
+        "h": 88,
+        "kind": "uc"
+      },
+      {
+        "id": "room",
+        "text": "Tra cứu phòng\ntheo ngày",
+        "x": 1025,
+        "y": 200,
+        "w": 220,
+        "h": 88,
+        "kind": "uc"
+      },
+      {
+        "id": "total",
+        "text": "Tổng hợp tiền phòng\nvà dịch vụ",
+        "x": 1025,
+        "y": 575,
+        "w": 220,
+        "h": 120,
+        "kind": "uc"
+      }
+    ],
+    "edges": [
+      {
+        "source": "staff",
+        "target": "hub",
+        "relation": ""
+      },
+      {
+        "source": "admin",
+        "target": "hub",
+        "relation": ""
+      },
+      {
+        "source": "hub",
+        "target": "login",
+        "relation": "include"
+      },
+      {
+        "source": "view",
+        "target": "hub",
+        "relation": "extend"
+      },
+      {
+        "source": "create",
+        "target": "hub",
+        "relation": "extend"
+      },
+      {
+        "source": "confirm",
+        "target": "hub",
+        "relation": "extend"
+      },
+      {
+        "source": "in",
+        "target": "hub",
+        "relation": "extend"
+      },
+      {
+        "source": "out",
+        "target": "hub",
+        "relation": "extend"
+      },
+      {
+        "source": "charge",
+        "target": "hub",
+        "relation": "extend"
+      },
+      {
+        "source": "payment",
+        "target": "hub",
+        "relation": "extend"
+      },
+      {
+        "source": "create",
+        "target": "room",
+        "relation": "include"
+      },
+      {
+        "source": "out",
+        "target": "total",
+        "relation": "include"
+      },
+      {
+        "source": "payment",
+        "target": "total",
+        "relation": "include"
+      }
+    ]
+  },
+  {
+    "name": "04 Quản lý phòng",
+    "w": 1290,
+    "h": 900,
+    "nodes": [
+      {
+        "id": "sys",
+        "text": "MyHotel",
+        "x": 150,
+        "y": 20,
+        "w": 1110,
+        "h": 855,
+        "kind": "sys"
+      },
+      {
+        "id": "admin",
+        "text": "Quản trị viên",
+        "x": 30,
+        "y": 370,
+        "w": 55,
+        "h": 90,
+        "kind": "actor"
+      },
+      {
+        "id": "hub",
+        "text": "Quản lý phòng",
+        "x": 200,
+        "y": 345,
+        "w": 260,
+        "h": 100,
+        "kind": "uc"
+      },
+      {
+        "id": "login",
+        "text": "Đăng nhập",
+        "x": 205,
+        "y": 735,
+        "w": 250,
+        "h": 90,
+        "kind": "uc"
+      },
+      {
+        "id": "create",
+        "text": "Thêm phòng",
+        "x": 625,
+        "y": 70,
+        "w": 265,
+        "h": 88,
+        "kind": "uc"
+      },
+      {
+        "id": "update",
+        "text": "Cập nhật phòng",
+        "x": 625,
+        "y": 230,
+        "w": 265,
+        "h": 88,
+        "kind": "uc"
+      },
+      {
+        "id": "view",
+        "text": "Xem thông tin phòng",
+        "x": 625,
+        "y": 390,
+        "w": 265,
+        "h": 88,
+        "kind": "uc"
+      },
+      {
+        "id": "delete",
+        "text": "Xóa / khôi phục phòng",
+        "x": 625,
+        "y": 550,
+        "w": 265,
+        "h": 88,
+        "kind": "uc"
+      },
+      {
+        "id": "image",
+        "text": "Quản lý hình ảnh phòng",
+        "x": 625,
+        "y": 710,
+        "w": 265,
+        "h": 88,
+        "kind": "uc"
+      },
+      {
+        "id": "type",
+        "text": "Chọn khách sạn\nvà loại phòng",
+        "x": 1025,
+        "y": 70,
+        "w": 220,
+        "h": 90,
+        "kind": "uc"
+      },
+      {
+        "id": "upload",
+        "text": "Thêm / xóa hình ảnh",
+        "x": 1025,
+        "y": 550,
+        "w": 220,
+        "h": 88,
+        "kind": "uc"
+      },
+      {
+        "id": "main",
+        "text": "Chọn ảnh đại diện",
+        "x": 1025,
+        "y": 710,
+        "w": 220,
+        "h": 88,
+        "kind": "uc"
+      }
+    ],
+    "edges": [
+      {
+        "source": "admin",
+        "target": "hub",
+        "relation": ""
+      },
+      {
+        "source": "hub",
+        "target": "login",
+        "relation": "include"
+      },
+      {
+        "source": "create",
+        "target": "hub",
+        "relation": "extend"
+      },
+      {
+        "source": "update",
+        "target": "hub",
+        "relation": "extend"
+      },
+      {
+        "source": "view",
+        "target": "hub",
+        "relation": "extend"
+      },
+      {
+        "source": "delete",
+        "target": "hub",
+        "relation": "extend"
+      },
+      {
+        "source": "image",
+        "target": "hub",
+        "relation": "extend"
+      },
+      {
+        "source": "create",
+        "target": "type",
+        "relation": "include"
+      },
+      {
+        "source": "update",
+        "target": "type",
+        "relation": "include"
+      },
+      {
+        "source": "upload",
+        "target": "image",
+        "relation": "extend"
+      },
+      {
+        "source": "main",
+        "target": "image",
+        "relation": "extend"
+      }
+    ]
+  },
+  {
+    "name": "05 Quản trị vận hành",
+    "w": 1290,
+    "h": 1070,
+    "nodes": [
+      {
+        "id": "sys",
+        "text": "MyHotel",
+        "x": 150,
+        "y": 20,
+        "w": 1110,
+        "h": 1015,
+        "kind": "sys"
+      },
+      {
+        "id": "admin",
+        "text": "Quản trị viên",
+        "x": 30,
+        "y": 440,
+        "w": 55,
+        "h": 90,
+        "kind": "actor"
+      },
+      {
+        "id": "hub",
+        "text": "Quản trị vận hành",
+        "x": 200,
+        "y": 405,
+        "w": 260,
+        "h": 100,
+        "kind": "uc"
+      },
+      {
+        "id": "login",
+        "text": "Đăng nhập",
+        "x": 205,
+        "y": 885,
+        "w": 250,
+        "h": 90,
+        "kind": "uc"
+      },
+      {
+        "id": "users",
+        "text": "Quản lý người dùng\nvà nhân viên",
+        "x": 625,
+        "y": 70,
+        "w": 265,
+        "h": 96,
+        "kind": "uc"
+      },
+      {
+        "id": "voucher",
+        "text": "Quản lý voucher",
+        "x": 625,
+        "y": 220,
+        "w": 265,
+        "h": 96,
+        "kind": "uc"
+      },
+      {
+        "id": "stock",
+        "text": "Quản lý kho\nvà hàng hóa",
+        "x": 625,
+        "y": 370,
+        "w": 265,
+        "h": 96,
+        "kind": "uc"
+      },
+      {
+        "id": "items",
+        "text": "Quản lý dịch vụ\ncủa khách sạn",
+        "x": 625,
+        "y": 520,
+        "w": 265,
+        "h": 96,
+        "kind": "uc"
+      },
+      {
+        "id": "reviews",
+        "text": "Quản lý đánh giá",
+        "x": 625,
+        "y": 670,
+        "w": 265,
+        "h": 96,
+        "kind": "uc"
+      },
+      {
+        "id": "stats",
+        "text": "Xem thống kê doanh thu",
+        "x": 625,
+        "y": 820,
+        "w": 265,
+        "h": 96,
+        "kind": "uc"
+      },
+      {
+        "id": "assign",
+        "text": "Phân công nhân viên\nvào khách sạn",
+        "x": 1025,
+        "y": 60,
+        "w": 220,
+        "h": 120,
+        "kind": "uc"
+      },
+      {
+        "id": "in",
+        "text": "Nhập kho",
+        "x": 1025,
+        "y": 365,
+        "w": 220,
+        "h": 96,
+        "kind": "uc"
+      },
+      {
+        "id": "adjust",
+        "text": "Điều chỉnh giao dịch\nkho",
+        "x": 1025,
+        "y": 520,
+        "w": 220,
+        "h": 120,
+        "kind": "uc"
+      },
+      {
+        "id": "conditions",
+        "text": "Thiết lập điều kiện\nvà lượt dùng",
+        "x": 1025,
+        "y": 210,
+        "w": 220,
+        "h": 120,
+        "kind": "uc"
+      }
+    ],
+    "edges": [
+      {
+        "source": "admin",
+        "target": "hub",
+        "relation": ""
+      },
+      {
+        "source": "hub",
+        "target": "login",
+        "relation": "include"
+      },
+      {
+        "source": "users",
+        "target": "hub",
+        "relation": "extend"
+      },
+      {
+        "source": "voucher",
+        "target": "hub",
+        "relation": "extend"
+      },
+      {
+        "source": "stock",
+        "target": "hub",
+        "relation": "extend"
+      },
+      {
+        "source": "items",
+        "target": "hub",
+        "relation": "extend"
+      },
+      {
+        "source": "reviews",
+        "target": "hub",
+        "relation": "extend"
+      },
+      {
+        "source": "stats",
+        "target": "hub",
+        "relation": "extend"
+      },
+      {
+        "source": "assign",
+        "target": "users",
+        "relation": "extend"
+      },
+      {
+        "source": "in",
+        "target": "stock",
+        "relation": "extend"
+      },
+      {
+        "source": "adjust",
+        "target": "stock",
+        "relation": "extend"
+      },
+      {
+        "source": "conditions",
+        "target": "voucher",
+        "relation": "extend"
+      }
+    ]
+  },
+  {
+    "name": "06 Chatbot tra cứu",
+    "w": 1390,
+    "h": 940,
+    "nodes": [
+      {
+        "id": "sys",
+        "text": "MyHotel",
+        "x": 150,
+        "y": 20,
+        "w": 1110,
+        "h": 885,
+        "kind": "sys"
+      },
+      {
+        "id": "guest",
+        "text": "Khách truy cập",
+        "x": 30,
+        "y": 225,
+        "w": 55,
+        "h": 90,
+        "kind": "actor"
+      },
+      {
+        "id": "customer",
+        "text": "Khách hàng",
+        "x": 30,
+        "y": 550,
+        "w": 55,
+        "h": 90,
+        "kind": "actor"
+      },
+      {
+        "id": "gemini",
+        "text": "Gemini API",
+        "x": 1300,
+        "y": 570,
+        "w": 55,
+        "h": 90,
+        "kind": "actor"
+      },
+      {
+        "id": "hub",
+        "text": "Tra cứu bằng chatbot",
+        "x": 195,
+        "y": 385,
+        "w": 280,
+        "h": 100,
+        "kind": "uc"
+      },
+      {
+        "id": "hotel",
+        "text": "Tra cứu khách sạn",
+        "x": 650,
+        "y": 65,
+        "w": 265,
+        "h": 95,
+        "kind": "uc"
+      },
+      {
+        "id": "room",
+        "text": "Tìm phòng theo ngày",
+        "x": 650,
+        "y": 230,
+        "w": 265,
+        "h": 95,
+        "kind": "uc"
+      },
+      {
+        "id": "detail",
+        "text": "Xem chi tiết phòng",
+        "x": 650,
+        "y": 395,
+        "w": 265,
+        "h": 95,
+        "kind": "uc"
+      },
+      {
+        "id": "guide",
+        "text": "Xem hướng dẫn\nđặt phòng",
+        "x": 650,
+        "y": 560,
+        "w": 265,
+        "h": 95,
+        "kind": "uc"
+      },
+      {
+        "id": "booking",
+        "text": "Tra cứu đơn cá nhân",
+        "x": 650,
+        "y": 725,
+        "w": 265,
+        "h": 95,
+        "kind": "uc"
+      },
+      {
+        "id": "login",
+        "text": "Đăng nhập",
+        "x": 205,
+        "y": 785,
+        "w": 255,
+        "h": 88,
+        "kind": "uc"
+      },
+      {
+        "id": "ai",
+        "text": "Xử lý câu hỏi và\ntạo câu trả lời",
+        "x": 1025,
+        "y": 550,
+        "w": 220,
+        "h": 120,
+        "kind": "uc"
+      },
+      {
+        "id": "read_hotel",
+        "text": "Đọc dữ liệu\nkhách sạn",
+        "x": 1025,
+        "y": 65,
+        "w": 220,
+        "h": 95,
+        "kind": "uc"
+      },
+      {
+        "id": "read_room",
+        "text": "Đọc dữ liệu phòng",
+        "x": 1025,
+        "y": 230,
+        "w": 220,
+        "h": 95,
+        "kind": "uc"
+      },
+      {
+        "id": "read_detail",
+        "text": "Đọc chi tiết phòng",
+        "x": 1025,
+        "y": 395,
+        "w": 220,
+        "h": 95,
+        "kind": "uc"
+      },
+      {
+        "id": "read_booking",
+        "text": "Đọc đơn của khách",
+        "x": 1025,
+        "y": 725,
+        "w": 220,
+        "h": 95,
+        "kind": "uc"
+      }
+    ],
+    "edges": [
+      {
+        "source": "guest",
+        "target": "hub",
+        "relation": ""
+      },
+      {
+        "source": "customer",
+        "target": "hub",
+        "relation": ""
+      },
+      {
+        "source": "hotel",
+        "target": "hub",
+        "relation": "extend"
+      },
+      {
+        "source": "room",
+        "target": "hub",
+        "relation": "extend"
+      },
+      {
+        "source": "detail",
+        "target": "hub",
+        "relation": "extend"
+      },
+      {
+        "source": "guide",
+        "target": "hub",
+        "relation": "extend"
+      },
+      {
+        "source": "booking",
+        "target": "hub",
+        "relation": "extend"
+      },
+      {
+        "source": "booking",
+        "target": "login",
+        "relation": "include"
+      },
+      {
+        "source": "hub",
+        "target": "ai",
+        "relation": "include"
+      },
+      {
+        "source": "gemini",
+        "target": "ai",
+        "relation": ""
+      },
+      {
+        "source": "hotel",
+        "target": "read_hotel",
+        "relation": "include"
+      },
+      {
+        "source": "room",
+        "target": "read_room",
+        "relation": "include"
+      },
+      {
+        "source": "detail",
+        "target": "read_detail",
+        "relation": "include"
+      },
+      {
+        "source": "booking",
+        "target": "read_booking",
+        "relation": "include"
+      }
+    ]
+  }
+]

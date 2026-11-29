@@ -1,0 +1,34 @@
+[
+  {
+    "name": "05-sequence-dat-phong",
+    "title": "2.5.1 Tạo đặt phòng",
+    "width": 1200,
+    "height": 1201,
+    "messages": 19,
+    "frames": 2
+  },
+  {
+    "name": "17-sequence-tim-phong",
+    "title": "2.5.2 Tìm phòng theo ngày",
+    "width": 1200,
+    "height": 1082,
+    "messages": 14,
+    "frames": 3
+  },
+  {
+    "name": "18-sequence-vnpay",
+    "title": "2.5.3 Thanh toán VNPay",
+    "width": 1200,
+    "height": 1436,
+    "messages": 23,
+    "frames": 3
+  },
+  {
+    "name": "20-sequence-tro-ly-ai",
+    "title": "2.5.4 Tra cứu bằng chatbot",
+    "width": 1200,
+    "height": 1325,
+    "messages": 16,
+    "frames": 4
+  }
+]

@@ -1,0 +1,1562 @@
+{
+  "models": {
+    "Booking": {
+      "path": "backend\\src\\modules\\bookings\\booking.model.js",
+      "attrs": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "nullable": false,
+          "pk": true,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "checkinDate",
+          "type": "DateTime",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "checkoutDate",
+          "type": "DateTime",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "status",
+          "type": "Enum",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": [
+            "PENDING",
+            "CONFIRMED",
+            "CHECKED_IN",
+            "CHECKED_OUT",
+            "CANCELLED"
+          ]
+        },
+        {
+          "name": "pricePerNight",
+          "type": "Decimal(10,2)",
+          "nullable": true,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "roomSubtotal",
+          "type": "Decimal(10,2)",
+          "nullable": true,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "extraAmount",
+          "type": "Decimal(10,2)",
+          "nullable": true,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "discountAmount",
+          "type": "Decimal(10,2)",
+          "nullable": true,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "totalPrice",
+          "type": "Decimal(10,2)",
+          "nullable": true,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "paymentStatus",
+          "type": "Enum",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": [
+            "PAID",
+            "PARTIALLY_PAID",
+            "UNPAID"
+          ]
+        },
+        {
+          "name": "note",
+          "type": "Text",
+          "nullable": true,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "createdByStaffId",
+          "type": "UUID",
+          "nullable": true,
+          "pk": false,
+          "fk": true,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "customerId",
+          "type": "UUID",
+          "nullable": false,
+          "pk": false,
+          "fk": true,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "roomId",
+          "type": "UUID",
+          "nullable": false,
+          "pk": false,
+          "fk": true,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "voucherId",
+          "type": "UUID",
+          "nullable": true,
+          "pk": false,
+          "fk": true,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "createdAt",
+          "type": "DateTime",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "updatedAt",
+          "type": "DateTime",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "deletedAt",
+          "type": "DateTime",
+          "nullable": true,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        }
+      ],
+      "sha": "4e7b048c2df7efe986647fa1c525dd42fed0675520a6ef7b4a79cfcb185515d8"
+    },
+    "Hotel": {
+      "path": "backend\\src\\modules\\hotels\\hotel.model.js",
+      "attrs": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "nullable": false,
+          "pk": true,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "name",
+          "type": "String(255)",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "bannerURL",
+          "type": "String(255)",
+          "nullable": true,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "address",
+          "type": "String(255)",
+          "nullable": true,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "phone",
+          "type": "String(20)",
+          "nullable": true,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "email",
+          "type": "String(100)",
+          "nullable": true,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "hasParking",
+          "type": "Boolean",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "createdAt",
+          "type": "DateTime",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "updatedAt",
+          "type": "DateTime",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "deletedAt",
+          "type": "DateTime",
+          "nullable": true,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        }
+      ],
+      "sha": "d9e4a9246f70f16d8ef167a2b2f9210529bf88fdd137e3a6e7e9fab00a5b2d16"
+    },
+    "HotelStaff": {
+      "path": "backend\\src\\modules\\hotel-staff\\hotel-staff.model.js",
+      "attrs": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "nullable": false,
+          "pk": true,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "hotelId",
+          "type": "UUID",
+          "nullable": false,
+          "pk": false,
+          "fk": true,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "userId",
+          "type": "UUID",
+          "nullable": false,
+          "pk": false,
+          "fk": true,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "position",
+          "type": "String(50)",
+          "nullable": true,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "hireDate",
+          "type": "Date",
+          "nullable": true,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "isActive",
+          "type": "Boolean",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "createdAt",
+          "type": "DateTime",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "updatedAt",
+          "type": "DateTime",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "deletedAt",
+          "type": "DateTime",
+          "nullable": true,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        }
+      ],
+      "sha": "651b6a6f73f5ce73b4621bfb0a1ae0f3851880bf3918dc7144e597daeb5a1ab6",
+      "composite_unique_indexes": [
+        [
+          "hotelId",
+          "userId"
+        ]
+      ]
+    },
+    "Payment": {
+      "path": "backend\\src\\modules\\payments\\payment.model.js",
+      "attrs": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "nullable": false,
+          "pk": true,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "amount",
+          "type": "Decimal(10,2)",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "method",
+          "type": "Enum",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": [
+            "CASH",
+            "BANK_TRANSFER",
+            "VNPAY"
+          ]
+        },
+        {
+          "name": "gatewayTransactionId",
+          "type": "String(100)",
+          "nullable": true,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "transactionRef",
+          "type": "String(100)",
+          "nullable": true,
+          "pk": false,
+          "fk": false,
+          "unique": true,
+          "enum": []
+        },
+        {
+          "name": "paidAt",
+          "type": "DateTime",
+          "nullable": true,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "status",
+          "type": "Enum",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": [
+            "PENDING",
+            "SUCCESS",
+            "FAILED",
+            "REFUNDED"
+          ]
+        },
+        {
+          "name": "type",
+          "type": "Enum",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": [
+            "CHARGE",
+            "REFUND"
+          ]
+        },
+        {
+          "name": "bookingId",
+          "type": "UUID",
+          "nullable": false,
+          "pk": false,
+          "fk": true,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "createdAt",
+          "type": "DateTime",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "updatedAt",
+          "type": "DateTime",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "deletedAt",
+          "type": "DateTime",
+          "nullable": true,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        }
+      ],
+      "sha": "304bc173175b28bd4e53999a37293d92ccba01173993ef2919905951646ce187"
+    },
+    "Review": {
+      "path": "backend\\src\\modules\\reviews\\review.model.js",
+      "attrs": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "nullable": false,
+          "pk": true,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "rating",
+          "type": "Integer",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "comment",
+          "type": "Text",
+          "nullable": true,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "userId",
+          "type": "UUID",
+          "nullable": false,
+          "pk": false,
+          "fk": true,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "bookingId",
+          "type": "UUID",
+          "nullable": false,
+          "pk": false,
+          "fk": true,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "createdAt",
+          "type": "DateTime",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "updatedAt",
+          "type": "DateTime",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "deletedAt",
+          "type": "DateTime",
+          "nullable": true,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        }
+      ],
+      "sha": "7bf396a63a8766c4b5e33d99aa5de5d44389c5ac1ef9d5e030dd98353f4b36e8",
+      "single_column_unique_indexes": [
+        "bookingId"
+      ]
+    },
+    "Role": {
+      "path": "backend\\src\\modules\\roles\\role.model.js",
+      "attrs": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "nullable": false,
+          "pk": true,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "name",
+          "type": "String(100)",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "description",
+          "type": "Text",
+          "nullable": true,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "isActive",
+          "type": "Boolean",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "createdAt",
+          "type": "DateTime",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "updatedAt",
+          "type": "DateTime",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "deletedAt",
+          "type": "DateTime",
+          "nullable": true,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        }
+      ],
+      "sha": "91190c4f34462af886bedbbcefaf6a798933839cecf6a0d0acb06ac3d0f4be25"
+    },
+    "Room": {
+      "path": "backend\\src\\modules\\rooms\\room.model.js",
+      "attrs": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "nullable": false,
+          "pk": true,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "number",
+          "type": "String(10)",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "floor",
+          "type": "Integer",
+          "nullable": true,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "bedSingle",
+          "type": "Integer",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "bedDouble",
+          "type": "Integer",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "hasBalcony",
+          "type": "Boolean",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "capacity",
+          "type": "Integer",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "status",
+          "type": "Enum",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": [
+            "AVAILABLE",
+            "LOCK"
+          ]
+        },
+        {
+          "name": "hotelId",
+          "type": "UUID",
+          "nullable": false,
+          "pk": false,
+          "fk": true,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "typeId",
+          "type": "UUID",
+          "nullable": false,
+          "pk": false,
+          "fk": true,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "createdAt",
+          "type": "DateTime",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "updatedAt",
+          "type": "DateTime",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "deletedAt",
+          "type": "DateTime",
+          "nullable": true,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        }
+      ],
+      "sha": "0dab78a5c5c69e394385b496463db349527416731222505ed671f86f3577af36"
+    },
+    "RoomImage": {
+      "path": "backend\\src\\modules\\room-images\\room-image.model.js",
+      "attrs": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "nullable": false,
+          "pk": true,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "roomId",
+          "type": "UUID",
+          "nullable": false,
+          "pk": false,
+          "fk": true,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "imageURL",
+          "type": "String(255)",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "displayOrder",
+          "type": "Integer",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "isMain",
+          "type": "Boolean",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "createdAt",
+          "type": "DateTime",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "updatedAt",
+          "type": "DateTime",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "deletedAt",
+          "type": "DateTime",
+          "nullable": true,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        }
+      ],
+      "sha": "72293ac97c7bd695c24feba5a8c7a6043155f9fca08c5b2865008f26b0e34f30"
+    },
+    "RoomType": {
+      "path": "backend\\src\\modules\\room-types\\room-type.model.js",
+      "attrs": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "nullable": false,
+          "pk": true,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "name",
+          "type": "String(50)",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "description",
+          "type": "Text",
+          "nullable": true,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "pricePerNight",
+          "type": "Decimal(20,2)",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "hotelId",
+          "type": "UUID",
+          "nullable": false,
+          "pk": false,
+          "fk": true,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "createdAt",
+          "type": "DateTime",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "updatedAt",
+          "type": "DateTime",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "deletedAt",
+          "type": "DateTime",
+          "nullable": true,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        }
+      ],
+      "sha": "ddc16343ff95130a12615f42d9fdd715f1469cb50b6dc34114baf4a8dcb89113"
+    },
+    "User": {
+      "path": "backend\\src\\modules\\users\\user.model.js",
+      "attrs": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "nullable": false,
+          "pk": true,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "fullName",
+          "type": "String(50)",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "email",
+          "type": "String(100)",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": true,
+          "enum": []
+        },
+        {
+          "name": "phone",
+          "type": "String(20)",
+          "nullable": true,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "role_id",
+          "type": "UUID",
+          "nullable": false,
+          "pk": false,
+          "fk": true,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "password",
+          "type": "String(255)",
+          "nullable": true,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "createdAt",
+          "type": "DateTime",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "updatedAt",
+          "type": "DateTime",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "deletedAt",
+          "type": "DateTime",
+          "nullable": true,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        }
+      ],
+      "sha": "9fca0d6118171b96414354a9eae837be2afbd360c550278f6c3922432b2f7164"
+    },
+    "Voucher": {
+      "path": "backend\\src\\modules\\vouchers\\voucher.model.js",
+      "attrs": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "nullable": false,
+          "pk": true,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "hotelId",
+          "type": "UUID",
+          "nullable": true,
+          "pk": false,
+          "fk": true,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "code",
+          "type": "String(30)",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": true,
+          "enum": []
+        },
+        {
+          "name": "name",
+          "type": "String(120)",
+          "nullable": true,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "description",
+          "type": "Text",
+          "nullable": true,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "discountType",
+          "type": "Enum",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": [
+            "PERCENT",
+            "FIXED"
+          ]
+        },
+        {
+          "name": "discountValue",
+          "type": "Decimal(10,2)",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "maxDiscount",
+          "type": "Decimal(10,2)",
+          "nullable": true,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "minOrderAmount",
+          "type": "Decimal(10,2)",
+          "nullable": true,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "startAt",
+          "type": "DateTime",
+          "nullable": true,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "endAt",
+          "type": "DateTime",
+          "nullable": true,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "usageLimit",
+          "type": "Integer",
+          "nullable": true,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "perUserLimit",
+          "type": "Integer",
+          "nullable": true,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "appliesTo",
+          "type": "Enum",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": [
+            "ROOM",
+            "EXTRA",
+            "TOTAL"
+          ]
+        },
+        {
+          "name": "isActive",
+          "type": "Boolean",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "createdAt",
+          "type": "DateTime",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "updatedAt",
+          "type": "DateTime",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "deletedAt",
+          "type": "DateTime",
+          "nullable": true,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        }
+      ],
+      "sha": "11ef5eca3c650655a91613b9e1db3f9f46c86d8c9e462a9d1753069d2821be31"
+    },
+    "VoucherUsage": {
+      "path": "backend\\src\\modules\\voucher-usages\\voucher-usage.model.js",
+      "attrs": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "nullable": false,
+          "pk": true,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "voucherId",
+          "type": "UUID",
+          "nullable": false,
+          "pk": false,
+          "fk": true,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "userId",
+          "type": "UUID",
+          "nullable": false,
+          "pk": false,
+          "fk": true,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "bookingId",
+          "type": "UUID",
+          "nullable": false,
+          "pk": false,
+          "fk": true,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "usedAt",
+          "type": "DateTime",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "createdAt",
+          "type": "DateTime",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "updatedAt",
+          "type": "DateTime",
+          "nullable": false,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        },
+        {
+          "name": "deletedAt",
+          "type": "DateTime",
+          "nullable": true,
+          "pk": false,
+          "fk": false,
+          "unique": false,
+          "enum": []
+        }
+      ],
+      "sha": "67c4876b0fd90b76185d8f0a90caf4a43e5874bda5d1c39633e109180170be1f"
+    }
+  },
+  "services": {
+    "BookingService": {
+      "path": "backend\\src\\modules\\bookings\\booking.service.js",
+      "methods": [
+        {
+          "name": "calculateBookingAmount",
+          "params": "pricePerNight, rentalDay, extraAmount = 0, discountAmount = 0",
+          "async_": false
+        },
+        {
+          "name": "getAllBookings",
+          "params": "filters = {}",
+          "async_": true
+        },
+        {
+          "name": "getBookingById",
+          "params": "id, includeDeleted = false",
+          "async_": true
+        },
+        {
+          "name": "createBooking",
+          "params": "data",
+          "async_": true
+        },
+        {
+          "name": "updateBooking",
+          "params": "id, data",
+          "async_": true
+        },
+        {
+          "name": "cancelBooking",
+          "params": "id, staffId = null",
+          "async_": true
+        },
+        {
+          "name": "deleteBooking",
+          "params": "id",
+          "async_": true
+        },
+        {
+          "name": "getStatistics",
+          "params": "",
+          "async_": true
+        },
+        {
+          "name": "restoreBooking",
+          "params": "id",
+          "async_": true
+        }
+      ],
+      "sha": "ff09c9796885e4147e19a00710e96e68aa90642166deed71436ed9ea0b4df4a4"
+    },
+    "HotelStaffService": {
+      "path": "backend\\src\\modules\\hotel-staff\\hotel-staff.service.js",
+      "methods": [
+        {
+          "name": "getAllHotelStaffs",
+          "params": "filters = {}",
+          "async_": true
+        },
+        {
+          "name": "getHotelStaffById",
+          "params": "id, includeDeleted = false",
+          "async_": true
+        },
+        {
+          "name": "createHotelStaff",
+          "params": "data",
+          "async_": true
+        },
+        {
+          "name": "updateHotelStaff",
+          "params": "id, data",
+          "async_": true
+        },
+        {
+          "name": "deleteHotelStaff",
+          "params": "id",
+          "async_": true
+        },
+        {
+          "name": "restoreHotelStaff",
+          "params": "id",
+          "async_": true
+        },
+        {
+          "name": "getStatistics",
+          "params": "",
+          "async_": true
+        }
+      ],
+      "sha": "d1c85e473668e952eb1237646e0e2f833e210b398fdfa212a53af34206411bfb"
+    },
+    "PaymentService": {
+      "path": "backend\\src\\modules\\payments\\payment.service.js",
+      "methods": [
+        {
+          "name": "getAllPayments",
+          "params": "filters = {}",
+          "async_": true
+        },
+        {
+          "name": "getPaymentById",
+          "params": "id, includeDeleted = false",
+          "async_": true
+        },
+        {
+          "name": "createPayment",
+          "params": "data",
+          "async_": true
+        },
+        {
+          "name": "updatePayment",
+          "params": "id, data",
+          "async_": true
+        },
+        {
+          "name": "deletePayment",
+          "params": "id",
+          "async_": true
+        },
+        {
+          "name": "restorePayment",
+          "params": "id",
+          "async_": true
+        },
+        {
+          "name": "getStatistics",
+          "params": "",
+          "async_": true
+        },
+        {
+          "name": "getPaymentSummaryByBookingId",
+          "params": "bookingId",
+          "async_": true
+        },
+        {
+          "name": "getPaymentsByBooking",
+          "params": "bookingId, includeDeleted = false",
+          "async_": true
+        },
+        {
+          "name": "settleVnpayPayment",
+          "params": "transactionRef, gatewayData = {}",
+          "async_": true
+        },
+        {
+          "name": "refundPayment",
+          "params": "bookingId, staffId = null, externalTransaction = null, skipRecalculate = false",
+          "async_": true
+        }
+      ],
+      "sha": "1fd618c6d1441c82d5d2b0b18475c317d4d395c54a2437d0ee71f936f17dc1c5"
+    },
+    "ReviewService": {
+      "path": "backend\\src\\modules\\reviews\\review.service.js",
+      "methods": [
+        {
+          "name": "getAllReviews",
+          "params": "filters = {}",
+          "async_": true
+        },
+        {
+          "name": "getReviewById",
+          "params": "id, includeDeleted = false",
+          "async_": true
+        },
+        {
+          "name": "createReview",
+          "params": "data",
+          "async_": true
+        },
+        {
+          "name": "updateReview",
+          "params": "id, data",
+          "async_": true
+        },
+        {
+          "name": "deleteReview",
+          "params": "id",
+          "async_": true
+        },
+        {
+          "name": "restoreReview",
+          "params": "id",
+          "async_": true
+        },
+        {
+          "name": "getStatistics",
+          "params": "",
+          "async_": true
+        }
+      ],
+      "sha": "4487362729c431c054c8f89e56d0f70c5360113fa7036aef745eb67ead0bc86c"
+    },
+    "RoomService": {
+      "path": "backend\\src\\modules\\rooms\\room.service.js",
+      "methods": [
+        {
+          "name": "normalizeRoomTakenError",
+          "params": "error",
+          "async_": false
+        },
+        {
+          "name": "assertActiveRoomNumberFree",
+          "params": "hotelId, number, { excludeRoomId, transaction } = {}",
+          "async_": true
+        },
+        {
+          "name": "getAllRooms",
+          "params": "filters = {}",
+          "async_": true
+        },
+        {
+          "name": "getRoomsWithBookings",
+          "params": "filters = {}",
+          "async_": true
+        },
+        {
+          "name": "getRoomById",
+          "params": "id, includeDeleted = false",
+          "async_": true
+        },
+        {
+          "name": "createRoom",
+          "params": "data",
+          "async_": true
+        },
+        {
+          "name": "updateRoom",
+          "params": "id, data",
+          "async_": true
+        },
+        {
+          "name": "deleteRoom",
+          "params": "id",
+          "async_": true
+        },
+        {
+          "name": "restoreRoom",
+          "params": "id",
+          "async_": true
+        },
+        {
+          "name": "getStatistics",
+          "params": "",
+          "async_": true
+        }
+      ],
+      "sha": "b3fc90de4abf0e669183f9f85205f2bd8f61b20b7b5cb12dcb11eac64cec2a42"
+    },
+    "UserService": {
+      "path": "backend\\src\\modules\\users\\user.service.js",
+      "methods": [
+        {
+          "name": "createUser",
+          "params": "userData",
+          "async_": true
+        },
+        {
+          "name": "getAllUsers",
+          "params": "filters = {}",
+          "async_": true
+        },
+        {
+          "name": "getUserById",
+          "params": "id",
+          "async_": true
+        },
+        {
+          "name": "updateUser",
+          "params": "id, updateData",
+          "async_": true
+        },
+        {
+          "name": "deleteUser",
+          "params": "id, currentUserId",
+          "async_": true
+        },
+        {
+          "name": "getStatistics",
+          "params": "",
+          "async_": true
+        }
+      ],
+      "sha": "e42d73a9d9225ebcbc0ee4f8ed3b242c51a9c2747d1570daf773a116b2a193c1"
+    }
+  },
+  "other_sources": {
+    "backend/src/models/associations-setup.js": "309bdfc3b101ae22f3f9932d1e6961b5cc7a7b9f12f268315085a9a7cc3d217e",
+    "backend/src/modules/bookings/booking-amount.helper.js": "c3bcf73f907f9ec522454d35f55016a1ffd438d3a143dcce2fbd1794729b7c42"
+  },
+  "checked_at_utc": "2026-10-27T13:49:27.326517+00:00"
+}

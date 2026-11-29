@@ -1,0 +1,57 @@
+[
+  {
+    "name": "01-tai-khoan-nhan-vien",
+    "title": "Tài khoản và nhân viên",
+    "tables": [
+      "roles",
+      "users",
+      "hotels",
+      "hotel_staffs"
+    ],
+    "field_count": 35,
+    "active_refs": 3
+  },
+  {
+    "name": "02-phong-dat-phong",
+    "title": "Phòng và đặt phòng",
+    "tables": [
+      "room_types",
+      "rooms",
+      "room_images",
+      "bookings",
+      "vouchers",
+      "voucher_usages"
+    ],
+    "field_count": 73,
+    "active_refs": 6
+  },
+  {
+    "name": "03-xu-ly-don-dich-vu-kho",
+    "title": "Xử lý đơn, dịch vụ và kho",
+    "tables": [
+      "users",
+      "hotels",
+      "bookings",
+      "supply_items",
+      "hotel_items",
+      "inventories",
+      "inventory_transactions",
+      "booking_charges",
+      "expense_vouchers"
+    ],
+    "field_count": 93,
+    "active_refs": 13
+  },
+  {
+    "name": "04-thanh-toan-danh-gia",
+    "title": "Thanh toán và đánh giá",
+    "tables": [
+      "users",
+      "bookings",
+      "payments",
+      "reviews"
+    ],
+    "field_count": 47,
+    "active_refs": 4
+  }
+]
