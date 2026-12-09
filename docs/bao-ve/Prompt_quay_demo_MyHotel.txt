@@ -1,0 +1,17 @@
+Bạn đang làm việc trong thư mục gốc của đồ án MyHotel trên máy này. Hãy lập kế hoạch, chạy thử rồi trực tiếp quay và xuất video để chèn vào slide “Video Demo hệ thống”. Sản phẩm cuối là video ghi thao tác thật trên ứng dụng, dài 120–180 giây, mục tiêu 150 giây. Hãy tiếp tục sau bước lên kế hoạch cho đến khi có tệp MP4 đã kiểm tra.
+
+Chuẩn bị
+1. Đọc báo cáo cuối trong docs/, README, cấu hình mẫu và scripts của frontend/backend để xác định cách chạy bản hiện có. Dùng cơ sở dữ liệu demo cục bộ, hai phiên trình duyệt cho khách và lễ tân, cùng một phòng có lịch trống. Chuẩn bị một tài khoản khách phụ nếu cần minh họa tranh phòng. Dùng dữ liệu hư cấu, đăng nhập trước khi quay và giữ khóa API, mật khẩu, email cá nhân ngoài khung hình.
+2. Chạy thử toàn bộ câu chuyện, ghi lại tên phòng, ngày lưu trú, giá và mã đơn để đối chiếu giữa hai vai trò. Chọn dữ liệu phù hợp với quy tắc nhận phòng của ứng dụng. Xác minh chatbot có thể đọc dữ liệu và luồng đặt trùng trả về xung đột trước khi đưa vào kịch bản. Ghi bảng cảnh gồm mốc thời gian, vai trò, thao tác và kết quả cần thấy. Sau đó quay ngay.
+
+Kịch bản mục tiêu 2 phút 30 giây
+• 00:00–00:15 — Mở MyHotel, nhập ngày nhận/trả, số khách. Nêu tình huống bằng một dòng phụ đề tiếng Việt.
+• 00:15–00:50 — Tìm và chọn phòng, xem giá, tạo đơn. Dừng vài giây ở lịch sử hoặc chi tiết để người xem đọc mã đơn và trạng thái. Nếu bước thanh toán là bắt buộc, dùng phương thức thử đã chạy được tại máy.
+• 00:50–01:15 — Minh họa chống trùng lịch. Mở lại phòng và khoảng ngày đó trong phiên khách phụ đã chuẩn bị. Ghi lại phòng không còn khả dụng hoặc thông báo xung đột đúng như giao diện hiển thị. Nếu UI chỉ lọc phòng, mô tả đúng là lọc phòng. Nếu dùng kết quả kiểm thử đồng thời, chỉ hiện tóm tắt kết quả thật từ lần chạy trên CSDL demo, phân biệt với thao tác tuần tự của hai khách.
+• 01:15–02:00 — Sang phiên lễ tân, tìm đúng mã đơn, xác nhận rồi nhận phòng theo các trạng thái mà ứng dụng cho phép. Nếu đã chạy thử thành công, ghi thêm một dịch vụ hoặc thao tác trả phòng. Dừng ở trạng thái mới và số tiền hiển thị để người xem đối chiếu.
+• 02:00–02:25 — Trong phiên khách, hỏi chatbot một câu gắn với dữ liệu vừa tạo, thí dụ “Đơn đặt phòng gần nhất của tôi có trạng thái gì?”. Dừng đủ lâu ở phần trả lời và đối chiếu với màn hình chi tiết. Nếu Gemini thiếu cấu hình, chỉ dùng chế độ thực sự hoạt động và ghi đúng tên. Nếu chatbot không chạy được, thay cảnh bằng đối chiếu trạng thái đơn trong lịch sử và ghi lý do trong tóm tắt bàn giao.
+• 02:25–02:30 — Kết ở chi tiết đơn hoặc lịch sử của khách. Phụ đề tóm tắt kết quả thực tế trong một câu.
+
+Quay và bàn giao
+Dùng công cụ quay sẵn có như Playwright recordVideo hoặc OBS, rồi dùng FFmpeg nếu cần để cắt thời gian chờ và ghép cảnh. Chọn khung 16:9, ưu tiên 1920×1080, MP4 H.264, yuv420p, 30 fps. Dùng tiếng Việt, chế độ sáng và cỡ chữ dễ đọc khi chiếu. Thêm phụ đề ngắn ở các điểm chuyển vai trò, tránh che mã đơn, trạng thái hoặc nút thao tác. Chỉ quay cửa sổ ứng dụng. Không hiển thị mã nguồn, trang đăng nhập hoặc nội dung bí mật. Không dùng giao dịch tiền thật, sửa dữ liệu production hay dựng thông báo thành công giả.
+Xuất docs/demo/MyHotel-demo.mp4 và docs/demo/ke-hoach-quay.md. Kiểm tra thời lượng bằng ffprobe hoặc công cụ tương đương, mở xem video và kiểm tra đầu, cuối, các điểm chuyển cảnh cùng độ rõ của mã đơn. Nếu ngắn hơn 120 giây hoặc dài hơn 180 giây, chỉnh lại và xuất lại. Khi hoàn tất, trả đường dẫn MP4, thời lượng thực tế và danh sách cảnh đã quay. Nếu có bước thực sự bị chặn, nêu cụ thể bước đó và phần demo đã hoàn thành.
