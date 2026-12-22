@@ -7,7 +7,7 @@ import { FaBuilding, FaHotel, FaLayerGroup, FaUserFriends, FaBed } from 'react-i
 
 const { Title, Paragraph, Text } = Typography
 
-const ResultsSection = ({ availableUnits, isLoading, pagination, totalItems, onPaginationChange, onClearFilters, hotels, tempFilters, onTempFilterChange, onApplyFilters, }) => {
+const ResultsSection = ({ availableUnits, checkIn, checkOut, isLoading, pagination, totalItems, onPaginationChange, onClearFilters, hotels, tempFilters, onTempFilterChange, onApplyFilters, }) => {
     const { t } = useTranslation()
 
     const getActiveFiltersCount = () => {
@@ -34,6 +34,8 @@ const ResultsSection = ({ availableUnits, isLoading, pagination, totalItems, onP
                                     <div className="transform transition-all duration-300 group-hover:scale-[1.01] group-hover:shadow-lg">
                                         <UnitCard
                                             unit={unit}
+                                            checkIn={checkIn}
+                                            checkOut={checkOut}
                                         />
                                     </div>
                                 </div>

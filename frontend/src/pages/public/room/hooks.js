@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query"
 import { API_BASE_URL } from "@constants"
 import apiClient from "@utils/http"
+import { roomSearchParams } from '@utils/bookingAvailability'
 
 const buildQueryString = (params = {}) => {
     const searchParams = new URLSearchParams()
@@ -57,7 +58,7 @@ export const useStatCondos = () => {
 export const useUnits = (filters = {}) => {
 
     const fetchUnits = async () => {
-        const queryString = buildQueryString(filters)
+        const queryString = buildQueryString(roomSearchParams(filters))
         const response = await apiClient.get(`${API_BASE_URL}/rooms?${queryString}`)
         return response.data
     }
@@ -65,8 +66,8 @@ export const useUnits = (filters = {}) => {
     return useQuery({
         queryKey: ['rooms', filters],
         queryFn: fetchUnits,
-        keepPreviousData: true,
-        refetchOnWindowFocus: false
+        staleTime: 0,
+        refetchOnWindowFocus: true
     })
 }
 
@@ -76,7 +77,7 @@ export const useAvailableUnits = (params = {}) => {
             page: params.page || 1,
             limit: params.limit || 20,
             status: 'AVAILABLE',
-            ...params
+            ...roomSearchParams(params)
         })
         const response = await apiClient.get(`${API_BASE_URL}/rooms?${queryString}`)
         return response.data
@@ -85,8 +86,8 @@ export const useAvailableUnits = (params = {}) => {
     return useQuery({
         queryKey: ['available-rooms', params],
         queryFn: fetchAvailableUnits,
-        keepPreviousData: true,
-        refetchOnWindowFocus: false
+        staleTime: 0,
+        refetchOnWindowFocus: true
     })
 }
 

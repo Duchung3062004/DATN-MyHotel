@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { FaSearch, FaStar, FaUsers, FaHotel, FaClock, FaPlay, FaCheckCircle, FaMapMarkerAlt } from 'react-icons/fa'
 import { MdVerified, MdSecurity } from 'react-icons/md'
-import dayjs from 'dayjs'
+import { toPickerDate } from '@utils/bookingAvailability'
 import { useCondos } from '@pages/public/room/hooks'
 
 const { RangePicker } = DatePicker
@@ -183,7 +183,7 @@ const Hero = () => {
                                         placeholder={[t('home.hero.checkIn'), t('home.hero.checkOut')]}
                                         value={dateRange}
                                         onChange={setDateRange}
-                                        disabledDate={(current) => current && current < dayjs().startOf('day')}
+                                        disabledDate={(current, { from }) => current.isBefore(toPickerDate(new Date()), 'day') || (!!from && current.isSame(from, 'day'))}
                                     />
                                 </div>
 

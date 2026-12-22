@@ -3,6 +3,7 @@ import apiClient from '@utils/http'
 import { API_BASE_URL } from '@constants'
 import { selectUser } from '../../../store/slices/authSlice'
 import { useSelector } from 'react-redux'
+import { invalidateBookingAvailability } from '@utils/bookingAvailability'
 
 export const useGetBookingsQuery = () => {
     const userData = useSelector(selectUser)
@@ -43,8 +44,7 @@ export const useCancelBookingMutation = () => {
             return response.data
         },
         onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: ['bookings'] })
-            queryClient.invalidateQueries({ queryKey: ['booking'] })
+            invalidateBookingAvailability(queryClient)
         }
     })
 }
@@ -58,8 +58,7 @@ export const useUpdateBookingMutation = () => {
             return response.data
         },
         onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: ['bookings'] })
-            queryClient.invalidateQueries({ queryKey: ['booking'] })
+            invalidateBookingAvailability(queryClient)
         }
     })
 }

@@ -10,7 +10,7 @@ import { toast } from 'react-toastify'
 
 const { Text, Title } = Typography
 
-const UnitCard = ({ unit }) => {
+const UnitCard = ({ unit, checkIn, checkOut }) => {
     const { t } = useTranslation()
     const navigate = useNavigate()
 
@@ -41,12 +41,12 @@ const UnitCard = ({ unit }) => {
     }
 
     const handleViewDetails = () => {
-        navigate(`/rooms/${unit.id}`)
+        navigate(`/rooms/${unit.id}`, { state: { checkIn, checkOut } })
     }
 
     const handleRentNow = (event) => {
         event.stopPropagation()
-        navigate(`/rooms/${unit.id}`, { state: { openBookingDrawer: true } })
+        navigate(`/rooms/${unit.id}`, { state: { openBookingDrawer: true, checkIn, checkOut } })
     }
 
     const handleAddInterested = () => {

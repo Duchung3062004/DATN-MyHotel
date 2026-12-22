@@ -2,7 +2,8 @@ import React, { useEffect, useRef, useState, useMemo } from 'react'
 import { Drawer, Form, Select, Button, DatePicker, InputNumber, Input, Divider, Typography, Switch } from 'antd'
 import { useTranslation } from 'react-i18next'
 import { CalendarOutlined, UserOutlined, UserAddOutlined, HomeOutlined, DollarOutlined, TagOutlined, SaveOutlined, CloseOutlined, PhoneOutlined, MailOutlined } from '@ant-design/icons'
-import dayjs from 'dayjs'
+import { useGetUnitDetailQuery } from '@pages/public/detail-room/hooks'
+import { hasBookingConflict, isBookingDateDisabled, toBookingISO, toPickerDate } from '@/utils/bookingAvailability'
 import RoomSelect from '../../../../components/select/RoomSelect'
 import HotelSelect from '../../../../components/select/HotelSelect'
 import UserSelect from '../../../../components/select/UserSelect'
@@ -24,7 +25,8 @@ const BookingFormDrawer = ({
     loading,
     prefilledHotelId,
     prefilledRoomId,
-    prefilledRoom
+    prefilledRoom,
+    prefilledDateRange
 }) => {
     const { t } = useTranslation()
     const [form] = Form.useForm()
@@ -35,9 +37,26 @@ const BookingFormDrawer = ({
 
     const isEditing = !!booking
     const watchedHotelId = Form.useWatch('hotelId', form)
+    const watchedRoomId = Form.useWatch('roomId', form)
+    const watchedStatus = Form.useWatch('status', form)
     const watchedDateRange = Form.useWatch('dateRange', form)
     const watchedExtraAmount = Form.useWatch('extraAmount', form)
     const prevHotelIdRef = useRef(watchedHotelId)
+    const holdsRoom = watchedStatus !== 'CANCELLED' && watchedStatus !== 'CHECKED_OUT'
+    const schedule = useGetUnitDetailQuery(visible && holdsRoom ? watchedRoomId : undefined)
+    const room = schedule.data?.data?.room
+    const roomBookings = room?.bookings
+    const scheduleError = holdsRoom && watchedRoomId && (schedule.isError || (schedule.isSuccess && !Array.isArray(roomBookings)))
+    const unavailable = holdsRoom && watchedRoomId !== booking?.roomId && room?.status === 'LOCK'
+    const [checkin, checkout] = watchedDateRange ?? []
+    const unchangedDates = booking && checkin?.isSame(toPickerDate(booking.checkinDate), 'day')
+        && checkout?.isSame(toPickerDate(booking.checkoutDate), 'day')
+    const checkinDate = unchangedDates ? booking.checkinDate : toBookingISO(checkin)
+    const checkoutDate = unchangedDates ? booking.checkoutDate : toBookingISO(checkout)
+    const invalidRange = checkin && checkout && !checkout.isAfter(checkin, 'day')
+    const conflict = holdsRoom && hasBookingConflict(roomBookings, checkinDate, checkoutDate, booking?.id)
+    const dateError = invalidRange ? t('unit.booking.invalidDateRange') : conflict ? t('unit.booking.dateConflict') : undefined
+    const cannotSubmit = !!dateError || !!scheduleError || unavailable || schedule.isFetching
 
     useEffect(() => {
         if (prevHotelIdRef.current !== undefined && prevHotelIdRef.current !== watchedHotelId) {
@@ -59,7 +78,7 @@ const BookingFormDrawer = ({
                     hotelId: booking.room?.hotel?.id,
                     roomId: booking.roomId,
                     customerId: booking.customerId,
-                    dateRange: [dayjs(booking.checkinDate), dayjs(booking.checkoutDate)],
+                    dateRange: [toPickerDate(booking.checkinDate), toPickerDate(booking.checkoutDate)],
                     status: booking.status,
                     extraAmount: parseFloat(booking.extraAmount) || 0,
                     voucherId: booking.voucherId || undefined
@@ -72,12 +91,13 @@ const BookingFormDrawer = ({
                 form.setFieldsValue({
                     hotelId: prefilledHotelId,
                     roomId: prefilledRoomId,
+                    dateRange: prefilledDateRange,
                     status: 'PENDING',
                     extraAmount: 0
                 })
             }
         }
-    }, [visible, booking, form, prefilledHotelId, prefilledRoomId, prefilledRoom])
+    }, [visible, booking, form, prefilledHotelId, prefilledRoomId, prefilledRoom, prefilledDateRange])
 
     const handleCustomerModeChange = (checked) => {
         setIsNewCustomer(checked)
@@ -127,10 +147,11 @@ const BookingFormDrawer = ({
     }, [selectedRoom, selectedVoucher, watchedDateRange, watchedExtraAmount, t])
 
     const handleFinish = async (values) => {
+        if (cannotSubmit || loading || createCustomerMutation.isPending || !checkinDate || !checkoutDate) return
         const payload = {
             roomId: values.roomId,
-            checkinDate: values.dateRange[0].toISOString(),
-            checkoutDate: values.dateRange[1].toISOString(),
+            checkinDate,
+            checkoutDate,
             status: values.status,
             extraAmount: String(values.extraAmount || 0),
             voucherId: values.voucherId || null
@@ -144,14 +165,16 @@ const BookingFormDrawer = ({
                 password: values.customerPhone,
                 role_id: '770e8400-e29b-41d4-a716-446655440003'
             }
-            await createCustomerMutation.mutateAsync(newCustomer, {
-                onSuccess: (data) => {
-                    payload.customerId = data.data.user.id
-                },
-                onError: (error) => {
-                    toast.error(error?.response?.data?.message || 'Create customer error')
-                }
-            })
+            try {
+                const data = await createCustomerMutation.mutateAsync(newCustomer)
+                payload.customerId = data.data.user.id
+                // Keep the registered customer if the room is taken before the booking is saved.
+                setIsNewCustomer(false)
+                form.setFieldValue('customerId', payload.customerId)
+            } catch (error) {
+                toast.error(error?.response?.data?.message || 'Create customer error')
+                return
+            }
         } else {
             payload.customerId = values.customerId
         }
@@ -198,7 +221,8 @@ const BookingFormDrawer = ({
                     <Button
                         type="primary"
                         icon={<SaveOutlined />}
-                        loading={loading}
+                        loading={loading || createCustomerMutation.isPending}
+                        disabled={cannotSubmit}
                         onClick={() => form.submit()}
                         className="min-w-[120px]"
                     >
@@ -243,6 +267,8 @@ const BookingFormDrawer = ({
                             </span>
                         }
                         rules={[{ required: true, message: t('admin.bookings.form.roomIdRequired') }]}
+                        validateStatus={unavailable ? 'error' : undefined}
+                        help={unavailable ? t('unit.booking.unavailable') : undefined}
                     >
                         <RoomSelect
                             placeholder={watchedHotelId
@@ -355,8 +381,18 @@ const BookingFormDrawer = ({
                         </span>
                     }
                     rules={[{ required: true, message: t('admin.bookings.form.dateRangeRequired') }]}
+                    validateStatus={dateError || scheduleError ? 'error' : undefined}
+                    help={scheduleError ? (
+                        <span>
+                            {t('unit.booking.scheduleError')}
+                            <Button type="link" loading={schedule.isFetching} onClick={() => schedule.refetch()}>
+                                {t('admin.bookings.toolbar.refresh')}
+                            </Button>
+                        </span>
+                    ) : dateError}
                 >
                     <RangePicker
+                        disabledDate={(current, info) => holdsRoom && isBookingDateDisabled(current, info, roomBookings, booking?.id)}
                         size="large"
                         className="w-full rounded-lg"
                         format="DD/MM/YYYY"

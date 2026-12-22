@@ -1,6 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import apiClient from '@utils/http'
 import { API_BASE_URL } from '@constants'
+import { invalidateBookingAvailability, isBookingConflictError } from '@utils/bookingAvailability'
 
 export const useGetUnitDetailQuery = (id) => {
     const fetchUnitDetail = async () => {
@@ -11,7 +12,9 @@ export const useGetUnitDetailQuery = (id) => {
     return useQuery({
         queryKey: ['unit-detail', id],
         queryFn: fetchUnitDetail,
-        enabled: !!id
+        enabled: !!id,
+        staleTime: 0,
+        refetchOnWindowFocus: true
     })
 }
 
@@ -27,7 +30,6 @@ export const useVouchersSelectQuery = ({ hotelId, userId, enabled = true }) => {
                 params: { hotelId, userId }
             })
 
-            console.log('response?.data', response?.data)
             const raw = response?.data?.data?.vouchers ?? response?.data?.data
             if (Array.isArray(raw)) return raw
             return raw?.items ?? []
@@ -46,9 +48,10 @@ export const useCreateBookingMutation = () => {
             return response.data
         },
         onSuccess: () => {
-            // Invalidate related queries
-            queryClient.invalidateQueries({ queryKey: ['bookings'] })
-            queryClient.invalidateQueries({ queryKey: ['my-bookings'] })
+            invalidateBookingAvailability(queryClient)
+        },
+        onError: error => {
+            if (isBookingConflictError(error)) invalidateBookingAvailability(queryClient)
         }
     })
 }

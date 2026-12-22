@@ -9,6 +9,7 @@ import { BookingStats, BookingToolbar, BookingTable, BookingDetailModal, Booking
 import { useGetBookings, useGetBookingById, useCreateBooking, useUpdateBooking, useDeleteBooking, useQuickConfirmBooking, useRecordBookingPayment, useCreateBookingOrders, useUpdateBookingChargeMutation, useDeleteBookingChargeMutation, useGetCurrentUserDetail } from './hooks'
 import { useSelector } from 'react-redux'
 import { selectUser } from '@/store/slices/authSlice'
+import { isBookingConflictError } from '@/utils/bookingAvailability'
 
 const AdminBookings = () => {
     const { t } = useTranslation()
@@ -108,10 +109,11 @@ const AdminBookings = () => {
         setIsRoomPickerVisible(false)
     }, [])
 
-    const handleBookNow = useCallback((room) => {
+    const handleBookNow = useCallback((room, selectedDates) => {
         setPrefilledRoomContext({
             hotelId: room?.hotelId || room?.hotel?.id,
             roomId: room?.id,
+            dateRange: selectedDates,
             room
         })
         setIsRoomPickerVisible(false)
@@ -119,27 +121,18 @@ const AdminBookings = () => {
     }, [])
 
     const handleFormSubmit = useCallback((values) => {
-        if (values.id) {
-            updateMutation.mutate(values, {
-                onSuccess: () => {
-                    toast.success(t('admin.bookings.messages.updateSuccess'))
-                    handleDrawerClose()
-                },
-                onError: () => {
-                    toast.error(t('admin.bookings.messages.updateError'))
-                }
-            })
-        } else {
-            createMutation.mutate(values, {
-                onSuccess: () => {
-                    toast.success(t('admin.bookings.messages.createSuccess'))
-                    handleDrawerClose()
-                },
-                onError: () => {
-                    toast.error(t('admin.bookings.messages.createError'))
-                }
-            })
-        }
+        const mutation = values.id ? updateMutation : createMutation
+        mutation.mutate(values, {
+            onSuccess: () => {
+                toast.success(t(values.id ? 'admin.bookings.messages.updateSuccess' : 'admin.bookings.messages.createSuccess'))
+                handleDrawerClose()
+            },
+            onError: (error) => {
+                toast.error(isBookingConflictError(error)
+                    ? t('unit.booking.dateConflict')
+                    : t(values.id ? 'admin.bookings.messages.updateError' : 'admin.bookings.messages.createError'))
+            }
+        })
     }, [createMutation, updateMutation, handleDrawerClose, t])
 
     const handleDelete = useCallback((id) => {
@@ -166,7 +159,9 @@ const AdminBookings = () => {
             })
             toast.success(t('admin.bookings.messages.quickConfirmSuccess', 'Xác nhận booking thành công'))
         } catch (error) {
-            toast.error(error?.response?.data?.message || t('admin.bookings.messages.quickConfirmError', 'Không thể xác nhận booking'))
+            toast.error(isBookingConflictError(error)
+                ? t('unit.booking.dateConflict')
+                : error?.response?.data?.message || t('admin.bookings.messages.quickConfirmError', 'Không thể xác nhận booking'))
         }
     }, [quickConfirmMutation, t])
 
@@ -326,6 +321,7 @@ const AdminBookings = () => {
                 prefilledHotelId={!editingBooking ? prefilledRoomContext?.hotelId : undefined}
                 prefilledRoomId={!editingBooking ? prefilledRoomContext?.roomId : undefined}
                 prefilledRoom={!editingBooking ? prefilledRoomContext?.room : null}
+                prefilledDateRange={!editingBooking ? prefilledRoomContext?.dateRange : null}
             />
 
             <BookingRoomPickerModal

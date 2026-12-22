@@ -8,17 +8,17 @@ import { selectUser, selectIsAuthenticated } from '@store/slices/authSlice'
 import { FaBed, FaUserFriends, FaHotel } from 'react-icons/fa'
 import { MdOutlineBalcony } from 'react-icons/md'
 import { toast } from 'react-toastify'
-import dayjs from 'dayjs'
 import { useCreateBookingMutation, useVouchersSelectQuery } from '../hooks'
 import { ROUTES } from '@constants'
+import {
+    hasBookingConflict, isBookingConflictError, isBookingDateDisabled,
+    roomSearchParams, toBookingISO, toPickerDate
+} from '@utils/bookingAvailability'
 
 const { Title, Text } = Typography
 const { RangePicker } = DatePicker
 
-/** Bookings that still block the calendar (cancelled stays do not block) */
-const BLOCKING_BOOKING_STATUSES = new Set(['CANCELLED'])
-
-const BookingDrawer = ({ open, onClose, room }) => {
+const BookingDrawer = ({ open, onClose, room, searchDates, checking, scheduleError, onRetry }) => {
     const { t } = useTranslation()
     const navigate = useNavigate()
     const [form] = Form.useForm()
@@ -28,29 +28,22 @@ const BookingDrawer = ({ open, onClose, room }) => {
     const createBookingMutation = useCreateBookingMutation()
 
     const [selectedVoucher, setSelectedVoucher] = useState(null)
-    const [dateRange, setDateRange] = useState(null)
+    const [rejectedRange, setRejectedRange] = useState(false)
+    const dateRange = Form.useWatch('dateRange', form)
+    const { checkinDate, checkoutDate } = roomSearchParams({
+        checkIn: searchDates?.checkIn, checkOut: searchDates?.checkOut
+    })
+    const initialDates = checkinDate ? [toPickerDate(checkinDate), toPickerDate(checkoutDate)] : undefined
+    const today = toPickerDate(new Date())
 
     const pricePerNight = Number(room?.type?.pricePerNight) || 0
     const hotelId = room?.hotelId ?? room?.hotel?.id
 
     const { data: vouchersRaw = [], isLoading: vouchersLoading, isError: vouchersError } = useVouchersSelectQuery({ hotelId, userId: user?.id, enabled: open })
-    console.log('vouchersRaw', vouchersRaw)
     const vouchers = useMemo(() => {
         const list = Array.isArray(vouchersRaw) ? vouchersRaw : []
         return list.filter((v) => v && v.isActive !== false)
     }, [vouchersRaw])
-
-    /** Each existing booking blocks nights [checkin, checkout) on the calendar */
-    const occupiedBookingRanges = useMemo(() => {
-        const list = Array.isArray(room?.bookings) ? room.bookings : []
-        return list
-            .filter((b) => b && !BLOCKING_BOOKING_STATUSES.has(b.status))
-            .map((b) => ({
-                checkin: dayjs(b.checkinDate),
-                checkout: dayjs(b.checkoutDate)
-            }))
-            .filter((r) => r.checkin.isValid() && r.checkout.isValid() && r.checkout.isAfter(r.checkin))
-    }, [room?.bookings])
 
     const formatPrice = (price) => {
         const num = Number(price)
@@ -91,9 +84,13 @@ const BookingDrawer = ({ open, onClose, room }) => {
         return Math.max(0, roomAmount - discountAmount)
     }, [roomAmount, discountAmount])
 
-    const handleDateChange = (dates) => {
-        setDateRange(dates)
-    }
+    const conflict = rejectedRange || hasBookingConflict(room.bookings, dateRange?.[0], dateRange?.[1])
+    const scheduleUnavailable = scheduleError || !Array.isArray(room.bookings)
+    const locked = room.status !== 'AVAILABLE'
+    const invalidRange = rentalDays <= 0 || dateRange?.[0]?.isBefore(today, 'day')
+    const canBook = !checking && !scheduleUnavailable && !locked && !conflict && !invalidRange
+    const availability = checking ? 'checking' : scheduleUnavailable || locked || conflict ? 'unavailable'
+        : canBook ? 'availableForDates' : 'selectDates'
 
     const handleSelectVoucher = (voucher) => {
         if (selectedVoucher?.id === voucher.id) {
@@ -103,19 +100,20 @@ const BookingDrawer = ({ open, onClose, room }) => {
         }
     }
 
-    const handleSubmit = async () => {
+    const handleSubmit = async ({ dateRange: dates, note }) => {
         if (!user?.id) {
             toast.error(t('unit.booking.loginRequired'))
             return
         }
 
+        if (!canBook || createBookingMutation.isPending) return
         const bookingData = {
-            roomId: room?.id,
+            roomId: room.id,
             customerId: user.id,
-            checkinDate: dateRange?.[0]?.toISOString(),
-            checkoutDate: dateRange?.[1]?.toISOString(),
+            checkinDate: toBookingISO(dates[0]),
+            checkoutDate: toBookingISO(dates[1]),
             voucherId: selectedVoucher?.id || null,
-            note: form.getFieldValue('note') || null,
+            note: note || null,
             status: 'PENDING'
         }
 
@@ -125,7 +123,6 @@ const BookingDrawer = ({ open, onClose, room }) => {
             onClose()
             // Reset form state
             form.resetFields()
-            setDateRange(null)
             setSelectedVoucher(null)
             // Move user directly to payment step after booking is confirmed
             const createdBooking = response?.data?.booking || response?.data || response?.booking || {}
@@ -145,22 +142,17 @@ const BookingDrawer = ({ open, onClose, room }) => {
                 }
             })
         } catch (error) {
-            console.error('Booking error:', error)
-            toast.error(error?.response?.data?.message || t('unit.booking.error'))
+            if (isBookingConflictError(error)) {
+                setRejectedRange(true)
+                toast.error(t('unit.booking.dateConflict'))
+            } else {
+                toast.error(error?.response?.data?.message || t('unit.booking.error'))
+            }
         }
     }
 
-    const disabledDate = (current) => {
-        if (!current) return false
-        const c = current.startOf('day')
-        if (c.isBefore(dayjs().startOf('day'))) return true
-        return occupiedBookingRanges.some(({ checkin, checkout }) => {
-            const ci = checkin.startOf('day')
-            const co = checkout.startOf('day')
-            const onOrAfterCheckin = c.isSame(ci, 'day') || c.isAfter(ci, 'day')
-            return onOrAfterCheckin && c.isBefore(co, 'day')
-        })
-    }
+    const disabledDate = (current, info) =>
+        current.isBefore(today, 'day') || isBookingDateDisabled(current, info, room.bookings)
 
     return (
         <Drawer
@@ -169,6 +161,12 @@ const BookingDrawer = ({ open, onClose, room }) => {
             onClose={onClose}
             width={650}
             destroyOnHidden
+            afterOpenChange={visible => {
+                if (!visible) {
+                    setSelectedVoucher(null)
+                    setRejectedRange(false)
+                }
+            }}
             className="booking-drawer"
             styles={{
                 body: { padding: 0 },
@@ -204,8 +202,8 @@ const BookingDrawer = ({ open, onClose, room }) => {
                                         number: room?.number || '--'
                                     })}
                                 </Text>
-                                <Tag color="success" className="border-0">
-                                    {t('unit.status.available')}
+                                <Tag color={canBook ? 'success' : availability === 'unavailable' ? 'error' : 'default'} className="border-0">
+                                    {t(`unit.booking.${availability}`)}
                                 </Tag>
                             </div>
 
@@ -237,7 +235,8 @@ const BookingDrawer = ({ open, onClose, room }) => {
 
                 {/* Content */}
                 <div className="flex-1 overflow-y-auto p-6">
-                    <Form form={form} layout="vertical" onFinish={handleSubmit} className="space-y-4">
+                    <Form form={form} layout="vertical" onFinish={handleSubmit} className="space-y-4"
+                        initialValues={{ dateRange: initialDates }} clearOnDestroy>
                         {/* Date Range Picker */}
                         <div className="bg-white dark:bg-gray-800 rounded-2xl p-4 shadow-sm border border-gray-100 dark:border-gray-700">
                             <div className="flex items-center gap-2 mb-3">
@@ -248,19 +247,45 @@ const BookingDrawer = ({ open, onClose, room }) => {
                             </div>
                             <Form.Item
                                 name="dateRange"
-                                rules={[{ required: true, message: t('unit.booking.dateRangeRequired') }]}
+                                rules={[
+                                    { required: true, message: t('unit.booking.dateRangeRequired') },
+                                    {
+                                        validator: (_, dates) => {
+                                            if (!dates) return Promise.resolve()
+                                            if (!dates[1].isAfter(dates[0], 'day') || dates[0].isBefore(today, 'day')) {
+                                                return Promise.reject(new Error(t('unit.booking.invalidDateRange')))
+                                            }
+                                            if (hasBookingConflict(room.bookings, dates[0], dates[1])) {
+                                                return Promise.reject(new Error(t('unit.booking.dateConflict')))
+                                            }
+                                            return Promise.resolve()
+                                        }
+                                    }
+                                ]}
                                 className="mb-0"
                             >
                                 <RangePicker
                                     className="w-full h-12 rounded-xl"
                                     placeholder={[t('unit.booking.checkInPlaceholder'), t('unit.booking.checkOutPlaceholder')]}
                                     disabledDate={disabledDate}
-                                    onChange={handleDateChange}
+                                    disabled={checking || scheduleUnavailable || locked || createBookingMutation.isPending}
+                                    onChange={() => setRejectedRange(false)}
                                     format="DD/MM/YYYY"
                                     size="large"
                                 />
                             </Form.Item>
-                            {rentalDays > 0 && (
+                            <div aria-live="polite" className="mt-2 text-sm">
+                                {scheduleUnavailable && !checking ? (
+                                    <Text type="danger">
+                                        {t('unit.booking.scheduleError')}
+                                        <Button type="link" onClick={onRetry}>{t('unit.booking.retry')}</Button>
+                                    </Text>
+                                ) : locked ? <Text type="danger">{t('unit.booking.unavailable')}</Text>
+                                    : conflict ? <Text type="danger">{t('unit.booking.dateConflict')}</Text>
+                                        : dateRange && invalidRange ? <Text type="danger">{t('unit.booking.invalidDateRange')}</Text>
+                                            : <Text type="secondary">{t('unit.booking.calendarHint')}</Text>}
+                            </div>
+                            {canBook && (
                                 <div className="mt-3 flex items-center justify-between text-sm">
                                     <Text className="text-gray-500 dark:text-gray-400">
                                         {t('unit.booking.nightsCount', { count: rentalDays })}
@@ -447,7 +472,7 @@ const BookingDrawer = ({ open, onClose, room }) => {
                         <Button
                             type="primary"
                             onClick={() => form.submit()}
-                            disabled={!isAuthenticated || rentalDays <= 0 || createBookingMutation.isPending}
+                            disabled={!isAuthenticated || !canBook || createBookingMutation.isPending}
                             loading={createBookingMutation.isPending}
                             className="flex-1 h-12 rounded-xl bg-linear-to-r from-blue-600 to-indigo-600 border-0 shadow-lg hover:shadow-xl transition-all duration-300"
                             size="large"

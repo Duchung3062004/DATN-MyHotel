@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { Button, Card, DatePicker, Input, Modal, Space, Table, Tag, Typography } from 'antd'
 import { useTranslation } from 'react-i18next'
-import dayjs from 'dayjs'
+import { hasBookingConflict, toPickerDate } from '@/utils/bookingAvailability'
 import HotelSelect from '@components/select/HotelSelect'
 import { useGetRoomsForBooking } from '../hooks'
 
@@ -70,7 +70,14 @@ const BookingRoomPickerModal = ({ visible, onClose, defaultHotelId, onBookNow, l
         enabled: visible && !!appliedFilters.hotelId
     })
 
-    const rows = useMemo(() => data?.items ?? [], [data])
+    const rows = useMemo(() => {
+        const rooms = data?.items ?? []
+        const [checkin, checkout] = appliedFilters.dateRange ?? []
+        if (!checkin || !checkout) return rooms
+        return rooms.map((room) => room.status === 'AVAILABLE' && hasBookingConflict(room.bookings, checkin, checkout)
+            ? { ...room, status: 'OCCUPIED' }
+            : room)
+    }, [data, appliedFilters.dateRange])
     const pagination = data?.pagination ?? {}
     const totalItems = pagination?.totalItems ?? 0
     const totalPages = pagination?.totalPages ?? 1
@@ -121,6 +128,10 @@ const BookingRoomPickerModal = ({ visible, onClose, defaultHotelId, onBookNow, l
                 color: 'green',
                 label: t('admin.bookings.roomPicker.status.AVAILABLE')
             },
+            OCCUPIED: {
+                color: 'red',
+                label: t('unit.booking.unavailable')
+            },
             LOCK: {
                 color: 'red',
                 label: t('admin.bookings.roomPicker.status.LOCK')
@@ -153,7 +164,7 @@ const BookingRoomPickerModal = ({ visible, onClose, defaultHotelId, onBookNow, l
                         ? t(`admin.bookings.status.${status}`, status)
                         : t('admin.bookings.roomPicker.dateUnavailable')
                     const label = startDate && endDate
-                        ? `${dayjs(startDate).format('DD/MM')} - ${dayjs(endDate).format('DD/MM')} (${statusLabel})`
+                        ? `${toPickerDate(startDate).format('DD/MM')} - ${toPickerDate(endDate).format('DD/MM')} (${statusLabel})`
                         : t('admin.bookings.roomPicker.dateUnavailable')
 
                     return (
@@ -245,8 +256,8 @@ const BookingRoomPickerModal = ({ visible, onClose, defaultHotelId, onBookNow, l
             render: (_, room) => (
                 <Button
                     type="primary"
-                    disabled={room?.status !== 'AVAILABLE'}
-                    onClick={() => onBookNow(room)}
+                    disabled={isFetching || room?.status !== 'AVAILABLE'}
+                    onClick={() => onBookNow(room, appliedFilters.dateRange)}
                 >
                     {t('admin.bookings.roomPicker.bookNow')}
                 </Button>
@@ -312,6 +323,7 @@ const BookingRoomPickerModal = ({ visible, onClose, defaultHotelId, onBookNow, l
                     />
                     <RangePicker
                         value={tempFilters.dateRange}
+                        disabledDate={(current, { from }) => !!from && current.isSame(from, 'day')}
                         onChange={(value) => updateFilter('dateRange', value)}
                         className="w-full"
                         format="DD/MM/YYYY"

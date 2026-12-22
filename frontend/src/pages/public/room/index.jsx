@@ -134,6 +134,8 @@ const Rooms = () => {
 
             <ResultsSection
                 availableUnits={availableUnits}
+                checkIn={appliedFilters.checkIn}
+                checkOut={appliedFilters.checkOut}
                 isLoading={isLoading}
                 pagination={pagination}
                 totalItems={totalItems}

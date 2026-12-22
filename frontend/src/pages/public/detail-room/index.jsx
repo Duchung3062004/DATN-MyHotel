@@ -34,7 +34,7 @@ const DetailRoom = () => {
     const [contactModalOpen, setContactModalOpen] = useState(false)
     const [bookingDrawerOpen, setBookingDrawerOpen] = useState(false)
 
-    const { data: unit, isLoading } = useGetUnitDetailQuery(id)
+    const { data: unit, isLoading, isFetching, isError, refetch } = useGetUnitDetailQuery(id)
     const room = unit?.data?.room
     const hotel = room?.hotel
 
@@ -62,7 +62,9 @@ const DetailRoom = () => {
     const getStatusText = (status) => {
         switch (status) {
             case 'AVAILABLE':
-                return t('unit.detail.available')
+                return t('unit.booking.acceptingBookings')
+            case 'LOCK':
+                return t('unit.booking.unavailable')
             case 'OCCUPIED':
                 return t('unit.detail.occupied')
             case 'MAINTENANCE':
@@ -84,6 +86,10 @@ const DetailRoom = () => {
             setBookingDrawerOpen(true)
         }
     }, [location.search, location.state])
+
+    useEffect(() => {
+        if (bookingDrawerOpen) refetch({ cancelRefetch: false })
+    }, [bookingDrawerOpen, id, refetch])
 
     if (!room && !isLoading) {
         return (
@@ -372,11 +378,16 @@ const DetailRoom = () => {
                 onClose={() => setContactModalOpen(false)}
                 unitInfo={unit}
             />
-            <BookingDrawer
+            {room && <BookingDrawer
+                key={room.id}
                 open={bookingDrawerOpen}
                 onClose={() => setBookingDrawerOpen(false)}
                 room={room}
-            />
+                searchDates={location.state}
+                checking={isFetching}
+                scheduleError={isError}
+                onRetry={() => refetch()}
+            />}
         </>
     )
 }

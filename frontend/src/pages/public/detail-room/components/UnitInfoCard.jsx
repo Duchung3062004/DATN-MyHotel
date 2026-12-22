@@ -24,7 +24,9 @@ const UnitInfoCard = ({ room }) => {
     const getStatusText = (status) => {
         switch (status) {
             case 'AVAILABLE':
-                return t('unit.detail.available')
+                return t('unit.booking.acceptingBookings')
+            case 'LOCK':
+                return t('unit.booking.unavailable')
             case 'OCCUPIED':
                 return t('unit.detail.occupied')
             case 'MAINTENANCE':

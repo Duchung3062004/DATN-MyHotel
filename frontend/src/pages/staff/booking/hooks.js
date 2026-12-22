@@ -3,6 +3,7 @@ import apiClient from '@utils/http'
 import { API_BASE_URL } from '@constants'
 import { selectUser } from '@/store/slices/authSlice'
 import { useSelector } from 'react-redux'
+import { invalidateBookingAvailability, isBookingConflictError } from '@/utils/bookingAvailability'
 
 const buildQueryString = (params) => {
     const entries = Object.entries(params).filter(
@@ -88,9 +89,15 @@ export const useGetRoomsForBooking = (filters = {}, queryOptions = {}) => {
             return response.data?.data || response.data
         },
         enabled: !!hotelId && (enabledOption ?? true),
+        staleTime: 0,
+        refetchOnWindowFocus: true,
         keepPreviousData: true,
         ...rest
     })
+}
+
+const refreshBookingSchedule = (queryClient) => (_, error) => {
+    if (!error || isBookingConflictError(error)) invalidateBookingAvailability(queryClient)
 }
 
 export const useCreateBooking = () => {
@@ -99,14 +106,9 @@ export const useCreateBooking = () => {
     return useMutation({
         mutationFn: async (payload) => {
             const response = await apiClient.post(`${API_BASE_URL}/bookings`, payload)
-            await apiClient.put(`${API_BASE_URL}/rooms/${payload.roomId}`, {
-                status: 'BOOKED'
-            })
             return response.data
         },
-        onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: ['admin', 'bookings'] })
-        }
+        onSettled: refreshBookingSchedule(queryClient)
     })
 }
 
@@ -118,9 +120,7 @@ export const useUpdateBooking = () => {
             const response = await apiClient.put(`${API_BASE_URL}/bookings/${id}`, payload)
             return response.data
         },
-        onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: ['admin', 'bookings'] })
-        }
+        onSettled: refreshBookingSchedule(queryClient)
     })
 }
 
@@ -132,9 +132,7 @@ export const useDeleteBooking = () => {
             const response = await apiClient.delete(`${API_BASE_URL}/bookings/${id}`)
             return response.data
         },
-        onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: ['admin', 'bookings'] })
-        }
+        onSettled: refreshBookingSchedule(queryClient)
     })
 }
 
@@ -148,9 +146,7 @@ export const useQuickConfirmBooking = () => {
             })
             return response.data
         },
-        onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: ['admin', 'bookings'] })
-        }
+        onSettled: refreshBookingSchedule(queryClient)
     })
 }
 
