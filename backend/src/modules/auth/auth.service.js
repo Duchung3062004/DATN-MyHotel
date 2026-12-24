@@ -6,6 +6,7 @@ import jwt from 'jsonwebtoken';
 import nodemailer from 'nodemailer';
 import bcrypt from 'bcrypt';
 import { sequelize } from '../../config/sequelize.js';
+import { clientAppUrl } from '../../config/client-urls.js';
 
 const resetCooldown = new Map();
 function resetKey(user) {
@@ -170,14 +171,14 @@ class AuthService {
     }
   }
 
-  async requestReset(email) {
+  async requestReset(email, origin) {
     if (typeof email !== 'string' || !email.trim() || email.length > 100) return;
     const user = await User.findOne({ where: { email: email.trim() } });
     if (!user || resetCooldown.has(user.id)) return;
-    const { EMAIL_HOST, EMAIL_PORT, EMAIL_USER, EMAIL_PASS, CLIENT_URL } = process.env;
-    if (!EMAIL_HOST || !EMAIL_PORT || !EMAIL_USER || !EMAIL_PASS || !CLIENT_URL) throw new Error('Missing mail configuration');
+    const { EMAIL_HOST, EMAIL_PORT, EMAIL_USER, EMAIL_PASS } = process.env;
+    if (!EMAIL_HOST || !EMAIL_PORT || !EMAIL_USER || !EMAIL_PASS) throw new Error('Missing mail configuration');
     const token = jwt.sign({ sub: user.id }, resetKey(user), { expiresIn: '15m' });
-    const link = new URL('/auth/forgot-password', CLIENT_URL);
+    const link = new URL('/auth/forgot-password', clientAppUrl(origin));
     link.hash = new URLSearchParams({ userId: user.id, token }).toString();
     const mail = nodemailer.createTransport({
       host: EMAIL_HOST, port: Number(EMAIL_PORT), secure: Number(EMAIL_PORT) === 465,

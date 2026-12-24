@@ -7,6 +7,7 @@ import passport from 'passport';
 import '../config/passport.config.js';
 import routes from '../routes/index.js';
 import { testConnection } from '../config/database.js';
+import { clientOrigins } from '../config/client-urls.js';
 
 class App {
   constructor() {
@@ -20,7 +21,7 @@ class App {
     // CORS configuration
 
     this.app.use(cors({
-      origin: [process.env.CLIENT_URL, 'http://localhost:5174', 'http://localhost:5173', 'http://localhost:5177', 'http://localhost:3001'],
+      origin: [...clientOrigins(), 'http://localhost:5174', 'http://localhost:5173', 'http://localhost:5177', 'http://localhost:3001'],
       credentials: true,
       methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
       allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With']

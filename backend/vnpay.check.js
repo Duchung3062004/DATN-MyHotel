@@ -147,6 +147,29 @@ test('Return redirects with original booking UUID and reports DB failure as erro
   assert.equal(res.url.searchParams.get('status'), 'error');
 });
 
+test('signed VNPay return stays on the initiating website and ignores unknown origins', async t => {
+  const bookingId = crypto.randomUUID();
+  const previous = process.env.CLIENT_URL;
+  t.after(() => { process.env.CLIENT_URL = previous; });
+  const [first, second] = ['https://first.example.test', 'https://second.example.test'];
+  process.env.CLIENT_URL = first + ', ' + second + '/';
+  t.mock.method(paymentService, 'createPayment', async () => ({}));
+  t.mock.method(paymentService, 'settleVnpayPayment', async () => ({ payment: { bookingId, status: 'SUCCESS' } }));
+  for (const origin of [second, first, 'https://unknown.example.test']) {
+    const res = response();
+    await controller.createPaymentUrl({
+      user: { role: { name: 'Admin' } }, headers: { origin }, body: { bookingId, amount: 100000 }
+    }, res);
+    const ref = new URL(res.body.paymentUrl).searchParams.get('vnp_TxnRef');
+    assert.match(ref, /^[a-zA-Z0-9]{1,100}$/);
+    const query = callback({ vnp_TxnRef: ref });
+    await controller.handleVNPayReturn({ query }, res);
+    assert.equal(res.url.origin, origin === second ? second : first);
+    await controller.handleVNPayReturn({ query: { ...query, vnp_SecureHash: 'bad' } }, res);
+    assert.equal(res.url.origin, first);
+  }
+});
+
 test('IPN requires both success codes and returns appropriate duplicate/amount/signature codes', async t => {
   let data;
   t.mock.method(paymentService, 'settleVnpayPayment', async (_ref, received) => {

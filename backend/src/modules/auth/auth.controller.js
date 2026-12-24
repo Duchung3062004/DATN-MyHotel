@@ -1,7 +1,6 @@
 import authService from './auth.service.js';
 import { verifyToken, generateToken } from '../../middlewares/auth.middleware.js';
-
-const clientAppUrl = () => process.env.CLIENT_URL || process.env.FRONTEND_URL || 'http://localhost:5173';
+import { clientAppUrl } from '../../config/client-urls.js';
 
 class AuthController {
   /**
@@ -66,7 +65,7 @@ class AuthController {
 
   async forgotPassword(req, res) {
     try {
-      await authService.requestReset(req.body?.email);
+      await authService.requestReset(req.body?.email, req.get('origin'));
       return res.json({ success: true });
     } catch {
       return res.status(503).json({ success: false, message: 'Chưa thể gửi email khôi phục. Vui lòng thử lại sau.' });

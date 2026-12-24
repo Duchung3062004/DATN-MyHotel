@@ -3,6 +3,14 @@ import bookingService from '../bookings/booking.service.js';
 import paymentService from '../payments/payment.service.js';
 import { validate as isUuid } from 'uuid';
 import { getHotelAccess } from '../../middlewares/hotel-access.js';
+import { createHash } from 'node:crypto';
+import { clientAppUrl, clientOrigins } from '../../config/client-urls.js';
+
+// A browser session belongs to one origin. Keep a short site identifier inside
+// the signed transaction reference when checkout starts on a secondary site.
+function sitePrefix(origin) {
+  return 'W' + createHash('sha256').update(origin).digest('hex').slice(0, 12);
+}
 
 function extractClientIp(req) {
   return String(req.ip || req.socket?.remoteAddress || '127.0.0.1')
@@ -32,9 +40,11 @@ class VNPayController {
 
     try {
       const scope = await getHotelAccess(req.user);
+      const site = clientAppUrl(req.headers?.origin);
+      const prefix = site === clientAppUrl() ? '' : sitePrefix(site);
       const { paymentUrl, txnRef } = createVNPayURL({
         amount: normalizedAmount,
-        orderId: bookingId,
+        orderId: prefix + bookingId,
         orderInfo: `Thanh toan dat phong ${String(bookingId).replace(/[^a-zA-Z0-9]/g, '')}`,
         clientIp: extractClientIp(req)
       });
@@ -55,6 +65,7 @@ class VNPayController {
   async handleVNPayReturn(req, res) {
     const query = req.query;
     const params = new URLSearchParams();
+    let site = clientAppUrl();
     if (!validCallback(query)) {
       params.set('status', 'error');
       params.set('message', 'invalid_signature');
@@ -63,6 +74,10 @@ class VNPayController {
       params.set('txnRef', query.vnp_TxnRef || '');
       params.set('amount', String(Number(query.vnp_Amount) / 100));
       params.set('orderInfo', query.vnp_OrderInfo || '');
+      const reference = String(query.vnp_TxnRef || '');
+      if (reference.startsWith('W')) {
+        site = clientOrigins().find(origin => reference.startsWith(sitePrefix(origin))) || site;
+      }
       try {
         const result = await paymentService.settleVnpayPayment(query.vnp_TxnRef, gatewayData(query));
         params.set('bookingId', result.payment.bookingId);
@@ -74,7 +89,7 @@ class VNPayController {
         params.set('message', 'payment_confirmation_failed');
       }
     }
-    return res.redirect(`${process.env.CLIENT_URL}/payment/return?${params.toString()}`);
+    return res.redirect(`${site}/payment/return?${params.toString()}`);
   }
 
   async handleVNPayIpn(req, res) {

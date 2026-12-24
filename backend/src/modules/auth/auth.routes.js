@@ -3,6 +3,7 @@ import authController from './auth.controller.js';
 import authValidation from './auth.validation.js';
 import { authenticate } from '../../middlewares/auth.middleware.js';
 import passport from 'passport';
+import { clientAppUrl } from '../../config/client-urls.js';
 
 const router = express.Router();
 
@@ -27,7 +28,7 @@ router.get('/google', passport.authenticate('google', { scope: ['profile', 'emai
  * @route GET /api/auth/google/callback
  */
 router.get('/google/callback',
-  passport.authenticate('google', { failureRedirect: `${process.env.CLIENT_URL}/auth/login` }),
+  passport.authenticate('google', { failureRedirect: `${clientAppUrl()}/auth/login` }),
   authController.googleCallback
 );
 
