@@ -3,11 +3,12 @@ import { validate } from '../../middlewares/validation.middleware.js';
 
 const bookingValidations = {
   create: [
+    body('extraAmount').optional().isInt({ min: 0, max: 99999999 }),
     body('checkinDate')
-      .isISO8601()
+      .isISO8601({ strict: true })
       .withMessage('Check-in date must be a valid date'),
     body('checkoutDate')
-      .isISO8601()
+      .isISO8601({ strict: true })
       .withMessage('Check-out date must be a valid date')
       .custom((value, { req }) => {
         if (new Date(value) <= new Date(req.body.checkinDate)) {
@@ -47,15 +48,17 @@ const bookingValidations = {
     param('id')
       .isUUID()
       .withMessage('Invalid booking ID'),
+    body('voucherId').optional({ nullable: true }).isUUID(),
     body('roomId').optional().isUUID().withMessage('Invalid room ID'),
     body('customerId').optional().isUUID().withMessage('Invalid customer ID'),
+    body('extraAmount').optional().isInt({ min: 0, max: 99999999 }),
     body('checkinDate')
       .optional()
-      .isISO8601()
+      .isISO8601({ strict: true })
       .withMessage('Check-in date must be a valid date'),
     body('checkoutDate')
       .optional()
-      .isISO8601()
+      .isISO8601({ strict: true })
       .withMessage('Check-out date must be a valid date'),
     body('status')
       .optional()
@@ -90,6 +93,8 @@ const bookingValidations = {
   ],
 
   list: [
+    query('startDate').optional().isDate({ format: 'YYYY-MM-DD', strictMode: true }),
+    query('endDate').optional().isDate({ format: 'YYYY-MM-DD', strictMode: true }),
     query('page')
       .optional()
       .isInt({ min: 1 })
@@ -100,7 +105,7 @@ const bookingValidations = {
       .withMessage('Limit must be between 1 and 100'),
     query('status')
       .optional()
-      .isIn(['PENDING', 'CONFIRMED', 'CANCELLED'])
+      .isIn(['PENDING', 'CONFIRMED', 'CHECKED_IN', 'CHECKED_OUT', 'CANCELLED'])
       .withMessage('Invalid status'),
     query('customerId')
       .optional()

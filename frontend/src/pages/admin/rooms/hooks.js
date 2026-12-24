@@ -1,4 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
+import { useSelector } from 'react-redux'
+import { selectUser } from '@/store/slices/authSlice'
 import apiClient from '@utils/http'
 import { API_BASE_URL } from '@constants'
 
@@ -12,12 +14,13 @@ const buildQueryString = (params) => {
 
 export const useGetRooms = (filters = {}) => {
     const { page = 1, limit = 10, status, hotelId, search } = filters
+    const user = useSelector(selectUser)
 
     return useQuery({
-        queryKey: ['admin-rooms', { page, limit, status, hotelId, search }],
+        queryKey: ['admin-rooms', user?.id, { page, limit, status, hotelId, search }],
         queryFn: async () => {
             const query = buildQueryString({ page, limit, status, hotelId, search })
-            const response = await apiClient.get(`${API_BASE_URL}/rooms${query}`)
+            const response = await apiClient.get(`${API_BASE_URL}/rooms/booking${query}`)
             return response.data?.data || response.data
         },
         keepPreviousData: true
@@ -50,8 +53,9 @@ export const useGetRoomTypeOptions = (hotelId) => {
 }
 
 export const useGetRoomStats = () => {
+    const user = useSelector(selectUser)
     return useQuery({
-        queryKey: ['room-stats'],
+        queryKey: ['room-stats', user?.id],
         queryFn: async () => {
             const response = await apiClient.get(`${API_BASE_URL}/rooms/statistic`)
             return response.data?.data || response.data

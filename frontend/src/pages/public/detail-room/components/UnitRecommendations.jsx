@@ -91,7 +91,7 @@ export default function UnitRecommendations() {
                                                     alt={unit?.number || unit?.type?.name}
                                                     className="absolute inset-0 w-full h-full object-cover"
                                                     onError={(e) => {
-                                                        e.target.src = BUILDING.ROOMDEFAULT
+                                                        if (e.currentTarget.getAttribute('src') !== BUILDING.ROOMDEFAULT) e.currentTarget.src = BUILDING.ROOMDEFAULT
                                                     }}
                                                 />
                                                 <div className="absolute top-3 right-3">

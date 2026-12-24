@@ -8,7 +8,7 @@ const AuthLayout = () => {
       {/* <div className="w-full"> */}
       {/* <div className="text-center mb-8">
           <img
-            src="/logo.png"
+            src="/logo_none_text.png"
             alt="Logo"
             className="h-16 w-16 mx-auto mb-4"
           />

@@ -6,7 +6,6 @@ import { logout } from '@/store/slices/authSlice'
 
 // Create axios instance
 const apiClient = axios.create({
-    baseURL: import.meta.env.VITE_API_URL || '/api',
     timeout: 10000,
     headers: {
         'Content-Type': 'application/json'
@@ -74,8 +73,8 @@ apiClient.interceptors.response.use(
                     // Unauthorized - try to refresh token
                     const originalRequest = config
 
-                    // Prevent infinite loop - don't retry refresh token endpoint
-                    if (originalRequest.url?.includes('/auth/refresh')) {
+                    // Each request can be replayed at most once, including queued requests.
+                    if (originalRequest._retried || originalRequest.url?.includes('/auth/refresh')) {
                         // Refresh token failed, logout user
                         if (store) {
                             store.dispatch(logout())
@@ -85,6 +84,7 @@ apiClient.interceptors.response.use(
                         return Promise.reject(error)
                     }
 
+                    originalRequest._retried = true
                     // If already refreshing, queue this request
                     if (isRefreshing) {
                         return new Promise((resolve, reject) => {
@@ -115,6 +115,7 @@ apiClient.interceptors.response.use(
                             `${API_BASE_URL}/auth/refresh-token`,
                             { refreshToken },
                             {
+                                timeout: 10000,
                                 headers: {
                                     'Content-Type': 'application/json'
                                 }
@@ -122,6 +123,9 @@ apiClient.interceptors.response.use(
                         )
 
                         const { accessToken, refreshToken: newRefreshToken } = refreshResponse.data.data || refreshResponse.data
+                        if (!accessToken || store?.getState().auth?.refreshToken !== refreshToken) {
+                            throw new Error('Session changed during refresh')
+                        }
 
                         // Update tokens in store
                         if (store) {
@@ -140,10 +144,10 @@ apiClient.interceptors.response.use(
                     } catch (refreshError) {
                         // Refresh failed, logout user
                         processQueue(refreshError, null)
-                        if (store) {
+                        if (store?.getState().auth?.refreshToken === refreshToken) {
                             store.dispatch(logout())
+                            toast.error(i18n.t('common.messages.sessionExpired'))
                         }
-                        toast.error(i18n.t('common.messages.sessionExpired'))
                         // window.location.href = '/auth/login'
                         return Promise.reject(refreshError)
                     } finally {

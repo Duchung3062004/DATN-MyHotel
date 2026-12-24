@@ -283,7 +283,7 @@ const RoomFormDrawer = ({ visible, room, onClose, onSubmit, loading }) => {
                         }
                         rules={[{ required: true, message: t('admin.rooms.form.hotelRequired', 'Please select a hotel') }]}
                     >
-                        <HotelSelect placeholder={t('admin.rooms.form.hotelPlaceholder', 'Select hotel')} />
+                        <HotelSelect operational placeholder={t('admin.rooms.form.hotelPlaceholder', 'Select hotel')} />
                     </Form.Item>
 
                     <Form.Item

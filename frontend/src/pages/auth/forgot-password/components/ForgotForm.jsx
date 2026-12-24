@@ -1,4 +1,4 @@
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion as Motion, AnimatePresence } from 'framer-motion'
 import { Input, Button } from 'antd'
 import { MailOutlined } from '@ant-design/icons'
 import { FaPaperPlane, FaExclamationCircle } from 'react-icons/fa'
@@ -8,7 +8,7 @@ export default function ForgotForm({ email, setEmail, error, isLoading, onSubmit
   const { t } = useTranslation()
 
   return (
-    <motion.form
+    <Motion.form
       key="forgot-form"
       onSubmit={onSubmit}
       className="space-y-6"
@@ -34,18 +34,18 @@ export default function ForgotForm({ email, setEmail, error, isLoading, onSubmit
           />
         </div>
         {error && (
-          <motion.p
+          <Motion.p
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             className="text-sm text-red-500 flex items-center"
           >
             <FaExclamationCircle className="h-4 w-4 mr-1" />
             {error}
-          </motion.p>
+          </Motion.p>
         )}
       </div>
 
-      <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+      <Motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
         <Button
           type="primary"
           htmlType="submit"
@@ -54,14 +54,14 @@ export default function ForgotForm({ email, setEmail, error, isLoading, onSubmit
         >
           <AnimatePresence mode="wait">
             {isLoading ? (
-              <motion.div
+              <Motion.div
                 key="loading"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 className="flex items-center space-x-2"
               >
-                <motion.div
+                <Motion.div
                   className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full"
                   animate={{ rotate: 360 }}
                   transition={{
@@ -71,9 +71,9 @@ export default function ForgotForm({ email, setEmail, error, isLoading, onSubmit
                   }}
                 />
                 <span>Đang gửi...</span>
-              </motion.div>
+              </Motion.div>
             ) : (
-              <motion.div
+              <Motion.div
                 key="send"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -82,11 +82,11 @@ export default function ForgotForm({ email, setEmail, error, isLoading, onSubmit
               >
                 <FaPaperPlane className="h-4 w-4" />
                 <span>Gửi link khôi phục</span>
-              </motion.div>
+              </Motion.div>
             )}
           </AnimatePresence>
         </Button>
-      </motion.div>
-    </motion.form>
+      </Motion.div>
+    </Motion.form>
   )
 }

@@ -1,10 +1,10 @@
 import { Card, Rate, Tag } from 'antd'
-import { motion } from 'framer-motion'
+import { motion as Motion } from 'framer-motion'
 import { UserOutlined } from '@ant-design/icons'
 
 const RoomCard = ({ room, onClick }) => {
   return (
-    <motion.div whileHover={{ y: -4 }}>
+    <Motion.div whileHover={{ y: -4 }}>
       <Card
         hoverable
         className="rounded-xl! overflow-hidden!"
@@ -38,7 +38,7 @@ const RoomCard = ({ room, onClick }) => {
           }
         />
       </Card>
-    </motion.div>
+    </Motion.div>
   )
 }
 

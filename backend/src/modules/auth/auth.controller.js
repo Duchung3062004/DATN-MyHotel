@@ -1,5 +1,5 @@
 import authService from './auth.service.js';
-import { verifyToken } from '../../middlewares/auth.middleware.js';
+import { verifyToken, generateToken } from '../../middlewares/auth.middleware.js';
 
 const clientAppUrl = () => process.env.CLIENT_URL || process.env.FRONTEND_URL || 'http://localhost:5173';
 
@@ -52,21 +52,24 @@ class AuthController {
     }
   }
 
-  async googleLogin(req, res) {
+  async refresh(req, res) {
     try {
-      const { userId } = req.body;
+      const { id } = verifyToken(req.body?.refreshToken, 'refresh');
+      const user = await authService.getUserById(id);
+      if (!user) return res.status(401).json({ success: false });
+      const accessToken = generateToken({ id: user.id, email: user.email, role_id: user.role_id });
+      return res.json({ success: true, data: { accessToken } });
+    } catch {
+      return res.status(401).json({ success: false, message: 'Phiên đăng nhập đã hết hạn' });
+    }
+  }
 
-      const result = await authService.googleLogin(userId);
-
-      res.status(200).json(result);
-    } catch (error) {
-      console.error('Google login error:', error);
-
-      res.status(401).json({
-        success: false,
-        message: error.message,
-        code: 'GOOGLE_LOGIN_FAILED'
-      });
+  async forgotPassword(req, res) {
+    try {
+      await authService.requestReset(req.body?.email);
+      return res.json({ success: true });
+    } catch {
+      return res.status(503).json({ success: false, message: 'Chưa thể gửi email khôi phục. Vui lòng thử lại sau.' });
     }
   }
 
@@ -101,9 +104,8 @@ class AuthController {
    */
   async resetPassword(req, res) {
     try {
-      const { email, password } = req.body;
-
-      const result = await authService.resetPassword(email, password);
+      const { userId, token, password } = req.body;
+      const result = await authService.resetPassword(userId, token, password);
 
       res.status(200).json(result);
     } catch (error) {
@@ -125,30 +127,20 @@ class AuthController {
  */
   async googleCallback(req, res) {
     try {
-      console.log('🔍 Google callback received');
-
       if (!req.user) {
         console.error('❌ No user found in request');
-        return res.redirect(`${clientAppUrl()}/auth/error?message=Google authentication failed`);
+        return res.redirect(`${clientAppUrl()}/auth/login`);
       }
-
-      console.log('✅ User found in request:', req.user.email);
 
       // Tạo JWT token cho user
       const result = await authService.loginWithGoogle(req.user);
 
-      console.log('✅ JWT tokens created successfully', result);
-
-      const base = clientAppUrl();
-      const redirectUrl = `${base}/auth/success?token=${encodeURIComponent(result.accessToken)}&refreshToken=${encodeURIComponent(result.refreshToken)}&userId=${encodeURIComponent(result.user.id)}`;
-      console.log('✅ Redirecting to:', redirectUrl);
-
-      return res.redirect(redirectUrl);
+      const params = new URLSearchParams({ token: result.accessToken, refreshToken: result.refreshToken });
+      return res.redirect(clientAppUrl() + '/auth/success#' + params);
     } catch (error) {
       console.error('❌ Error in Google callback:', error);
       console.error('❌ Error stack:', error.stack);
-      const msg = encodeURIComponent(`Login failed - ${error.message}`);
-      return res.redirect(`${clientAppUrl()}/auth/error?message=${msg}`);
+      return res.redirect(`${clientAppUrl()}/auth/login`);
     }
   }
 
@@ -165,6 +157,7 @@ class AuthController {
       }
 
       const decoded = verifyToken(token);
+      if (verifyToken(refreshToken, 'refresh').id !== decoded.id) return res.status(401).json({ success: false });
       const user = await authService.getUserById(decoded.id);
 
       if (!user) {

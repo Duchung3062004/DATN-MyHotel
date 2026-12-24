@@ -4,9 +4,10 @@ import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Card } from 'antd'
 import { FaKey } from 'react-icons/fa'
-import { useTranslation } from 'react-i18next'
-import Title from 'antd/es/skeleton/Title'
-import { ROUTES } from '@constants'
+import axios from 'axios'
+import { Input, Button } from 'antd'
+import Title from 'antd/es/typography/Title'
+import { API_BASE_URL, ROUTES } from '@constants'
 import {
     BackgroundElements,
     ForgotPasswordHeader,
@@ -39,40 +40,57 @@ const itemVariants = {
 }
 
 export default function ForgotPasswordPage() {
-    const { t } = useTranslation()
+    const link = new URLSearchParams(window.location.hash.slice(1))
+    const token = link.get('token')
+    const userId = link.get('userId')
+    const [password, setPassword] = useState('')
+    const [done, setDone] = useState(false)
     const [email, setEmail] = useState('')
     const [isLoading, setIsLoading] = useState(false)
     const [isEmailSent, setIsEmailSent] = useState(false)
     const [error, setError] = useState('')
 
-    const handleSubmit = async (e) => {
-        e.preventDefault()
+    const handleSubmit = async (event) => {
+        event?.preventDefault()
+        if (isLoading) return
         setIsLoading(true)
         setError('')
-
-        // Simulate API call
-        setTimeout(() => {
-            setIsLoading(false)
-            if (email) {
-                setIsEmailSent(true)
+        try {
+            const base = API_BASE_URL + '/auth/'
+            if (token && userId) {
+                await axios.post(base + 'reset-password', { token, userId, password })
+                setDone(true)
             } else {
-                setError('Vui lòng nhập email hợp lệ')
+                await axios.post(base + 'forgot-password', { email })
+                setIsEmailSent(true)
             }
-        }, 2000)
-    }
-
-    const handleResendEmail = () => {
-        setIsLoading(true)
-        setTimeout(() => {
+        } catch {
+            setIsEmailSent(false)
+            setError(token ? 'Liên kết không hợp lệ hoặc đã hết hạn.' : 'Chưa thể gửi email khôi phục. Vui lòng thử lại sau.')
+        } finally {
             setIsLoading(false)
-            // Handle resend logic here
-        }, 1000)
+        }
     }
 
     const handleTryOtherEmail = () => {
         setIsEmailSent(false)
         setEmail('')
         setError('')
+    }
+
+    if (token && userId) {
+        return (
+            <Card className="mx-auto mt-16 max-w-md" title="Đặt lại mật khẩu">
+                {done ? <Link to={ROUTES.LOGIN}>Đã đổi mật khẩu. Đăng nhập ngay</Link> : (
+                    <form className="space-y-4" onSubmit={handleSubmit}>
+                        <Input.Password required minLength={6} maxLength={72} autoComplete="new-password"
+                            placeholder="Mật khẩu mới" value={password} onChange={e => setPassword(e.target.value)} />
+                        {error && <p role="alert">{error}</p>}
+                        <Button htmlType="submit" loading={isLoading} type="primary">Đổi mật khẩu</Button>
+                    </form>
+                )}
+            </Card>
+        )
     }
 
     return (
@@ -117,7 +135,7 @@ export default function ForgotPasswordPage() {
                                             </Title>
                                             <p className="text-gray-600 dark:text-gray-300 mt-2">
                                                 {isEmailSent
-                                                    ? 'Chúng tôi đã gửi link khôi phục'
+                                                    ? 'Yêu cầu khôi phục đã được tiếp nhận'
                                                     : 'Nhập email để nhận link khôi phục mật khẩu'}
                                             </p>
                                         </div>
@@ -138,7 +156,7 @@ export default function ForgotPasswordPage() {
                                             <SuccessMessage
                                                 email={email}
                                                 isLoading={isLoading}
-                                                onResend={handleResendEmail}
+                                                onResend={handleSubmit}
                                                 onTryOtherEmail={handleTryOtherEmail}
                                             />
                                         )}

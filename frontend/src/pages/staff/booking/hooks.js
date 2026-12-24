@@ -1,5 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import apiClient from '@utils/http'
+import { paymentService } from '@/services/paymentService'
 import { API_BASE_URL } from '@constants'
 import { selectUser } from '@/store/slices/authSlice'
 import { useSelector } from 'react-redux'
@@ -28,10 +29,11 @@ export const useGetBookingById = (bookingId, queryOptions = {}) => {
 }
 
 export const useGetBookings = (filters = {}) => {
+    const user = useSelector(selectUser)
     const { page = 1, limit = 10, status, hotelId, search, startDate, endDate } = filters
 
     return useQuery({
-        queryKey: ['admin', 'bookings', { page, limit, status, hotelId, search, startDate, endDate }],
+        queryKey: ['admin', 'bookings', user?.id, { page, limit, status, hotelId, search, startDate, endDate }],
         queryFn: async () => {
             const query = buildQueryString({ page, limit, status, hotelId, search, startDate, endDate })
             const response = await apiClient.get(`${API_BASE_URL}/bookings${query}`)
@@ -52,12 +54,13 @@ export const useGetCurrentUserDetail = (userId, queryOptions = {}) => {
             return payload?.user ?? payload
         },
         enabled: !!userId && (enabledOption ?? true),
-        staleTime: 5 * 60 * 1000,
+        staleTime: 0,
         ...rest
     })
 }
 
 export const useGetRoomsForBooking = (filters = {}, queryOptions = {}) => {
+    const user = useSelector(selectUser)
     const {
         hotelId,
         page = 1,
@@ -72,7 +75,7 @@ export const useGetRoomsForBooking = (filters = {}, queryOptions = {}) => {
     const { enabled: enabledOption, ...rest } = queryOptions
 
     return useQuery({
-        queryKey: ['admin', 'rooms-booking', { hotelId, page, limit, floor, capacity, bedSingle, bedDouble, checkinDate, checkoutDate }],
+        queryKey: ['admin', 'rooms-booking', user?.id, { hotelId, page, limit, floor, capacity, bedSingle, bedDouble, checkinDate, checkoutDate }],
         queryFn: async () => {
             const query = buildQueryString({
                 hotelId,
@@ -154,63 +157,37 @@ export const useRecordBookingPayment = () => {
     const queryClient = useQueryClient()
 
     return useMutation({
-        mutationFn: async ({
-            id,
-            amount,
-            method = 'CASH',
-            status = 'SUCCESS',
-            type = 'CHARGE',
-            gatewayTransactionId = null,
-            transactionRef = null,
-            paidAt = new Date().toISOString()
-        }) => {
-            const paymentPayload = {
-                amount: Number(amount),
-                method,
-                type,
-                gatewayTransactionId,
-                transactionRef,
-                paidAt,
-                bookingId: id
+        mutationFn: async ({ id, amount, method, ...details }) => {
+            if (method === 'VNPAY') {
+                const { success, paymentUrl } = await paymentService.createPaymentUrl(id, amount)
+                if (!success || !paymentUrl) throw new Error('Không thể tạo liên kết VNPay')
+                return { paymentUrl }
             }
-            await apiClient.post(`${API_BASE_URL}/payments`, paymentPayload)
-
-            const response = await apiClient.put(`${API_BASE_URL}/bookings/${id}`, {
-                paidAt,
-                payment_status: status,
-                payment_amount: Number(amount),
-                payment_method: method,
-                payment_time: paidAt
+            const response = await apiClient.post(`${API_BASE_URL}/payments`, {
+                bookingId: id, amount, method, ...details
             })
             return response.data
         },
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ['admin', 'bookings'] })
             queryClient.invalidateQueries({ queryKey: ['admin', 'booking'] })
+            queryClient.invalidateQueries({ queryKey: ['admin', 'dashboard'] })
         }
     })
 }
 
 export const useCreateBookingOrders = () => {
     const queryClient = useQueryClient()
-    const userData = useSelector(selectUser)
 
     return useMutation({
         mutationFn: async ({ bookingId, items }) => {
-            const tasks = items.map((item) => {
-                const body = {
-                    bookingId,
-                    hotelItemId: item.hotelItemId,
-                    quantity: Number(item.quantity),
-                    staffId: userData?.id || undefined
-                }
-                if (item.supplyItemId) {
-                    body.supplyItemId = item.supplyItemId
-                }
-                return apiClient.post(`${API_BASE_URL}/booking-charges`, body)
+            const response = await apiClient.post(API_BASE_URL + '/booking-charges/batch', {
+                bookingId,
+                items: items.map(({ hotelItemId, quantity, supplyItemId }) => ({
+                    hotelItemId, quantity: Number(quantity), supplyItemId: supplyItemId || undefined
+                }))
             })
-            const responses = await Promise.all(tasks)
-            return responses.map((res) => res.data)
+            return response.data.data
         },
         onSuccess: (_, variables) => {
             queryClient.invalidateQueries({ queryKey: ['admin', 'bookings'] })

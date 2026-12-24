@@ -2,6 +2,13 @@ import { body, param, query } from 'express-validator';
 import { validate } from '../../middlewares/validation.middleware.js';
 
 const bookingChargeValidations = {
+  batch: [
+    body('bookingId').isUUID(),
+    body('items').isArray({ min: 1, max: 100 }),
+    body('items.*.hotelItemId').isUUID(),
+    body('items.*.quantity').isFloat({ min: 0.01 }),
+    body('items.*.supplyItemId').optional({ nullable: true }).isUUID()
+  ],
   create: [
     body('bookingId')
       .isLength({ min: 31 })
@@ -75,6 +82,7 @@ const bookingChargeValidations = {
 };
 
 export default {
+  createBatch: validate(bookingChargeValidations.batch),
   createBookingCharge: validate(bookingChargeValidations.create),
   updateBookingCharge: validate(bookingChargeValidations.update),
   getBookingChargeById: validate(bookingChargeValidations.getById),

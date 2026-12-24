@@ -15,7 +15,7 @@ export const useHotelsQuery = (params = {}) => {
   } = params
 
   const queryString = new URLSearchParams()
-  if (location) queryString.set('location', location)
+  if (location) queryString.set('search', location)
   if (minPrice != null) queryString.set('minPrice', minPrice)
   if (maxPrice != null) queryString.set('maxPrice', maxPrice)
   if (rating.length) queryString.set('rating', rating.join(','))

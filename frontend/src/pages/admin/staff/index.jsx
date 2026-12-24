@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect, useCallback } from 'react'
-import { Card, Row, Col, Statistic, Table, Space, Button, Input, Tag, Popconfirm } from 'antd'
+import { Modal, Form, Select, Switch, Card, Row, Col, Statistic, Table, Space, Button, Input, Tag, Popconfirm } from 'antd'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'react-toastify'
 import { SearchOutlined, ReloadOutlined, ExportOutlined, PlusOutlined, EyeOutlined, EditOutlined, DeleteOutlined, TeamOutlined, CheckCircleOutlined, StopOutlined } from '@ant-design/icons'
@@ -8,7 +8,9 @@ import PageHeader from '@components/admin/PageHeader'
 import FilterSelect from '@components/select/FilterSelect'
 import useDebounce from '@hooks/useDebounce'
 import { exportRowsToExcel } from '@utils/excelExport'
-import { useGetStaff, useGetStaffStats, useDeleteStaff } from './hooks'
+import HotelSelect from '@components/select/HotelSelect'
+import { useGetUsers } from '../user/hooks/useUsers'
+import { useCreateStaff, useUpdateStaff, useGetStaff, useGetStaffStats, useDeleteStaff } from './hooks'
 
 const { Search } = Input
 
@@ -28,6 +30,28 @@ const AdminStaff = () => {
     })
     const { data: stats, isLoading: isStatsLoading, isFetching: isStatsFetching } = useGetStaffStats()
     const deleteMutation = useDeleteStaff()
+    const createAssignment = useCreateStaff()
+    const updateAssignment = useUpdateStaff()
+    const [editing, setEditing] = useState(null)
+    const [form] = Form.useForm()
+    const { data: accounts } = useGetUsers({ role: '770e8400-e29b-41d4-a716-446655440002', limit: 100 })
+    const openAssignment = (item = {}) => {
+        setEditing(item)
+        form.setFieldsValue({
+            userId: item.userId, hotelId: item.hotelId,
+            position: item.position ?? 'Lễ tân', isActive: item.id ? Boolean(item.isActive) : true
+        })
+    }
+    const saveAssignment = async ({ userId, hotelId, position, isActive }) => {
+        try {
+            if (editing.id) await updateAssignment.mutateAsync({ id: editing.id, position, isActive })
+            else await createAssignment.mutateAsync({ userId, hotelId, position, isActive })
+            setEditing(null)
+            toast.success('Đã lưu phân công')
+        } catch (error) {
+            toast.error(error.response?.data?.message || 'Không lưu được phân công')
+        }
+    }
 
     const staff = useMemo(() => data?.items ?? [], [data])
     const pagination = data?.pagination ?? null
@@ -38,7 +62,7 @@ const AdminStaff = () => {
 
     const handleDelete = useCallback((id) => {
         deleteMutation.mutate(id, {
-            onSuccess: () => toast.success('Delete staff success'),
+            onSuccess: () => toast.success('Đã gỡ phân công'),
             onError: () => toast.error('Delete staff failed')
         })
     }, [deleteMutation])
@@ -52,6 +76,7 @@ const AdminStaff = () => {
                 { header: 'Full Name', value: (item) => item.fullName || item.name || '' },
                 { header: 'Email', value: (item) => item.email || '' },
                 { header: 'Phone', value: (item) => item.phone || '' },
+                { header: 'Khách sạn', value: (item) => item.hotel?.name || '' },
                 { header: 'Position', value: (item) => item.position || '' },
                 { header: 'Status', value: (item) => item.status || '' }
             ]
@@ -68,6 +93,7 @@ const AdminStaff = () => {
         { title: 'Full Name', key: 'name', render: (_, record) => record.fullName || record.name || '' },
         { title: 'Email', dataIndex: 'email', key: 'email' },
         { title: 'Phone', dataIndex: 'phone', key: 'phone' },
+        { title: 'Khách sạn', key: 'hotel', render: (_, item) => item.hotel?.name },
         { title: 'Position', dataIndex: 'position', key: 'position' },
         {
             title: 'Status',
@@ -85,9 +111,8 @@ const AdminStaff = () => {
             width: 150,
             render: (_, record) => (
                 <Space>
-                    <Button variant='solid' color='primary' icon={<EyeOutlined />} />
-                    <Button variant='solid' color='orange' icon={<EditOutlined />} />
-                    <Popconfirm title="Delete this staff?" onConfirm={() => handleDelete(record.id)}>
+                    <Button aria-label="Sửa phân công" onClick={() => openAssignment(record)} variant="solid" color="orange" icon={<EditOutlined />} />
+                    <Popconfirm title="Gỡ phân công tại khách sạn này?" onConfirm={() => handleDelete(record.id)}>
                         <Button variant='solid' color='danger' icon={<DeleteOutlined />} />
                     </Popconfirm>
                 </Space>
@@ -148,12 +173,29 @@ const AdminStaff = () => {
                         <Button variant='outlined' color='purple' icon={<ExportOutlined />} onClick={handleExport}>
                             Export
                         </Button>
-                        <Button variant='solid' color='primary' icon={<PlusOutlined />}>
-                            Create
+                        <Button variant='solid' color='primary' icon={<PlusOutlined />} onClick={() => openAssignment()}>
+                            Phân công
                         </Button>
                     </Space>
                 </div>
 
+                <Modal open={!!editing} title="Phân công khách sạn" onCancel={() => setEditing(null)}
+                    onOk={() => form.submit()} confirmLoading={createAssignment.isPending || updateAssignment.isPending}
+                    okText="Lưu" cancelText="Đóng" forceRender>
+                    <Form form={form} layout="vertical" onFinish={saveAssignment}>
+                        <Form.Item name="userId" label="Nhân viên" rules={[{ required: true }]}>
+                            <Select disabled={!!editing?.id} showSearch optionFilterProp="label"
+                                options={(accounts?.items || []).map(user => ({ value: user.id, label: user.fullName + ' · ' + user.email }))} />
+                        </Form.Item>
+                        <Form.Item name="hotelId" label="Khách sạn" rules={[{ required: true }]}>
+                            <HotelSelect operational disabled={!!editing?.id} />
+                        </Form.Item>
+                        <Form.Item name="position" label="Chức vụ" rules={[{ required: true, whitespace: true }]}>
+                            <Input maxLength={50} />
+                        </Form.Item>
+                        <Form.Item name="isActive" label="Đang làm việc" valuePropName="checked"><Switch /></Form.Item>
+                    </Form>
+                </Modal>
                 <Table
                     columns={columns}
                     dataSource={staff}

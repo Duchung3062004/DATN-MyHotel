@@ -42,8 +42,8 @@ class UserController {
    */
   async getAllUsers(req, res) {
     try {
-      const filters = req.query;
-      const result = await userService.getAllUsers(filters);
+      const customersOnly = req.user.role.name.toLowerCase() === 'staff';
+      const result = await userService.getAllUsers(req.query, customersOnly);
 
       res.status(200).json({
         success: true,

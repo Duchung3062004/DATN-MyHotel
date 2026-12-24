@@ -51,6 +51,7 @@ class ReviewService {
       {
         model: User,
         as: 'user',
+        attributes: ['id', 'fullName'],
         required: false
       }
     ];

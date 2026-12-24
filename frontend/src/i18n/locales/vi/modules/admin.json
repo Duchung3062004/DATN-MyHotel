@@ -897,6 +897,8 @@
         "recordPayment": "Ghi nhận thanh toán",
         "recordPaymentTitle": "Ghi nhận thanh toán booking",
         "confirmRecordPayment": "Xác nhận",
+        "payVNPay": "Thanh toán VNPay",
+        "vnPayHint": "Bạn sẽ được chuyển đến VNPay. Công nợ chỉ thay đổi khi VNPay xác nhận thanh toán thành công.",
         "remainingAmount": "Số tiền còn lại",
         "paymentAmountInvalid": "Vui lòng nhập số tiền hợp lệ",
         "paymentAmountExceeded": "Số tiền không được vượt quá công nợ còn lại",
@@ -940,6 +942,7 @@
         "hotelIdRequired": "Vui lòng chọn khách sạn"
       },
       "roomPicker": {
+        "noAssignment": "Chưa có khách sạn được phân công",
         "title": "Chọn Phòng Để Tạo Booking",
         "empty": "Không tìm thấy phòng phù hợp",
         "bookNow": "Đặt Ngay",

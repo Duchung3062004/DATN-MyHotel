@@ -7,11 +7,12 @@ const paymentValidations = {
       .isUUID()
       .withMessage('Invalid booking ID'),
     body('amount')
-      .isFloat({ min: 0.01 })
+      .isInt({ min: 1, max: 99999999 })
       .withMessage('Amount must be greater than 0'),
     body('method')
-      .isIn(['CASH', 'BANK_TRANSFER', 'VNPAY'])
-      .withMessage('Method must be CASH, BANK_TRANSFER or VNPAY'),
+      .isIn(['CASH', 'BANK_TRANSFER'])
+      .withMessage('Use the payment URL endpoint for VNPay'),
+    body('type').optional().isIn(['CHARGE', 'REFUND']),
     body('gatewayTransactionId')
       .optional({ nullable: true, checkFalsy: true })
       .isLength({ max: 100 })
@@ -35,8 +36,8 @@ const paymentValidations = {
       .isUUID()
       .withMessage('Invalid payment ID'),
     body('amount')
-      .optional({ nullable: true })
-      .isFloat({ min: 0.01 })
+      .optional()
+      .isInt({ min: 1, max: 99999999 })
       .withMessage('Amount must be greater than 0'),
     body('method')
       .optional({ nullable: true })

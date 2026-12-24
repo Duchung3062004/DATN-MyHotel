@@ -1,5 +1,5 @@
 import { Card } from 'antd'
-import { motion } from 'framer-motion'
+import { motion as Motion } from 'framer-motion'
 
 const StatCard = ({ icon, title, value, trend, color = 'blue' }) => {
   const colorMap = {
@@ -11,7 +11,7 @@ const StatCard = ({ icon, title, value, trend, color = 'blue' }) => {
   const c = colorMap[color] || colorMap.blue
 
   return (
-    <motion.div whileHover={{ y: -2 }}>
+    <Motion.div whileHover={{ y: -2 }}>
       <Card className="rounded-xl! shadow-sm! border border-gray-200! dark:border-gray-700! bg-white! dark:bg-gray-800!">
         <div className="flex items-start justify-between">
           <div>
@@ -24,7 +24,7 @@ const StatCard = ({ icon, title, value, trend, color = 'blue' }) => {
           {icon && <div className={`text-2xl ${c}`}>{icon}</div>}
         </div>
       </Card>
-    </motion.div>
+    </Motion.div>
   )
 }
 

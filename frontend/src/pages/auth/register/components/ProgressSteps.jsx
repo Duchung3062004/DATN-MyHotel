@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { motion as Motion } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 
 export default function ProgressSteps({ currentStep }) {
@@ -23,7 +23,7 @@ export default function ProgressSteps({ currentStep }) {
     ]
 
     return (
-        <motion.div
+        <Motion.div
             className="flex items-center justify-center space-x-4 mt-6"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -31,7 +31,7 @@ export default function ProgressSteps({ currentStep }) {
         >
             {steps.map((step, index) => (
                 <div key={step.number} className="flex items-center">
-                    <motion.div
+                    <Motion.div
                         className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${currentStep >= step.number
                             ? 'bg-gradient-to-r from-green-500 to-blue-500 text-white'
                             : 'bg-gray-200 dark:bg-gray-600 text-gray-500 dark:text-gray-400'
@@ -42,7 +42,7 @@ export default function ProgressSteps({ currentStep }) {
                         transition={{ duration: 0.2 }}
                     >
                         {step.number}
-                    </motion.div>
+                    </Motion.div>
                     {index < steps.length - 1 && (
                         <div
                             className={`w-8 h-0.5 mx-2 ${currentStep > step.number
@@ -53,6 +53,6 @@ export default function ProgressSteps({ currentStep }) {
                     )}
                 </div>
             ))}
-        </motion.div>
+        </Motion.div>
     )
 }

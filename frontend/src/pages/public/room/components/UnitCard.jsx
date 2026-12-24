@@ -104,7 +104,7 @@ const UnitCard = ({ unit, checkIn, checkOut }) => {
                                 src={getUnitImage()}
                                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 rounded-xl"
                                 onError={(e) => {
-                                    e.target.src = BUILDING.ROOMDEFAULT
+                                    if (e.currentTarget.getAttribute('src') !== BUILDING.ROOMDEFAULT) e.currentTarget.src = BUILDING.ROOMDEFAULT
                                 }}
                             />
 

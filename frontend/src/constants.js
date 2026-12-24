@@ -1,4 +1,4 @@
-export const API_BASE_URL = import.meta.env.VITE_API_URL || '/api'
+export const API_BASE_URL = (import.meta.env.VITE_API_URL || '/api').replace(/\/+$/, '')
 
 
 // Theme options
@@ -97,7 +97,7 @@ export const NAV_ITEMS = {
 
         // User management
         { key: 'admin-users', path: '/admin/users', label: 'nav.users', icon: 'UserOutlined' },
-        // { key: 'admin-staff', path: '/admin/staff', label: 'nav.staff', icon: 'TeamOutlined' },
+        { key: 'admin-staff', path: '/admin/staff', label: 'nav.staff', icon: 'TeamOutlined' },
         { key: 'admin-roles', path: '/admin/roles', label: 'nav.roles', icon: 'SafetyOutlined' },
 
         // Settings
@@ -146,7 +146,7 @@ export const BUILDING = {
     BD_2: "https://res.cloudinary.com/oceanmind/image/upload/v1760805977/mau-noi-that-can-ho-ocean-park-01-2-phong-ngu_bibbhd.jpg",
     BD_3: "https://res.cloudinary.com/oceanmind/image/upload/v1760805868/tien-do-thuc-te-ban-giao-can-ho-chung-cu-west-gate-binh-chanh-28_1689856906_nrj387.jpg",
     BD_4: "https://res.cloudinary.com/oceanmind/image/upload/v1760804571/saphire-vinhomes-ocean-park-17181524220761839959840-0-0-531-850-crop-17181524478041966480218_sihusn.webp",
-    ROOMDEFAULT: "https://res.cloudinary.com/oceanmind/image/upload/v1760805977/mau-noi-that-can-ho-ocean-park-01-2-phong-ngu_bibbhd.jpg",
+    ROOMDEFAULT: '/banner.png',
 }
 
 export const CLOUDINARY_CLOUD_NAME = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;

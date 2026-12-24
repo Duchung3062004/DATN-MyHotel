@@ -16,9 +16,16 @@ export const useGetStaff = (filters = {}) => {
     return useQuery({
         queryKey: ['admin-staff', { page, limit, position, status, search }],
         queryFn: async () => {
-            const query = buildQueryString({ page, limit, position, status, search })
-            const response = await apiClient.get(`${API_BASE_URL}/staff${query}`)
-            return response.data?.data || response.data
+            const query = buildQueryString({ page, limit, position, isActive: status ? status === 'ACTIVE' : undefined, search })
+            const response = await apiClient.get(`${API_BASE_URL}/hotel-staff${query}`)
+            const data = response.data.data
+            return {
+                ...data,
+                items: data.items.map(record => ({
+                    ...record, fullName: record.user?.fullName, email: record.user?.email,
+                    phone: record.user?.phone, status: record.isActive ? 'ACTIVE' : 'INACTIVE'
+                }))
+            }
         },
         keepPreviousData: true
     })
@@ -28,7 +35,7 @@ export const useGetStaffStats = () => {
     return useQuery({
         queryKey: ['staff-stats'],
         queryFn: async () => {
-            const response = await apiClient.get(`${API_BASE_URL}/staff/statistic`)
+            const response = await apiClient.get(`${API_BASE_URL}/hotel-staff/statistic`)
             return response.data?.data || response.data
         }
     })
@@ -39,12 +46,13 @@ export const useCreateStaff = () => {
 
     return useMutation({
         mutationFn: async (payload) => {
-            const response = await apiClient.post(`${API_BASE_URL}/staff`, payload)
+            const response = await apiClient.post(`${API_BASE_URL}/hotel-staff`, payload)
             return response.data
         },
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ['admin-staff'] })
             queryClient.invalidateQueries({ queryKey: ['staff-stats'] })
+            queryClient.invalidateQueries({ queryKey: ['hotel-options'] })
         }
     })
 }
@@ -54,12 +62,13 @@ export const useUpdateStaff = () => {
 
     return useMutation({
         mutationFn: async ({ id, ...payload }) => {
-            const response = await apiClient.put(`${API_BASE_URL}/staff/${id}`, payload)
+            const response = await apiClient.put(`${API_BASE_URL}/hotel-staff/${id}`, payload)
             return response.data
         },
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ['admin-staff'] })
             queryClient.invalidateQueries({ queryKey: ['staff-stats'] })
+            queryClient.invalidateQueries({ queryKey: ['hotel-options'] })
         }
     })
 }
@@ -69,12 +78,13 @@ export const useDeleteStaff = () => {
 
     return useMutation({
         mutationFn: async (id) => {
-            const response = await apiClient.delete(`${API_BASE_URL}/staff/${id}`)
+            const response = await apiClient.delete(`${API_BASE_URL}/hotel-staff/${id}`)
             return response.data
         },
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ['admin-staff'] })
             queryClient.invalidateQueries({ queryKey: ['staff-stats'] })
+            queryClient.invalidateQueries({ queryKey: ['hotel-options'] })
         }
     })
 }

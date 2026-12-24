@@ -1,4 +1,5 @@
 import paymentService from './payment.service.js';
+import { getHotelAccess } from '../../middlewares/hotel-access.js';
 
 class PaymentController {
   async getAllPayments(req, res, next) {
@@ -29,7 +30,10 @@ class PaymentController {
 
   async createPayment(req, res, next) {
     try {
-      const payment = await paymentService.createPayment(req.body);
+      const { bookingId, amount, method, type, paidAt, transactionRef, gatewayTransactionId } = req.body;
+      const payment = await paymentService.createPayment({
+        bookingId, amount, method, type, paidAt, transactionRef, gatewayTransactionId
+      }, await getHotelAccess(req.user));
 
       return res.status(201).json({ success: true, data: { payment } });
     } catch (error) {

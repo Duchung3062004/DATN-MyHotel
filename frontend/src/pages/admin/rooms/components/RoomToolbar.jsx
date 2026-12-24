@@ -36,7 +36,7 @@ const RoomToolbar = ({ searchText, setSearchText, statusFilter, setStatusFilter,
                         { value: 'LOCK', label: t('admin.rooms.status.lock') },
                     ]}
                 />
-                <HotelSelect
+                <HotelSelect operational
                     placeholder={t('admin.rooms.toolbar.hotel')}
                     style={{ width: 200 }}
                     value={hotelFilter}

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react'
-import { useSearchParams, useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { Spin } from 'antd'
 import { useTranslation } from 'react-i18next'
 import { useDispatch } from 'react-redux'
@@ -18,25 +18,27 @@ const getPostLoginPath = (user) => {
 
 const GoogleOAuthSuccess = () => {
     const { t } = useTranslation()
-    const [searchParams] = useSearchParams()
+    const { hash } = useLocation()
     const navigate = useNavigate()
     const dispatch = useDispatch()
     const ranRef = useRef(false)
-    const userId = searchParams.get('userId')
+    const params = new URLSearchParams(hash.slice(1))
+    const access = params.get('token')
+    const refresh = params.get('refreshToken')
 
     useEffect(() => {
         if (ranRef.current) return
         ranRef.current = true
 
         const run = async () => {
-            if (!userId) {
+            if (!access || !refresh) {
                 toast.error(t('auth.googleLoginMissingParams'))
                 navigate(ROUTES.LOGIN, { replace: true })
                 return
             }
 
             try {
-                const raw = await googleLogin(userId)
+                const raw = await googleLogin(access, refresh)
                 const payload = raw?.data?.user ? raw.data : raw?.data ?? raw
                 const user = payload?.user
                 const token = payload?.accessToken
@@ -60,7 +62,7 @@ const GoogleOAuthSuccess = () => {
         }
 
         run()
-    }, [dispatch, navigate, t, userId])
+    }, [dispatch, navigate, t, access, refresh])
 
     return (
         <div className="min-h-screen w-full flex flex-col items-center justify-center gap-4 bg-white dark:bg-gray-900 px-4">

@@ -1,7 +1,7 @@
 import express from 'express';
 import voucherController from './voucher.controller.js';
 import voucherValidation from './voucher.validation.js';
-import { authenticate } from '../../middlewares/auth.middleware.js';
+import { authenticate, adminOnly } from '../../middlewares/auth.middleware.js';
 
 const router = express.Router();
 
@@ -14,6 +14,7 @@ router.get(
   voucherValidation.selectVouchers,
   voucherController.selectVouchers
 );
+router.use(adminOnly);
 router.post('/', voucherValidation.createVoucher, voucherController.createVoucher);
 router.get('/:id', voucherValidation.getVoucherById, voucherController.getVoucherById);
 

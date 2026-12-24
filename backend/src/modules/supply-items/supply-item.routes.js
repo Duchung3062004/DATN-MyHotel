@@ -1,11 +1,11 @@
 import express from 'express';
 import supplyItemController from './supply-item.controller.js';
 import supplyItemValidation from './supply-item.validation.js';
-import { authenticate } from '../../middlewares/auth.middleware.js';
+import { authenticate, adminOnly } from '../../middlewares/auth.middleware.js';
 
 const router = express.Router();
 
-router.use(authenticate);
+router.use(authenticate, adminOnly);
 
 router.post('/', supplyItemValidation.createSupplyItem, supplyItemController.createSupplyItem);
 router.get('/', supplyItemValidation.getAllSupplyItems, supplyItemController.getAllSupplyItems);

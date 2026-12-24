@@ -1,11 +1,11 @@
 import express from 'express';
 import voucherUsageController from './voucher-usage.controller.js';
 import voucherUsageValidation from './voucher-usage.validation.js';
-import { authenticate } from '../../middlewares/auth.middleware.js';
+import { authenticate, adminOnly } from '../../middlewares/auth.middleware.js';
 
 const router = express.Router();
 
-router.use(authenticate);
+router.use(authenticate, adminOnly);
 
 // Get all voucher usages
 router.get('/', voucherUsageValidation.getAllVoucherUsages, voucherUsageController.getAllVoucherUsages);

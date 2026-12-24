@@ -40,14 +40,15 @@ class RoomService {
   }
 
   async getAllRooms(filters = {}) {
-    const { page = 1, limit = 10, search, hotelId, typeId, status, includeDeleted = false, checkinDate, checkoutDate, floor, capacity, bedSingle, bedDouble } = filters;
+    const { page = 1, limit = 10, search = filters.number, hasBalcony, hotelId, typeId, status, includeDeleted = false, checkinDate, checkoutDate, floor, capacity, bedSingle, bedDouble } = filters;
     const offset = (page - 1) * limit;
 
     const whereClause = {};
     const include = [
       {
         model: RoomImage,
-        as: 'images'
+        as: 'images',
+        separate: true
       },
       {
         model: RoomType,
@@ -68,7 +69,8 @@ class RoomService {
       ];
     }
     if (floor) whereClause.floor = floor;
-    if (capacity) whereClause.capacity = capacity;
+    if (hasBalcony !== undefined) whereClause.hasBalcony = hasBalcony === true || hasBalcony === 'true';
+    if (capacity) whereClause.capacity = { [Op.gte]: Number(capacity) };
     if (bedSingle) whereClause.bedSingle = bedSingle;
     if (bedDouble) whereClause.bedDouble = bedDouble;
     const hasDateFilter = Boolean(checkinDate && checkoutDate);
@@ -110,7 +112,7 @@ class RoomService {
         include,
         limit: parseInt(limit),
         offset: parseInt(offset),
-        order: [['createdAt', 'DESC']],
+        order: [['createdAt', 'DESC'], ['id', 'ASC']],
         paranoid: !includeDeleted,
         subQuery: !hasDateFilter
       })
@@ -132,6 +134,9 @@ class RoomService {
       page = 1,
       limit = 10,
       hotelId,
+      floor,
+      search,
+      status,
       capacity,
       bedSingle,
       bedDouble
@@ -147,6 +152,9 @@ class RoomService {
     } else if (hotelId) {
       whereClause.hotelId = hotelId;
     }
+    if (floor !== undefined) whereClause.floor = Number(floor);
+    if (search) whereClause.number = { [Op.like]: `%${search}%` };
+    if (status) whereClause.status = status;
     if (capacity !== undefined) whereClause.capacity = parseInt(capacity, 10);
     if (bedSingle !== undefined) whereClause.bedSingle = parseInt(bedSingle, 10);
     if (bedDouble !== undefined) whereClause.bedDouble = parseInt(bedDouble, 10);
@@ -182,7 +190,7 @@ class RoomService {
       ],
       limit: normalizedLimit,
       offset,
-      order: [['createdAt', 'DESC']],
+      order: [['createdAt', 'DESC'], ['id', 'ASC']],
       distinct: true
     });
 
@@ -234,9 +242,8 @@ class RoomService {
           model: Booking,
           as: 'bookings',
           required: false,
-          // where: {
-          //   status: { [Op.ne]: 'CANCELLED' }
-          // }
+          attributes: ['id', 'status', 'checkinDate', 'checkoutDate'],
+          where: { status: { [Op.in]: ['PENDING', 'CONFIRMED', 'CHECKED_IN'] } }
         }
       ],
     });
@@ -328,11 +335,12 @@ class RoomService {
     return room;
   }
 
-  async getStatistics() {
+  async getStatistics(hotelIds) {
+    const where = hotelIds ? { hotelId: hotelIds } : {};
     const [totalRooms, available, lock] = await Promise.all([
-      Room.count(),
-      Room.count({ where: { status: 'AVAILABLE' } }),
-      Room.count({ where: { status: 'LOCK' } })
+      Room.count({ where }),
+      Room.count({ where: { ...where, status: 'AVAILABLE' } }),
+      Room.count({ where: { ...where, status: 'LOCK' } })
     ]);
 
     return {

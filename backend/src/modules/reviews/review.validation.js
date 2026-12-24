@@ -3,9 +3,6 @@ import { validate } from '../../middlewares/validation.middleware.js';
 
 const reviewValidations = {
   create: [
-    body('userId')
-      .isUUID()
-      .withMessage('Invalid user ID'),
     body('bookingId')
       .isUUID()
       .withMessage('Invalid booking ID'),

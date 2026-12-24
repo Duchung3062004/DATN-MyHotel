@@ -1,91 +1,37 @@
-import React, { useState, useEffect } from "react";
-import { Select, Spin } from "antd";
-import _ from "lodash";
-import apiClient from "@/utils/http";
-import { API_BASE_URL } from "@/constants";
-import { useTranslation } from "react-i18next";
+import { Select } from 'antd'
+import { useQuery } from '@tanstack/react-query'
+import { useSelector } from 'react-redux'
+import { useTranslation } from 'react-i18next'
+import { selectUser } from '@/store/slices/authSlice'
+import apiClient from '@/utils/http'
+import { API_BASE_URL } from '@/constants'
 
-// Debounced function to load hotels
-const debouncedLoadHotels = _.debounce((inputValue, callback) => {
-  apiClient
-    .get(`${API_BASE_URL}/hotels`, {
-      params: {
-        limit: 100,
-        search: inputValue || "",
-      },
-    })
-    .then((response) => {
-      const hotels = (response.data?.data?.items || []).map((item) => ({
-        label: item.name,
-        value: item.id,
-        id: item.id,
-        name: item.name,
-        ...item,
-      }));
-      callback(hotels);
-    })
-    .catch(() => callback([]));
-}, 300);
-
-const HotelSelect = ({ value, onChange, disabled, mode, style, placeholder: customPlaceholder }) => {
-  const { t } = useTranslation();
-  const [options, setOptions] = useState([]);
-  const [loading, setLoading] = useState(false);
-  const [selectedValue, setSelectedValue] = useState(undefined);
-
-  // Load initial options
-  useEffect(() => {
-    loadOptions("");
-  }, []);
-
-  // Update selected value when prop changes
-  useEffect(() => {
-    if (value) {
-      if (typeof value === "object" && value.id) {
-        setSelectedValue(value.id);
-      } else if (typeof value === "string" || typeof value === "number") {
-        setSelectedValue(value);
-      }
-    } else {
-      setSelectedValue(undefined);
-    }
-  }, [value]);
-
-  const loadOptions = (search) => {
-    setLoading(true);
-    debouncedLoadHotels(search, (data) => {
-      setOptions(data);
-      setLoading(false);
-    });
-  };
-
-  const handleSearch = (input) => {
-    loadOptions(input);
-  };
-
-  const handleChange = (selectedId) => {
-    setSelectedValue(selectedId);
-    onChange?.(selectedId);
-  };
-
+const HotelSelect = ({ style, placeholder, operational = false, ...props }) => {
+  const { t } = useTranslation()
+  const user = useSelector(selectUser)
+  const { data, isLoading, isError } = useQuery({
+    queryKey: ['hotel-options', operational ? user?.id : 'public'],
+    queryFn: async () => {
+      const path = operational ? '/hotel-staff/my-hotels' : '/hotels?limit=100'
+      const response = await apiClient.get(API_BASE_URL + path)
+      return response.data.data.items.map(({ id, name }) => ({ label: name, value: id }))
+    },
+    refetchOnWindowFocus: true
+  })
   return (
     <Select
-      mode={mode}
-      placeholder={customPlaceholder || t("select.hotel", "Select hotel")}
-      disabled={disabled}
-      value={selectedValue}
-      onChange={handleChange}
-      onSearch={handleSearch}
-      options={options}
-      loading={loading}
-      notFoundContent={loading ? <Spin size="small" /> : null}
-      filterOption={false}
-      allowClear
-      showSearch
-      style={{ width: "100%", ...style }}
-      optionLabelProp="label"
+      allowClear showSearch optionFilterProp="label"
+      style={{ width: '100%', ...style }}
+      placeholder={placeholder || t('select.hotel', 'Chọn khách sạn')}
+      {...props}
+      {...('value' in props ? { value: props.value?.id ?? props.value } : {})}
+      loading={isLoading}
+      options={data || []}
+      status={isError ? 'error' : undefined}
+      notFoundContent={isError ? t('common.messages.loadError', 'Không tải được khách sạn')
+        : operational ? t('admin.bookings.roomPicker.noAssignment', 'Chưa có khách sạn được phân công') : undefined}
     />
-  );
-};
+  )
+}
 
-export default HotelSelect;
+export default HotelSelect

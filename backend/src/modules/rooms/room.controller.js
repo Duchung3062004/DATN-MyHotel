@@ -174,7 +174,7 @@ class RoomController {
 
   async getStatistics(req, res) {
     try {
-      const result = await roomService.getStatistics();
+      const result = await roomService.getStatistics(req.hotelAccess.hotelIds);
       res.status(200).json({
         success: true,
         message: 'Room statistics retrieved successfully',

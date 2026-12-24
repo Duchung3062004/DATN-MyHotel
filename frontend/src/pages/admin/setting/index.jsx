@@ -23,8 +23,8 @@ const AdminSettings = () => {
   const [form] = Form.useForm()
 
   // Fetch settings data
-  const { data: settings = {}, isLoading } = useSettings(activeCondoId)
-  const { saveSettings, testEmail, backupNow, saveSettingsMutation, testEmailMutation, backupNowMutation } = useSettingsActions(activeCondoId)
+  const { data: settings = {} } = useSettings(activeCondoId)
+  const { saveSettings, testEmail, backupNow, saveSettingsMutation } = useSettingsActions(activeCondoId)
 
   // Event handlers
   const handleSave = async (values) => {
@@ -35,7 +35,7 @@ const AdminSettings = () => {
       } else {
         message.error('Có lỗi xảy ra khi lưu cài đặt')
       }
-    } catch (error) {
+    } catch {
       message.error('Có lỗi xảy ra khi lưu cài đặt')
     }
   }
@@ -53,7 +53,7 @@ const AdminSettings = () => {
       } else {
         message.error('Có lỗi xảy ra khi gửi email test')
       }
-    } catch (error) {
+    } catch {
       message.error('Có lỗi xảy ra khi gửi email test')
     }
   }
@@ -66,7 +66,7 @@ const AdminSettings = () => {
       } else {
         message.error('Có lỗi xảy ra khi sao lưu dữ liệu')
       }
-    } catch (error) {
+    } catch {
       message.error('Có lỗi xảy ra khi sao lưu dữ liệu')
     }
   }

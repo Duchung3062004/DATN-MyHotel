@@ -42,7 +42,7 @@ const BookingDrawer = ({ open, onClose, room, searchDates, checking, scheduleErr
     const { data: vouchersRaw = [], isLoading: vouchersLoading, isError: vouchersError } = useVouchersSelectQuery({ hotelId, userId: user?.id, enabled: open })
     const vouchers = useMemo(() => {
         const list = Array.isArray(vouchersRaw) ? vouchersRaw : []
-        return list.filter((v) => v && v.isActive !== false)
+        return list.filter((v) => v && v.isActive !== false && v.appliesTo !== 'EXTRA')
     }, [vouchersRaw])
 
     const formatPrice = (price) => {
@@ -74,9 +74,9 @@ const BookingDrawer = ({ open, onClose, room, searchDates, checking, scheduleErr
             const percent = Number(selectedVoucher.discountValue) || 0
             const discount = (roomAmount * percent) / 100
             const maxDiscount = Number(selectedVoucher.maxDiscount) || Infinity
-            return Math.min(discount, maxDiscount)
+            return Math.min(roomAmount, Math.round(Math.min(discount, maxDiscount)))
         } else {
-            return Number(selectedVoucher.discountValue) || 0
+            return Math.min(roomAmount, Math.round(Number(selectedVoucher.discountValue) || 0))
         }
     }, [selectedVoucher, roomAmount])
 
@@ -88,7 +88,8 @@ const BookingDrawer = ({ open, onClose, room, searchDates, checking, scheduleErr
     const scheduleUnavailable = scheduleError || !Array.isArray(room.bookings)
     const locked = room.status !== 'AVAILABLE'
     const invalidRange = rentalDays <= 0 || dateRange?.[0]?.isBefore(today, 'day')
-    const canBook = !checking && !scheduleUnavailable && !locked && !conflict && !invalidRange
+    const invalidVoucher = selectedVoucher && roomAmount < Number(selectedVoucher.minOrderAmount || 0)
+    const canBook = !checking && !scheduleUnavailable && !locked && !conflict && !invalidRange && !invalidVoucher
     const availability = checking ? 'checking' : scheduleUnavailable || locked || conflict ? 'unavailable'
         : canBook ? 'availableForDates' : 'selectDates'
 
@@ -126,14 +127,18 @@ const BookingDrawer = ({ open, onClose, room, searchDates, checking, scheduleErr
             setSelectedVoucher(null)
             // Move user directly to payment step after booking is confirmed
             const createdBooking = response?.data?.booking || response?.data || response?.booking || {}
+            const balance = Number(createdBooking.paymentSummary?.remaining ?? createdBooking.totalPrice ?? totalPrice)
+            if (balance <= 0) {
+                navigate('/my-bookings/view/' + createdBooking.id)
+                return
+            }
 
             navigate(ROUTES.PAYMENT_PAGE, {
                 state: {
                     bookingId: createdBooking?.id,
-                    // Always pass computed total from drawer so payment amount matches voucher-adjusted summary
-                    amount: Number(totalPrice) || 0,
-                    roomAmount: Number(roomAmount) || 0,
-                    discountAmount: Number(discountAmount) || 0,
+                    amount: balance,
+                    roomAmount: Number(createdBooking.roomSubtotal ?? roomAmount),
+                    discountAmount: Number(createdBooking.discountAmount ?? discountAmount),
                     rentalDays: Number(rentalDays) || 0,
                     voucherCode: selectedVoucher?.code || null,
                     roomName: `${room?.type?.name || t('unit.card.defaultType')} - ${room?.number || '--'}`,

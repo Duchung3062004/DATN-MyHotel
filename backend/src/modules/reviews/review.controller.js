@@ -3,7 +3,7 @@ import reviewService from './review.service.js';
 class ReviewController {
   async getAllReviews(req, res) {
     try {
-      const filters = req.query;
+      const filters = req.reviewOwnerId ? { ...req.query, userId: req.reviewOwnerId, includeDeleted: false } : req.query;
       const result = await reviewService.getAllReviews(filters);
 
       res.status(200).json({

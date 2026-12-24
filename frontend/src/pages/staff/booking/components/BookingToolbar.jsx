@@ -45,10 +45,12 @@ const BookingToolbar = ({ statusFilter, setStatusFilter, setHotelFilter, dateRan
                         { value: 'all', label: t('admin.bookings.toolbar.allStatus') },
                         { value: 'PENDING', label: t('admin.bookings.status.PENDING') },
                         { value: 'CONFIRMED', label: t('admin.bookings.status.CONFIRMED') },
+                        { value: 'CHECKED_IN', label: t('admin.bookings.status.CHECKED_IN') },
+                        { value: 'CHECKED_OUT', label: t('admin.bookings.status.CHECKED_OUT') },
                         { value: 'CANCELLED', label: t('admin.bookings.status.CANCELLED') }
                     ]}
                 />
-                <HotelSelect
+                <HotelSelect operational
                     placeholder={t('admin.bookings.toolbar.hotel')}
                     onChange={handleHotelChange}
                     style={{ width: 200, flex: 'none' }}

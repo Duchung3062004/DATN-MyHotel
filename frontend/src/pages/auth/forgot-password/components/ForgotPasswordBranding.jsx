@@ -1,6 +1,5 @@
-import { motion } from 'framer-motion'
+import { motion as Motion } from 'framer-motion'
 import { FaShieldAlt, FaClock, FaCheckCircle, FaKey, FaExclamationCircle } from 'react-icons/fa'
-import { useTranslation } from 'react-i18next'
 
 const itemVariants = {
   hidden: { y: 30, opacity: 0 },
@@ -15,7 +14,6 @@ const itemVariants = {
 }
 
 export default function ForgotPasswordBranding() {
-  const { t } = useTranslation()
 
   const features = [
     {
@@ -33,9 +31,9 @@ export default function ForgotPasswordBranding() {
   ]
 
   return (
-    <motion.div className="hidden lg:block space-y-8" variants={itemVariants}>
+    <Motion.div className="hidden lg:block space-y-8" variants={itemVariants}>
       <div className="space-y-6">
-        <motion.div
+        <Motion.div
           initial={{ scale: 0.8, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.3 }}
@@ -45,9 +43,9 @@ export default function ForgotPasswordBranding() {
           <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
             Khôi phục an toàn
           </span>
-        </motion.div>
+        </Motion.div>
 
-        <motion.h1
+        <Motion.h1
           className="text-5xl font-bold text-gray-900 dark:text-white leading-tight"
           variants={itemVariants}
         >
@@ -55,20 +53,20 @@ export default function ForgotPasswordBranding() {
           <span className="bg-gradient-to-r from-orange-600 to-red-600 dark:from-orange-400 dark:to-red-400 bg-clip-text text-transparent">
             Đừng lo lắng
           </span>
-        </motion.h1>
+        </Motion.h1>
 
-        <motion.p
+        <Motion.p
           className="text-xl text-gray-600 dark:text-gray-300 leading-relaxed"
           variants={itemVariants}
         >
           Chúng tôi sẽ gửi hướng dẫn khôi phục mật khẩu đến email của bạn. Quá
           trình này đơn giản và an toàn.
-        </motion.p>
+        </Motion.p>
       </div>
 
-      <motion.div className="grid grid-cols-1 gap-4" variants={itemVariants}>
+      <Motion.div className="grid grid-cols-1 gap-4" variants={itemVariants}>
         {features.map((feature, index) => (
-          <motion.div
+          <Motion.div
             key={index}
             className="flex items-center space-x-3 p-4 bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm rounded-xl border border-white/20 dark:border-gray-700/50"
             whileHover={{ scale: 1.02, x: 10 }}
@@ -80,11 +78,11 @@ export default function ForgotPasswordBranding() {
             <span className="text-gray-700 dark:text-gray-300 font-medium">
               {feature.text}
             </span>
-          </motion.div>
+          </Motion.div>
         ))}
-      </motion.div>
+      </Motion.div>
 
-      <motion.div
+      <Motion.div
         className="bg-gradient-to-r from-orange-50 to-red-50 dark:from-orange-900/20 dark:to-red-900/20 p-6 rounded-2xl border border-orange-200 dark:border-orange-800"
         variants={itemVariants}
       >
@@ -95,12 +93,12 @@ export default function ForgotPasswordBranding() {
               Lưu ý quan trọng
             </h3>
             <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
-              Link khôi phục mật khẩu chỉ có hiệu lực trong 24 giờ. Vui lòng kiểm
-              tra cả hộp thư spam nếu không thấy email.
+              Liên kết chỉ dùng được một lần trong 15 phút. Nếu chưa thấy email,
+              hãy kiểm tra cả thư mục spam.
             </p>
           </div>
         </div>
-      </motion.div>
-    </motion.div>
+      </Motion.div>
+    </Motion.div>
   )
 }

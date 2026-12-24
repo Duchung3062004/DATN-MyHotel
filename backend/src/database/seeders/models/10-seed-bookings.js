@@ -1,6 +1,6 @@
 import Booking from '../../../modules/bookings/booking.model.js';
 import { UserUUID } from './02-seed-users.js';
-import { RoomUUID } from './06-seed-rooms.js';
+import { HotelUUID } from './03-seed-hotels.js';
 import { HotelStaffUUID } from './04-seed-hotel-staffs.js';
 
 // Fixed UUIDs for bookings
@@ -18,6 +18,7 @@ export const BookingUUID = {
 // Helper to calculate dates
 const getDate = (daysFromNow) => {
   const date = new Date();
+  date.setHours(0, 0, 0, 0);
   date.setDate(date.getDate() + daysFromNow);
   return date;
 };
@@ -52,7 +53,7 @@ export const seedBookings = async () => {
     const customers = [
       UserUUID.CUSTOMER1, UserUUID.CUSTOMER2, UserUUID.CUSTOMER3, UserUUID.CUSTOMER4
     ];
-    const staff = [HotelStaffUUID.STAFF1];
+
     const statuses = ['PENDING', 'CONFIRMED', 'CANCELLED'];
 
     // Create 8 bookings with varied dates and statuses
@@ -77,7 +78,7 @@ export const seedBookings = async () => {
         extraAmount,
         discountAmount,
         totalPrice,
-        createdByStaffId: staff[i % staff.length],
+        createdByStaffId: room.hotelId === HotelUUID.HOTEL2 ? HotelStaffUUID.DALAT : HotelStaffUUID.STAFF1,
         customerId: customers[i % customers.length],
         roomId: room.id,
         voucherId: null // Can be set when voucher is applied

@@ -115,7 +115,7 @@ router.use('/api', (req, res) => {
 
 // Global error handler
 router.use((error, req, res, next) => {
-  const status = error.status || 500;
+  const status = error.statusCode || error.status || 500;
   if (status >= 500) console.error('Global error handler:', error);
 
   res.status(status).json({

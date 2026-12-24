@@ -1,7 +1,10 @@
 import jwt from 'jsonwebtoken';
 import User from '../modules/users/user.model.js';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'your-super-secret-jwt-key';
+const jwtSecret = () => {
+  if (!process.env.JWT_SECRET) throw new Error('Missing JWT_SECRET');
+  return process.env.JWT_SECRET;
+};
 const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN || '24h';
 const JWT_REFRESH_EXPIRES_IN = process.env.JWT_REFRESH_EXPIRES_IN || '7d';
 
@@ -12,7 +15,7 @@ const JWT_REFRESH_EXPIRES_IN = process.env.JWT_REFRESH_EXPIRES_IN || '7d';
  * @returns {string} JWT token
  */
 const generateToken = (payload, expiresIn = JWT_EXPIRES_IN) => {
-  return jwt.sign(payload, JWT_SECRET, { expiresIn });
+  return jwt.sign({ ...payload, tokenUse: 'access' }, jwtSecret(), { expiresIn });
 };
 
 /**
@@ -21,7 +24,7 @@ const generateToken = (payload, expiresIn = JWT_EXPIRES_IN) => {
  * @returns {string} Refresh token
  */
 const generateRefreshToken = (payload) => {
-  return jwt.sign(payload, JWT_SECRET, { expiresIn: JWT_REFRESH_EXPIRES_IN });
+  return jwt.sign({ ...payload, tokenUse: 'refresh' }, jwtSecret(), { expiresIn: JWT_REFRESH_EXPIRES_IN });
 };
 
 /**
@@ -29,8 +32,10 @@ const generateRefreshToken = (payload) => {
  * @param {string} token - JWT token to verify
  * @returns {Object} Decoded token payload
  */
-const verifyToken = (token) => {
-  return jwt.verify(token, JWT_SECRET);
+const verifyToken = (token, purpose = 'access') => {
+  const decoded = jwt.verify(token, jwtSecret(), { algorithms: ['HS256'] });
+  if (decoded.tokenUse !== purpose) throw new jwt.JsonWebTokenError('Incorrect token type');
+  return decoded;
 };
 
 /**
@@ -65,7 +70,7 @@ const authenticate = async (req, res, next) => {
     // Find user by ID from token
     const user = await User.findByPk(decoded.id, {
       attributes: { exclude: ['password'] },
-      include: [{ association: 'role', required: false }]
+      include: [{ association: 'role', required: true, where: { isActive: true } }]
     });
 
     if (!user) {
@@ -162,7 +167,7 @@ const authorize = (...roles) => {
     // Get role name from association or role_id
     const userRole = req.user.role?.name || req.user.role_id;
 
-    if (!userRole || !roles.includes(userRole)) {
+    if (!userRole || !roles.some(role => role.toLowerCase() === userRole.toLowerCase())) {
       return res.status(403).json({
         success: false,
         message: 'Insufficient permissions',

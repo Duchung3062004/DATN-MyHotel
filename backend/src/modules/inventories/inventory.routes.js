@@ -1,11 +1,11 @@
 import express from 'express';
 import inventoryController from './inventory.controller.js';
 import inventoryValidation from './inventory.validation.js';
-import { authenticate } from '../../middlewares/auth.middleware.js';
+import { authenticate, adminOnly } from '../../middlewares/auth.middleware.js';
 
 const router = express.Router();
 
-router.use(authenticate);
+router.use(authenticate, adminOnly);
 
 router.post('/', inventoryValidation.createInventory, inventoryController.createInventory);
 router.get('/', inventoryValidation.getAllInventories, inventoryController.getAllInventories);

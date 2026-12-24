@@ -66,7 +66,7 @@ const BookingRoomPickerModal = ({ visible, onClose, defaultHotelId, onBookNow, l
         limit: pageSize
     }), [appliedFilters, page, pageSize])
 
-    const { data, isLoading, isFetching } = useGetRoomsForBooking(queryFilters, {
+    const { data, isLoading, isFetching, error } = useGetRoomsForBooking(queryFilters, {
         enabled: visible && !!appliedFilters.hotelId
     })
 
@@ -295,9 +295,14 @@ const BookingRoomPickerModal = ({ visible, onClose, defaultHotelId, onBookNow, l
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
-                    <HotelSelect
+                    <HotelSelect operational
                         value={tempFilters.hotelId}
-                        onChange={(value) => updateFilter('hotelId', value)}
+                        onChange={(hotelId) => {
+                            const next = { ...tempFilters, hotelId }
+                            setTempFilters(next)
+                            setAppliedFilters(next)
+                            setPage(1)
+                        }}
                         placeholder={t('admin.bookings.roomPicker.filters.hotelPlaceholder')}
                         disabled={loadingDefaultHotel}
                     />
@@ -366,7 +371,11 @@ const BookingRoomPickerModal = ({ visible, onClose, defaultHotelId, onBookNow, l
                     }
                 }}
                 locale={{
-                    emptyText: t('admin.bookings.roomPicker.empty')
+                    emptyText: error
+                        ? error.response?.data?.message || t('common.messages.loadError', 'Không tải được phòng')
+                        : !appliedFilters.hotelId
+                            ? t('admin.bookings.roomPicker.filters.hotelPlaceholder')
+                            : t('admin.bookings.roomPicker.empty')
                 }}
             />
             <div className="mt-2 text-right text-xs text-gray-500 dark:text-gray-400">

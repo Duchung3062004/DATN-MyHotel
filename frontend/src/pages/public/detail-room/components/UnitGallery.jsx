@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { Carousel, Typography, Button } from 'antd'
 import { LeftOutlined, RightOutlined } from '@ant-design/icons'
 import { useRef } from 'react'
+import { BUILDING } from '@constants'
 
 const { Title } = Typography
 
@@ -20,6 +21,8 @@ const UnitGallery = ({ unit }) => {
 
     const sortedImages = [...(unit?.images || [])].sort((a, b) => a.displayOrder - b.displayOrder)
 
+    if (!sortedImages.length) sortedImages.push({ imageURL: BUILDING.ROOMDEFAULT })
+
     return (
         <div className="relative">
             <Carousel
@@ -37,7 +40,7 @@ const UnitGallery = ({ unit }) => {
                                 src={media.imageURL}
                                 alt={`${unit.number} - Image ${index + 1}`}
                                 className="absolute inset-0 w-full h-full object-cover"
-                                onError={(e) => { e.currentTarget.src = '/logo.png' }}
+                                onError={(e) => { if (e.currentTarget.getAttribute('src') !== BUILDING.ROOMDEFAULT) e.currentTarget.src = BUILDING.ROOMDEFAULT }}
                             />
                         </div>
                         <div className="absolute bottom-4 left-4 bg-black/50 backdrop-blur-sm rounded-lg px-3 py-1">

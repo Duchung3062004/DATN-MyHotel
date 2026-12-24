@@ -37,7 +37,7 @@ class UserService {
    * @param {Object} filters - Filter options
    * @returns {Promise<Object>} - Users data with pagination
    */
-  async getAllUsers(filters = {}) {
+  async getAllUsers(filters = {}, customersOnly = false) {
     const { page = 1, limit = 10, role_id, search, includeDeleted = false } = filters;
     const offset = (page - 1) * limit;
 
@@ -54,12 +54,14 @@ class UserService {
 
     const { count, rows: users } = await User.findAndCountAll({
       where: whereClause,
-      include: [{ model: Role, as: 'role', required: false }],
-      attributes: { exclude: ['password'] },
+      include: [customersOnly
+        ? { model: Role, as: 'role', attributes: [], required: true, where: { name: 'Customer' } }
+        : { model: Role, as: 'role', required: false }],
+      attributes: customersOnly ? ['id', 'fullName', 'email', 'phone'] : { exclude: ['password'] },
       limit: parseInt(limit),
       offset: parseInt(offset),
       order: [['updatedAt', 'DESC']],
-      paranoid: !includeDeleted
+      paranoid: customersOnly || ![true, 'true'].includes(includeDeleted)
     });
 
     return {

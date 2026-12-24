@@ -25,7 +25,6 @@ const Search = () => {
   }
   const { data, isLoading } = useHotelsQuery(params)
   const hotels = data?.data?.items ?? []
-  const total = data?.data?.total ?? 0
 
   return (
     <>

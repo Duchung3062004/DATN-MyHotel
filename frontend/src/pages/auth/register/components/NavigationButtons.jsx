@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion as Motion } from 'framer-motion'
 import { Button } from 'antd'
 import { BiArrowToLeft } from 'react-icons/bi'
 import { BsArrowRight } from 'react-icons/bs'
@@ -15,7 +15,7 @@ export default function NavigationButtons({
     return (
         <div className="flex items-center justify-between pt-4">
             {currentStep > 1 ? (
-                <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+                <Motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
                     <Button
                         htmlType="button"
                         variant="outline"
@@ -25,13 +25,13 @@ export default function NavigationButtons({
                         <BiArrowToLeft className="h-4 w-4 mr-2" />
                         {t('auth.register.back')}
                     </Button>
-                </motion.div>
+                </Motion.div>
             ) : (
                 <div />
             )}
 
             {currentStep < 3 ? (
-                <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+                <Motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
                     <Button
                         htmlType="button"
                         onClick={nextStep}
@@ -40,9 +40,9 @@ export default function NavigationButtons({
                         {t('auth.register.next')}
                         <BsArrowRight className="h-4 w-4 ml-2" />
                     </Button>
-                </motion.div>
+                </Motion.div>
             ) : (
-                <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+                <Motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
                     <Button
                         htmlType="submit"
                         className="h-12 px-6 bg-gradient-to-r from-green-600 to-blue-600 hover:from-green-700 hover:to-blue-700 text-white font-medium rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
@@ -50,14 +50,14 @@ export default function NavigationButtons({
                     >
                         <AnimatePresence mode="wait">
                             {isPending ? (
-                                <motion.div
+                                <Motion.div
                                     key="loading"
                                     initial={{ opacity: 0 }}
                                     animate={{ opacity: 1 }}
                                     exit={{ opacity: 0 }}
                                     className="flex items-center space-x-2"
                                 >
-                                    <motion.div
+                                    <Motion.div
                                         className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full"
                                         animate={{ rotate: 360 }}
                                         transition={{
@@ -67,9 +67,9 @@ export default function NavigationButtons({
                                         }}
                                     />
                                     <span>{t('auth.register.submitting')}</span>
-                                </motion.div>
+                                </Motion.div>
                             ) : (
-                                <motion.div
+                                <Motion.div
                                     key="register"
                                     initial={{ opacity: 0 }}
                                     animate={{ opacity: 1 }}
@@ -78,11 +78,11 @@ export default function NavigationButtons({
                                 >
                                     <span>{t('auth.register.submit')}</span>
                                     <BsArrowRight className="h-4 w-4" />
-                                </motion.div>
+                                </Motion.div>
                             )}
                         </AnimatePresence>
                     </Button>
-                </motion.div>
+                </Motion.div>
             )}
         </div>
     )

@@ -1,10 +1,10 @@
 import { Card, Rate, Tag } from 'antd'
 import { FiMapPin } from 'react-icons/fi'
-import { motion } from 'framer-motion'
+import { motion as Motion } from 'framer-motion'
 
 const HotelCard = ({ hotel, onClick }) => {
   return (
-    <motion.div whileHover={{ y: -4 }}>
+    <Motion.div whileHover={{ y: -4 }}>
       <Card
         hoverable
         className="rounded-xl! overflow-hidden!"
@@ -38,7 +38,7 @@ const HotelCard = ({ hotel, onClick }) => {
           }
         />
       </Card>
-    </motion.div>
+    </Motion.div>
   )
 }
 

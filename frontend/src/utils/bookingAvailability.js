@@ -58,7 +58,8 @@ export function isBookingConflictError(error) {
 export function invalidateBookingAvailability(queryClient) {
     const keys = [
         ['unit-detail'], ['rooms'], ['available-rooms'], ['admin', 'rooms-booking'],
-        ['bookings'], ['booking'], ['my-bookings'], ['admin', 'bookings'], ['admin', 'booking']
+        ['bookings'], ['booking'], ['my-bookings'], ['admin', 'bookings'], ['admin', 'booking'],
+        ['detail-booking'], ['admin', 'dashboard']
     ]
     return Promise.all(keys.map(queryKey => queryClient.invalidateQueries({ queryKey })))
 }

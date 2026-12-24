@@ -10,7 +10,7 @@ import { NotFoundError } from '../../utils/errors.js';
  * Must be called inside an existing transaction (t).
  *
  * Formula:
- *   extraAmount   = SUM(booking_charges.amount) for this bookingId
+ *   extraAmount   = manual extras plus all current service charges
  *   discountAmount = unchanged (from voucher, set at booking creation)
  *   roomSubtotal  = pricePerNight * rentalDays
  *   totalPrice    = roomSubtotal + extraAmount - discountAmount
@@ -21,7 +21,7 @@ import { NotFoundError } from '../../utils/errors.js';
  * @param {import('sequelize').Transaction} t
  * @returns {Promise<import('./booking.model.js').default>}
  */
-export async function recalculateBookingAmount(bookingId, t) {
+export async function recalculateBookingAmount(bookingId, t, chargeDelta = 0) {
   const booking = await Booking.findByPk(bookingId, { transaction: t, paranoid: true });
   if (!booking) {
     throw new NotFoundError('Booking not found');
@@ -32,7 +32,8 @@ export async function recalculateBookingAmount(bookingId, t) {
     transaction: t,
     paranoid: true
   });
-  const extraAmount = parseFloat(extraAmountRaw || 0);
+  // The stored total also contains manual fees entered at reception.
+  const extraAmount = Math.max(Number(extraAmountRaw || 0), Number(booking.extraAmount || 0) + chargeDelta);
 
   const rows = await sequelize.query(
     'SELECT DATEDIFF(`checkoutDate`, `checkinDate`) AS rentalDays, `pricePerNight`, `discountAmount` FROM `bookings` WHERE `id` = :bookingId AND `deletedAt` IS NULL LIMIT 1',
@@ -49,7 +50,7 @@ export async function recalculateBookingAmount(bookingId, t) {
   const discountAmount = parseFloat(row.discountAmount || 0);
 
   const roomSubtotal = pricePerNight * rentalDays;
-  const totalPrice = roomSubtotal + extraAmount - discountAmount;
+  const totalPrice = Math.max(0, roomSubtotal + extraAmount - discountAmount);
 
   await booking.update(
     {

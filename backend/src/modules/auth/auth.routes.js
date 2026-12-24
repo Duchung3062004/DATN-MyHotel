@@ -9,7 +9,8 @@ const router = express.Router();
 // Public routes (no authentication required)
 router.post('/register', authValidation.register, authController.register);
 router.post('/login', authValidation.login, authController.login);
-router.post('/google-login', authController.googleLogin);
+router.post('/refresh-token', authController.refresh);
+router.post('/forgot-password', authController.forgotPassword);
 router.post('/reset-password', authValidation.resetPassword, authController.resetPassword);
 
 // Protected routes (authentication required)
@@ -26,7 +27,7 @@ router.get('/google', passport.authenticate('google', { scope: ['profile', 'emai
  * @route GET /api/auth/google/callback
  */
 router.get('/google/callback',
-  passport.authenticate('google', { failureRedirect: `${process.env.CLIENT_URL}/auth/error` }),
+  passport.authenticate('google', { failureRedirect: `${process.env.CLIENT_URL}/auth/login` }),
   authController.googleCallback
 );
 

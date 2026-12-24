@@ -897,6 +897,8 @@
         "recordPayment": "Record payment",
         "recordPaymentTitle": "Record booking payment",
         "confirmRecordPayment": "Confirm",
+        "payVNPay": "Pay with VNPay",
+        "vnPayHint": "You will be redirected to VNPay. The balance will update after VNPay confirms the payment.",
         "remainingAmount": "Remaining amount",
         "paymentAmountInvalid": "Please enter a valid amount",
         "paymentAmountExceeded": "Amount cannot exceed remaining balance",
@@ -940,6 +942,7 @@
         "hotelIdRequired": "Please select a hotel"
       },
       "roomPicker": {
+        "noAssignment": "No hotel assigned",
         "title": "Select Room For New Booking",
         "empty": "No available rooms found",
         "bookNow": "Book Now",

@@ -3,7 +3,7 @@ import roomTypeService from './room-type.service.js';
 class RoomTypeController {
   async getAllRoomTypes(req, res) {
     try {
-      const result = await roomTypeService.getAllRoomTypes(req.query);
+      const result = await roomTypeService.getAllRoomTypes(req.catalogFilters);
       res.status(200).json({
         success: true,
         message: 'Room types retrieved successfully',

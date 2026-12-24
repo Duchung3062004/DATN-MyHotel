@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { motion as Motion } from 'framer-motion'
 import { Input } from 'antd'
 import { BiLock } from 'react-icons/bi'
 import { FiEye, FiEyeOff } from 'react-icons/fi'
@@ -15,7 +15,7 @@ export default function Step2Security({
     const { t } = useTranslation()
 
     return (
-        <motion.div
+        <Motion.div
             key="step2"
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
@@ -38,7 +38,7 @@ export default function Step2Security({
                         onChange={(e) => handleInputChange('password', e.target.value)}
                         required
                     />
-                    <motion.button
+                    <Motion.button
                         type="button"
                         className="absolute right-3 top-3 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors duration-200"
                         onClick={() => setShowPassword(!showPassword)}
@@ -50,7 +50,7 @@ export default function Step2Security({
                         ) : (
                             <FiEye className="h-4 w-4" />
                         )}
-                    </motion.button>
+                    </Motion.button>
                 </div>
             </div>
 
@@ -71,7 +71,7 @@ export default function Step2Security({
                         }
                         required
                     />
-                    <motion.button
+                    <Motion.button
                         type="button"
                         className="absolute right-3 top-3 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors duration-200"
                         onClick={() => setShowConfirmPassword(!showConfirmPassword)}
@@ -83,9 +83,9 @@ export default function Step2Security({
                         ) : (
                             <FiEye className="h-4 w-4" />
                         )}
-                    </motion.button>
+                    </Motion.button>
                 </div>
             </div>
-        </motion.div>
+        </Motion.div>
     )
 }

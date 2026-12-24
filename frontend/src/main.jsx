@@ -18,7 +18,7 @@ const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
       staleTime: 5 * 60 * 1000, // Data remains fresh for 5 minutes
-      cacheTime: 30 * 60 * 1000, // Cache persists for 30 minutes
+      gcTime: 30 * 60 * 1000,
       refetchOnWindowFocus: false, // Prevent refetch on window focus
       retry: (failureCount, error) => {
         // Don't retry on 403 or 404 errors
@@ -72,6 +72,15 @@ const queryClient = new QueryClient({
   }
 });
 
+// Clear private query results when the signed-in account changes.
+let accountId = store.getState().auth.user?.id
+store.subscribe(() => {
+  const nextId = store.getState().auth.user?.id
+  if (nextId !== accountId) {
+    accountId = nextId
+    queryClient.clear()
+  }
+})
 injectStore(store)
 
 class ErrorBoundary extends React.Component {

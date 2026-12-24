@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react'
-import { Modal, InputNumber, Button, Select, Input, DatePicker, message } from 'antd'
+import { Modal, InputNumber, Button, Alert, Input, DatePicker, message } from 'antd'
 import { useTranslation } from 'react-i18next'
 import dayjs from 'dayjs'
 import PaymentOptionTags from './PaymentOptionTags'
@@ -11,13 +11,6 @@ const paymentMethodOptions = [
     { value: 'CASH', label: 'Tiền mặt', color: 'emerald' },
     { value: 'BANK_TRANSFER', label: 'Chuyển khoản', color: 'blue' },
     { value: 'VNPAY', label: 'VNPAY', color: 'purple' }
-]
-
-const paymentStatusOptions = [
-    { value: 'PENDING', label: 'Đang chờ' },
-    { value: 'SUCCESS', label: 'Thành công' },
-    { value: 'FAILED', label: 'Thất bại' },
-    { value: 'REFUNDED', label: 'Đã hoàn tiền' }
 ]
 
 const paymentTypeOptions = [
@@ -36,7 +29,6 @@ const RecordPaymentModal = ({ open, booking, loading, onCancel, onSubmit, getRem
     const { t } = useTranslation()
     const [paymentAmount, setPaymentAmount] = React.useState(0)
     const [paymentMethod, setPaymentMethod] = React.useState('CASH')
-    const [paymentStatus, setPaymentStatus] = React.useState('SUCCESS')
     const [paymentType, setPaymentType] = React.useState('CHARGE')
     const [gatewayTransactionId, setGatewayTransactionId] = React.useState('')
     const [transactionRef, setTransactionRef] = React.useState('')
@@ -45,20 +37,20 @@ const RecordPaymentModal = ({ open, booking, loading, onCancel, onSubmit, getRem
     const resetState = React.useCallback(() => {
         setPaymentAmount(0)
         setPaymentMethod('CASH')
-        setPaymentStatus('SUCCESS')
         setPaymentType('CHARGE')
         setGatewayTransactionId('')
         setTransactionRef('')
         setPaidAt(dayjs())
     }, [])
 
+    const initialAmount = getRemainingAmount(booking || {})
     useEffect(() => {
         if (!open) {
             resetState()
             return
         }
-        setPaymentAmount(getRemainingAmount(booking || {}))
-    }, [open, booking, getRemainingAmount, resetState])
+        setPaymentAmount(initialAmount)
+    }, [open, booking?.id, initialAmount, resetState])
 
     const paymentSummary = booking?.paymentSummary || {}
     const paidAmount = Number(paymentSummary.totalPaid || 0)
@@ -69,6 +61,7 @@ const RecordPaymentModal = ({ open, booking, loading, onCancel, onSubmit, getRem
         : (Array.isArray(booking?.payments) ? booking.payments : [])
     const paymentStatusConfig = paymentSummaryStatusConfig[paymentSummaryStatus] || paymentSummaryStatusConfig.UNPAID
     const isRefundType = paymentType === 'REFUND'
+    const isVNPay = paymentMethod === 'VNPAY'
     const maxPaymentAmount = isRefundType
         ? Math.max(paidAmount, 0)
         : Math.max(getRemainingAmount(booking || {}), 0)
@@ -82,7 +75,6 @@ const RecordPaymentModal = ({ open, booking, loading, onCancel, onSubmit, getRem
 
     const handleSubmit = async () => {
         if (!booking) return
-        const isOnlineMethod = paymentMethod === 'BANK_TRANSFER' || paymentMethod === 'VNPAY'
 
         if (!Number(paymentAmount) || Number(paymentAmount) <= 0) {
             message.warning(t('admin.bookings.actions.paymentAmountInvalid', 'Vui lòng nhập số tiền hợp lệ'))
@@ -98,12 +90,7 @@ const RecordPaymentModal = ({ open, booking, loading, onCancel, onSubmit, getRem
             return
         }
 
-        if (paymentMethod === 'VNPAY' && !transactionRef.trim()) {
-            message.warning(t('admin.bookings.actions.transactionRefRequired', 'Vui lòng nhập transaction ref cho VNPAY'))
-            return
-        }
-
-        if (isOnlineMethod && !gatewayTransactionId.trim()) {
+        if (paymentMethod === 'BANK_TRANSFER' && !gatewayTransactionId.trim()) {
             message.warning(t('admin.bookings.actions.gatewayTransactionIdRequired', 'Vui lòng nhập mã giao dịch cổng thanh toán'))
             return
         }
@@ -111,10 +98,9 @@ const RecordPaymentModal = ({ open, booking, loading, onCancel, onSubmit, getRem
         await onSubmit({
             amount: Number(paymentAmount),
             method: paymentMethod,
-            status: paymentStatus,
             type: paymentType,
-            gatewayTransactionId: gatewayTransactionId?.trim() || null,
-            transactionRef: transactionRef?.trim() || null,
+            gatewayTransactionId: paymentMethod === 'BANK_TRANSFER' ? gatewayTransactionId.trim() : null,
+            transactionRef: paymentMethod === 'BANK_TRANSFER' ? transactionRef.trim() || null : null,
             paidAt: paidAt ? paidAt.toISOString() : null
         })
     }
@@ -126,7 +112,7 @@ const RecordPaymentModal = ({ open, booking, loading, onCancel, onSubmit, getRem
             onCancel={onCancel}
             onOk={handleSubmit}
             confirmLoading={loading}
-            okText={t('admin.bookings.actions.confirmRecordPayment', 'Xác nhận')}
+            okText={isVNPay ? t('admin.bookings.actions.payVNPay', 'Thanh toán VNPay') : t('admin.bookings.actions.confirmRecordPayment', 'Xác nhận')}
             cancelText={t('admin.bookings.detail.close')}
             width={720}
             okButtonProps={{ disabled: paymentAmount <= 0 || maxPaymentAmount <= 0 }}
@@ -189,22 +175,9 @@ const RecordPaymentModal = ({ open, booking, loading, onCancel, onSubmit, getRem
                         <PaymentOptionTags
                             value={paymentMethod}
                             onChange={setPaymentMethod}
-                            options={paymentMethodOptions.map((opt) => ({
+                            options={paymentMethodOptions.filter(opt => !isRefundType || opt.value !== 'VNPAY').map((opt) => ({
                                 ...opt,
                                 label: t(`admin.bookings.actions.paymentMethod${opt.value}`, opt.label)
-                            }))}
-                        />
-                    </div>
-                    <div>
-                        <div className="mb-1 text-sm font-medium text-gray-700 dark:text-gray-200">
-                            {t('admin.bookings.actions.paymentStatus', 'Trạng thái giao dịch')}
-                        </div>
-                        <Select
-                            value={paymentStatus}
-                            onChange={setPaymentStatus}
-                            options={paymentStatusOptions.map((opt) => ({
-                                ...opt,
-                                label: t(`admin.bookings.actions.paymentStatus${opt.value}`, opt.label)
                             }))}
                         />
                     </div>
@@ -214,14 +187,21 @@ const RecordPaymentModal = ({ open, booking, loading, onCancel, onSubmit, getRem
                         </div>
                         <PaymentOptionTags
                             value={paymentType}
-                            onChange={setPaymentType}
+                            onChange={value => {
+                                if (value === 'REFUND' && isVNPay) setPaymentMethod('CASH')
+                                setPaymentType(value)
+                                setPaymentAmount(value === 'REFUND' ? paidAmount : remainingAmount)
+                            }}
                             options={paymentTypeOptions.map((opt) => ({
                                 ...opt,
                                 label: t(`admin.bookings.actions.paymentType${opt.value}`, opt.label)
                             }))}
                         />
                     </div>
-                    <div>
+                    {isVNPay ? (
+                        <Alert className="md:col-span-2" type="info" showIcon
+                            message={t('admin.bookings.actions.vnPayHint', 'Bạn sẽ được chuyển đến VNPay. Công nợ chỉ thay đổi khi VNPay xác nhận thanh toán thành công.')} />
+                    ) : <div>
                         <div className="mb-1 text-sm font-medium text-gray-700 dark:text-gray-200">
                             {t('admin.bookings.actions.paidAt', 'Thời điểm thanh toán')}
                         </div>
@@ -232,10 +212,10 @@ const RecordPaymentModal = ({ open, booking, loading, onCancel, onSubmit, getRem
                             onChange={(value) => setPaidAt(value)}
                             placeholder={t('admin.bookings.actions.paidAtPlaceholder', 'Thời điểm thanh toán')}
                         />
-                    </div>
+                    </div>}
                 </div>
 
-                {(paymentMethod === 'BANK_TRANSFER' || paymentMethod === 'VNPAY') && (
+                {paymentMethod === 'BANK_TRANSFER' && (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                         <div>
                             <div className="mb-1 text-sm font-medium text-gray-700 dark:text-gray-200">

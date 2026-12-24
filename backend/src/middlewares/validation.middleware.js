@@ -16,7 +16,7 @@ const validate = (validations) => {
       const formattedErrors = errors.array().map(error => ({
         field: error.path || error.param,
         message: error.msg,
-        value: error.value
+        ...(/password|token/i.test(error.path || error.param) ? {} : { value: error.value })
       }));
 
       return res.status(400).json({

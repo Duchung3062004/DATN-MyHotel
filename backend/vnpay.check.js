@@ -42,7 +42,7 @@ function fixture(t, status = 'PENDING') {
     async commit() { this.commits++; }, async rollback() { this.rollbacks++; } };
   const payment = { bookingId, amount: '100000.00', status, updates: 0,
     async update(values) { Object.assign(this, values); this.updates++; } };
-  const booking = { id: bookingId, updates: 0,
+  const booking = { id: bookingId, status: 'PENDING', totalPrice: '200000.00', updates: 0,
     async update(values) { Object.assign(this, values); this.updates++; }, async reload() {} };
   t.mock.method(sequelize, 'transaction', async () => transaction);
   t.mock.method(Payment, 'findOne', async options => {
@@ -100,6 +100,7 @@ test('deposit success recalculates balance once; duplicate callback is idempoten
   assert.equal((await paymentService.settleVnpayPayment('testtransaction', data)).alreadyConfirmed, false);
   assert.equal(payment.status, 'SUCCESS');
   assert.equal(booking.paymentStatus, 'PARTIALLY_PAID');
+  assert.equal(booking.status, 'CONFIRMED');
   assert.ok(payment.paidAt instanceof Date);
   assert.equal((await paymentService.settleVnpayPayment('testtransaction', data)).alreadyConfirmed, true);
   assert.equal(payment.updates, 1);

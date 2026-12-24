@@ -130,7 +130,7 @@ const AdminBookings = () => {
             onError: (error) => {
                 toast.error(isBookingConflictError(error)
                     ? t('unit.booking.dateConflict')
-                    : t(values.id ? 'admin.bookings.messages.updateError' : 'admin.bookings.messages.createError'))
+                    : error?.response?.data?.message || t(values.id ? 'admin.bookings.messages.updateError' : 'admin.bookings.messages.createError'))
             }
         })
     }, [createMutation, updateMutation, handleDrawerClose, t])
@@ -167,11 +167,15 @@ const AdminBookings = () => {
 
     const handleRecordPayment = useCallback(async (booking, paymentPayload) => {
         try {
-            await recordPaymentMutation.mutateAsync({ id: booking.id, ...paymentPayload })
+            const result = await recordPaymentMutation.mutateAsync({ id: booking.id, ...paymentPayload })
+            if (result.paymentUrl) {
+                window.location.assign(result.paymentUrl)
+                return
+            }
             toast.success(t('admin.bookings.messages.recordPaymentSuccess', 'Ghi nhận thanh toán thành công'))
         } catch (error) {
             toast.error(error?.response?.data?.message || t('admin.bookings.messages.recordPaymentError', 'Không thể ghi nhận thanh toán'))
-            throw error
+            return false
         }
     }, [recordPaymentMutation, t])
 
@@ -327,7 +331,7 @@ const AdminBookings = () => {
             <BookingRoomPickerModal
                 visible={isRoomPickerVisible}
                 onClose={handleRoomPickerClose}
-                defaultHotelId={defaultHotelId}
+                defaultHotelId={hotelFilter || defaultHotelId}
                 loadingDefaultHotel={isLoadingCurrentUserDetail}
                 onBookNow={handleBookNow}
             />

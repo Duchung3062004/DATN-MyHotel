@@ -3,8 +3,18 @@ import voucherService from './voucher.service.js';
 class VoucherController {
   async getAllVouchers(req, res) {
     try {
-      const filters = req.query;
+      const filters = { ...req.query };
+      const admin = req.user.role?.name?.toLowerCase() === 'admin';
+      if (!admin) {
+        filters.isActive = true;
+        filters.includeDeleted = false;
+      }
       const result = await voucherService.getAllVouchers(filters);
+      if (!admin) result.items = result.items.map(item => {
+        const data = item.toJSON();
+        delete data.usages;
+        return data;
+      });
 
       res.status(200).json({
         success: true,
@@ -26,7 +36,7 @@ class VoucherController {
     try {
       const { userId, hotelId } = req.query;
       const vouchers = await voucherService.getSelectableVouchers({
-        userId,
+        userId: req.user.role?.name?.toLowerCase() === 'customer' ? req.user.id : userId,
         hotelId
       });
 

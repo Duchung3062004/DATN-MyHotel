@@ -70,10 +70,11 @@ const BookingFormDrawer = ({
 
     useEffect(() => {
         if (visible) {
+            prevHotelIdRef.current = booking?.room?.hotel?.id ?? prefilledHotelId
             if (booking) {
                 setIsNewCustomer(false)
-                setSelectedRoom(null)
-                setSelectedVoucher(null)
+                setSelectedRoom(booking.room)
+                setSelectedVoucher(booking.voucher)
                 form.setFieldsValue({
                     hotelId: booking.room?.hotel?.id,
                     roomId: booking.roomId,
@@ -122,15 +123,17 @@ const BookingFormDrawer = ({
         let voucherLabel = ''
         if (selectedVoucher && subtotal > 0) {
             const minOrder = parseFloat(selectedVoucher.minOrderAmount) || 0
-            if (subtotal >= minOrder) {
+            const base = selectedVoucher.appliesTo === 'ROOM' ? roomTotal
+                : selectedVoucher.appliesTo === 'EXTRA' ? extra : subtotal
+            if (base > 0 && base >= minOrder) {
                 if (selectedVoucher.discountType === 'PERCENT') {
                     const pct = parseFloat(selectedVoucher.discountValue) || 0
-                    discount = subtotal * (pct / 100)
+                    discount = base * (pct / 100)
                     const maxDisc = parseFloat(selectedVoucher.maxDiscount) || Infinity
-                    discount = Math.min(discount, maxDisc)
+                    discount = Math.min(base, Math.round(Math.min(discount, maxDisc)))
                     voucherLabel = `${selectedVoucher.code} (-${pct}%)`
                 } else if (selectedVoucher.discountType === 'FIXED') {
-                    discount = parseFloat(selectedVoucher.discountValue) || 0
+                    discount = Math.min(base, Math.round(Number(selectedVoucher.discountValue) || 0))
                     voucherLabel = `${selectedVoucher.code} (-${formatPrice(discount)})`
                 }
             } else {
@@ -162,7 +165,7 @@ const BookingFormDrawer = ({
                 fullName: values.customerName,
                 phone: values.customerPhone,
                 email: values.customerEmail || null,
-                password: values.customerPhone,
+                password: crypto.randomUUID(),
                 role_id: '770e8400-e29b-41d4-a716-446655440003'
             }
             try {
@@ -212,7 +215,7 @@ const BookingFormDrawer = ({
             width={560}
             open={visible}
             onClose={onClose}
-            destroyOnHide
+            destroyOnHidden
             footer={
                 <div className="flex justify-end gap-3 p-2">
                     <Button icon={<CloseOutlined />} onClick={onClose}>
@@ -253,7 +256,7 @@ const BookingFormDrawer = ({
                         }
                         rules={[{ required: true, message: t('admin.bookings.form.hotelIdRequired') }]}
                     >
-                        <HotelSelect
+                        <HotelSelect operational
                             placeholder={t('admin.bookings.form.hotelIdPlaceholder')}
                         />
                     </Form.Item>
@@ -329,7 +332,7 @@ const BookingFormDrawer = ({
                                     {t('admin.bookings.form.customerName', 'Họ tên')}
                                 </span>
                             }
-                            rules={[{ required: true, message: t('admin.bookings.form.customerNameRequired', 'Vui lòng nhập họ tên') }]}
+                            rules={[{ required: true, whitespace: true, max: 50, message: t('admin.bookings.form.customerNameRequired', 'Vui lòng nhập họ tên') }]}
                         >
                             <Input
                                 placeholder={t('admin.bookings.form.customerNamePlaceholder', 'Nhập họ tên khách hàng')}
@@ -344,7 +347,7 @@ const BookingFormDrawer = ({
                                     {t('admin.bookings.form.customerPhone', 'Số điện thoại')}
                                 </span>
                             }
-                            rules={[{ required: true, message: t('admin.bookings.form.customerPhoneRequired', 'Vui lòng nhập số điện thoại') }]}
+                            rules={[{ required: true, whitespace: true, max: 20, message: t('admin.bookings.form.customerPhoneRequired', 'Vui lòng nhập số điện thoại') }]}
                         >
                             <Input
                                 placeholder={t('admin.bookings.form.customerPhonePlaceholder', 'Nhập số điện thoại')}
@@ -360,10 +363,10 @@ const BookingFormDrawer = ({
                                     {t('admin.bookings.form.customerEmail', 'Email')}
                                 </span>
                             }
-                            rules={[{ type: 'email', message: t('admin.bookings.form.customerEmailInvalid', 'Email không hợp lệ') }]}
+                            rules={[{ required: true, type: 'email', message: t('admin.bookings.form.customerEmailInvalid', 'Email không hợp lệ') }]}
                         >
                             <Input
-                                placeholder={t('admin.bookings.form.customerEmailPlaceholder', 'Nhập email (không bắt buộc)')}
+                                placeholder={t('admin.bookings.form.customerEmail', 'Email')}
                             />
                         </Form.Item>
                     </div>

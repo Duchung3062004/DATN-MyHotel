@@ -2,7 +2,16 @@ import User from '../users/user.model.js';
 import Role from '../roles/role.model.js';
 import { generateToken, generateRefreshToken } from '../../middlewares/auth.middleware.js';
 import crypto from 'crypto';
+import jwt from 'jsonwebtoken';
+import nodemailer from 'nodemailer';
 import bcrypt from 'bcrypt';
+import { sequelize } from '../../config/sequelize.js';
+
+const resetCooldown = new Map();
+function resetKey(user) {
+  if (!process.env.JWT_SECRET) throw new Error('Missing JWT secret');
+  return process.env.JWT_SECRET + ':reset:' + user.id + ':' + (user.password || '');
+}
 
 class AuthService {
   /**
@@ -12,7 +21,9 @@ class AuthService {
    */
   async register(userData) {
     try {
-      const { email, password, fullName, phone, role_id = "770e8400-e29b-41d4-a716-446655440003" } = userData;
+      const { email, password, fullName, phone } = userData;
+      const role = await Role.findOne({ where: { name: 'Customer', isActive: true } });
+      if (!role) throw new Error('Customer role not found');
 
       // Check if user already exists
       const existingUser = await User.findOne({
@@ -28,7 +39,7 @@ class AuthService {
         email,
         fullName,
         phone,
-        role_id: role_id || null, // Default to null if not provided
+        role_id: role.id,
         password: await bcrypt.hash(password, 10)
       });
 
@@ -45,6 +56,7 @@ class AuthService {
       // Remove password from response
       const userResponse = user.toJSON();
       delete userResponse.password;
+      userResponse.role = { id: role.id, name: role.name };
 
       return {
         success: true,
@@ -73,7 +85,7 @@ class AuthService {
       const user = await User.findOne(
         {
           where: { email },
-          include: [{ model: Role, as: 'role', required: false }]
+          include: [{ model: Role, as: 'role', required: true, where: { isActive: true } }]
         }
       );
 
@@ -120,48 +132,6 @@ class AuthService {
     }
   }
 
-  async googleLogin(userId) {
-    try {
-      // Find user by id
-      const user = await User.findOne(
-        {
-          where: { id: userId },
-          include: [{ model: Role, as: 'role', required: false }]
-        }
-      );
-
-      if (!user) {
-        throw new Error('User not found');
-      }
-
-
-      // Generate JWT tokens
-      const tokenPayload = {
-        id: user.id,
-        email: user.email,
-        role_id: user.role_id
-      };
-
-      const accessToken = generateToken(tokenPayload);
-      const refreshToken = generateRefreshToken(tokenPayload);
-
-      // Remove password from response
-      const userResponse = user.toJSON();
-      delete userResponse.password;
-
-      return {
-        success: true,
-        message: 'Login successful',
-        data: {
-          user: userResponse,
-          accessToken,
-          refreshToken
-        }
-      };
-    } catch (error) {
-      throw new Error(`Login failed: ${error.message}`);
-    }
-  }
 
   /**
    * Change password for authenticated user
@@ -200,33 +170,41 @@ class AuthService {
     }
   }
 
-  /**
-   * Reset password with token
-   * @param {string} token - Reset token
-   * @param {string} newPassword - New password
-   * @returns {Object} Reset result
-   */
-  async resetPassword(email, newPassword) {
+  async requestReset(email) {
+    if (typeof email !== 'string' || !email.trim() || email.length > 100) return;
+    const user = await User.findOne({ where: { email: email.trim() } });
+    if (!user || resetCooldown.has(user.id)) return;
+    const { EMAIL_HOST, EMAIL_PORT, EMAIL_USER, EMAIL_PASS, CLIENT_URL } = process.env;
+    if (!EMAIL_HOST || !EMAIL_PORT || !EMAIL_USER || !EMAIL_PASS || !CLIENT_URL) throw new Error('Missing mail configuration');
+    const token = jwt.sign({ sub: user.id }, resetKey(user), { expiresIn: '15m' });
+    const link = new URL('/auth/forgot-password', CLIENT_URL);
+    link.hash = new URLSearchParams({ userId: user.id, token }).toString();
+    const mail = nodemailer.createTransport({
+      host: EMAIL_HOST, port: Number(EMAIL_PORT), secure: Number(EMAIL_PORT) === 465,
+      auth: { user: EMAIL_USER, pass: EMAIL_PASS }, connectionTimeout: 8000
+    });
+    resetCooldown.set(user.id, true);
     try {
-      // Find valid reset token
-      const user = await User.findOne({ where: { email } });
-
-      if (!user) {
-        throw new Error('Invalid email');
-      }
-
-      // Update user password
-      await user.update({
-        password: await bcrypt.hash(newPassword, 10)
+      await mail.sendMail({
+        from: EMAIL_USER, to: user.email, subject: 'MyHotel – Đặt lại mật khẩu',
+        text: 'Liên kết này có hiệu lực trong 15 phút. Nếu bạn không yêu cầu đổi mật khẩu, hãy bỏ qua email này.\n' + link.href
       });
-
-      return {
-        success: true,
-        message: 'Password reset successfully'
-      };
+      setTimeout(() => resetCooldown.delete(user.id), 60000).unref();
     } catch (error) {
-      throw new Error(`Password reset failed: ${error.message}`);
+      resetCooldown.delete(user.id);
+      throw error;
     }
+  }
+
+  async resetPassword(userId, token, newPassword) {
+    return sequelize.transaction(async transaction => {
+      const user = await User.findByPk(userId, { transaction, lock: transaction.LOCK.UPDATE });
+      if (!user) throw new Error('Invalid reset link');
+      const claims = jwt.verify(token, resetKey(user), { algorithms: ['HS256'] });
+      if (claims.sub !== user.id) throw new Error('Invalid reset link');
+      await user.update({ password: await bcrypt.hash(newPassword, 10) }, { transaction });
+      return { success: true };
+    });
   }
 
   /**
@@ -236,7 +214,7 @@ class AuthService {
   async getUserById(userId) {
     const user = await User.findByPk(userId, {
       attributes: { exclude: ['password'] },
-      include: [{ model: Role, as: 'role', required: false }]
+      include: [{ model: Role, as: 'role', required: true, where: { isActive: true } }]
     });
     return user;
   }
@@ -247,6 +225,7 @@ class AuthService {
    */
   async loginWithGoogle(user) {
     try {
+      if (!user.role?.isActive) throw new Error('Inactive role');
       const tokenPayload = {
         id: user.id,
         email: user.email,
@@ -283,7 +262,7 @@ class AuthService {
           {
             model: Role,
             as: 'role',
-            attributes: ['id', 'name']
+            attributes: ['id', 'name', 'isActive']
           }
         ]
       });
@@ -292,7 +271,7 @@ class AuthService {
         return user;
       }
 
-      const customerRole = await Role.findOne({ where: { name: 'Customer' } });
+      const customerRole = await Role.findOne({ where: { name: 'Customer', isActive: true } });
 
       if (!customerRole) {
         throw new Error('Customer role not found in database');
@@ -313,7 +292,7 @@ class AuthService {
           {
             model: Role,
             as: 'role',
-            attributes: ['id', 'name']
+            attributes: ['id', 'name', 'isActive']
           }
         ]
       });

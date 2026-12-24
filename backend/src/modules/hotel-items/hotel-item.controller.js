@@ -3,7 +3,7 @@ import hotelItemService from './hotel-item.service.js';
 class HotelItemController {
   async getAllHotelItems(req, res) {
     try {
-      const filters = req.query;
+      const filters = req.catalogFilters;
       const result = await hotelItemService.getAllHotelItems(filters);
 
       res.status(200).json({

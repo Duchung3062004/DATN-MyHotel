@@ -43,6 +43,7 @@ class VoucherService {
     ];
 
     const { count, rows } = await Voucher.findAndCountAll({
+      distinct: true,
       where: whereClause,
       include: include,
       limit: parseInt(limit),
@@ -91,6 +92,7 @@ class VoucherService {
             {
               model: User,
               as: 'user',
+              attributes: ['id', 'fullName', 'email'],
               required: false
             }
           ]
@@ -137,7 +139,7 @@ class VoucherService {
 
       if (voucher.usageLimit) {
         const usageCount = await Booking.count({
-          where: { voucherId: voucher.id }
+          where: { voucherId: voucher.id, status: { [Op.ne]: 'CANCELLED' } }
         });
         if (usageCount >= voucher.usageLimit) {
           continue;
@@ -148,6 +150,7 @@ class VoucherService {
         const userUsageCount = await Booking.count({
           where: {
             voucherId: voucher.id,
+            status: { [Op.ne]: 'CANCELLED' },
             customerId: userId
           }
         });
@@ -235,7 +238,7 @@ class VoucherService {
       // Check usage limits (count bookings using this voucher)
       if (voucher.usageLimit) {
         const usageCount = await Booking.count({
-          where: { voucherId: voucher.id },
+          where: { voucherId: voucher.id, status: { [Op.ne]: 'CANCELLED' } },
           transaction
         });
         if (usageCount >= voucher.usageLimit) {
@@ -248,6 +251,7 @@ class VoucherService {
         const userUsageCount = await Booking.count({
           where: {
             voucherId: voucher.id,
+            status: { [Op.ne]: 'CANCELLED' },
             customerId: userId
           },
           transaction

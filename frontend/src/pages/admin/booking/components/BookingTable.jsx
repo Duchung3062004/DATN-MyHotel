@@ -48,7 +48,6 @@ const BookingTable = ({ bookings, loading, onViewDetail, onEdit, onQuickConfirm,
     const { data: hotelItems, isLoading: isLoadingHotelItems } = useGetHotelItems(
         orderBooking?.room?.hotelId || orderBooking?.room?.hotel?.id
     )
-    console.log('hotelItems', hotelItems)
     /** API hotel-items trả về `id`; giữ fallback `hotelItemId` nếu có */
     const getHotelItemRowId = (item) => item?.id ?? item?.hotelItemId
 
@@ -81,7 +80,7 @@ const BookingTable = ({ bookings, loading, onViewDetail, onEdit, onQuickConfirm,
 
     const handleSubmitPayment = async (payload) => {
         if (!paymentBooking) return
-        await onRecordPayment(paymentBooking, payload)
+        if (await onRecordPayment(paymentBooking, payload) === false) return
         setPaymentModalOpen(false)
         setPaymentBooking(null)
     }
@@ -136,9 +135,18 @@ const BookingTable = ({ bookings, loading, onViewDetail, onEdit, onQuickConfirm,
         setSelectedOrderItems({})
     }
 
+    const collectPayment = {
+        key: 'recordPayment',
+        label: t('admin.bookings.actions.recordPayment'),
+        icon: <DollarOutlined />,
+        color: 'purple',
+        onclick: handleOpenPayment
+    }
+
     const getQuickFlowConfigs = (status) => {
         if (status === 'PENDING') {
             return [
+                collectPayment,
                 {
                     key: 'pending-to-confirmed',
                     nextStatus: 'CONFIRMED',
@@ -184,24 +192,12 @@ const BookingTable = ({ bookings, loading, onViewDetail, onEdit, onQuickConfirm,
                     confirmBefore: true,
                     onclick: (record) => onQuickConfirm(record, 'CANCELLED')
                 },
-                // {
-                //     key: 'recordPayment',
-                //     label: t('admin.bookings.actions.recordPayment'),
-                //     icon: <DollarOutlined />,
-                //     color: 'purple',
-                //     onclick: (record) => handleOpenPayment(record)
-                // }
+                collectPayment
             ]
         }
         if (status === 'CHECKED_IN') {
             return [
-                {
-                    key: 'recordPayment',
-                    label: t('admin.bookings.actions.recordPayment'),
-                    icon: <DollarOutlined />,
-                    color: 'purple',
-                    onclick: (record) => handleOpenPayment(record)
-                },
+                collectPayment,
                 {
                     key: 'addOrder',
                     label: t('admin.bookings.actions.addOrder'),
@@ -246,6 +242,7 @@ const BookingTable = ({ bookings, loading, onViewDetail, onEdit, onQuickConfirm,
                 variant="solid"
                 color={flow.color}
                 size="small"
+                aria-label={flow.label}
                 icon={flow.icon}
                 onClick={
                     flow.confirmBefore || isBtnDisabled
@@ -439,6 +436,8 @@ const BookingTable = ({ bookings, loading, onViewDetail, onEdit, onQuickConfirm,
             filters: [
                 { text: t('admin.bookings.status.PENDING'), value: 'PENDING' },
                 { text: t('admin.bookings.status.CONFIRMED'), value: 'CONFIRMED' },
+                { text: t('admin.bookings.status.CHECKED_IN'), value: 'CHECKED_IN' },
+                { text: t('admin.bookings.status.CHECKED_OUT'), value: 'CHECKED_OUT' },
                 { text: t('admin.bookings.status.CANCELLED'), value: 'CANCELLED' }
             ],
             onFilter: (value, record) => record.status === value,

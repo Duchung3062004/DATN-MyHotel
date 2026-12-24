@@ -12,6 +12,8 @@ export const useGetDetailBooking = (bookingId) => {
     return useQuery({
         queryKey: ['detail-booking', bookingId],
         queryFn: fetchDetailBooking,
+        staleTime: 0,
+        refetchOnWindowFocus: true,
         enabled: !!bookingId
     })
 }

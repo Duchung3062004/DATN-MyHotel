@@ -56,8 +56,9 @@ const authValidations = {
   ],
 
   resetPassword: [
-    commonValidations.email,
-    commonValidations.password
+    body('userId').isUUID(),
+    commonValidations.token,
+    body('password').isLength({ min: 6, max: 72 })
   ],
 
   changePassword: [

@@ -23,9 +23,9 @@ export const seedPayments = async () => {
     const samplePayments = [];
     const methods = ['CASH', 'BANK_TRANSFER', 'VNPAY'];
 
-    // Create payments for bookings
-    for (let i = 0; i < Math.min(12, bookings.length * 2); i++) {
-      const booking = bookings[Math.floor(i / 2) % bookings.length];
+    // Each booking has one receipt. Split payments must never exceed the room balance.
+    for (let i = 0; i < bookings.length; i++) {
+      const booking = bookings[i];
       const totalAmount = parseFloat(booking.totalPrice || 0);
       if (totalAmount <= 0) continue;
 
@@ -33,7 +33,7 @@ export const seedPayments = async () => {
       const isFullPayment = i % 3 === 0;
       const paymentAmount = isFullPayment
         ? totalAmount
-        : totalAmount * (0.3 + Math.random() * 0.5); // 30-80% of booking total
+        : Math.floor(totalAmount / 2);
 
       samplePayments.push({
         bookingId: booking.id,
@@ -48,7 +48,14 @@ export const seedPayments = async () => {
     }
 
     if (samplePayments.length > 0) {
-      await Payment.bulkCreate(samplePayments);
+      await Payment.sequelize.transaction(async transaction => {
+        await Payment.bulkCreate(samplePayments, { transaction });
+        for (const receipt of samplePayments) {
+          const booking = bookings.find(item => item.id === receipt.bookingId);
+          const paymentStatus = receipt.amount === Number(booking.totalPrice) ? 'PAID' : 'PARTIALLY_PAID';
+          await booking.update({ paymentStatus }, { transaction });
+        }
+      });
       console.log(`✅ Successfully seeded ${samplePayments.length} payments`);
     } else {
       console.log('⚠️  No payments created');

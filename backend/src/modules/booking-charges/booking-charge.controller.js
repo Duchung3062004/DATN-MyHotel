@@ -39,6 +39,16 @@ class BookingChargeController {
     }
   }
 
+  async createBatch(req, res, next) {
+    try {
+      const { bookingId, items } = req.body;
+      const result = await bookingChargeService.createBatch(bookingId, items, req.user.id);
+      res.status(201).json({ success: true, data: result });
+    } catch (error) {
+      next(error);
+    }
+  }
+
   async createBookingCharge(req, res, next) {
     try {
       const result = await bookingChargeService.createBookingCharge(req.body);

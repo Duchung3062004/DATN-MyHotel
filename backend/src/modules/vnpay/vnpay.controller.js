@@ -1,7 +1,7 @@
 import { createVNPayURL, verifyVNPayReturn } from '../../utils/vnpay.js';
 import bookingService from '../bookings/booking.service.js';
 import paymentService from '../payments/payment.service.js';
-import { getPaymentSummary } from '../payments/payment-summary.service.js';
+import { validate as isUuid } from 'uuid';
 import { getHotelAccess } from '../../middlewares/hotel-access.js';
 
 function extractClientIp(req) {
@@ -25,15 +25,13 @@ class VNPayController {
   async createPaymentUrl(req, res) {
     const { bookingId, amount } = req.body || {};
     const normalizedAmount = Number(amount);
-    if (!bookingId || !Number.isSafeInteger(normalizedAmount) || normalizedAmount <= 0) {
+    if (!isUuid(bookingId) || !['string', 'number'].includes(typeof amount) ||
+        !Number.isSafeInteger(normalizedAmount) || normalizedAmount <= 0 || normalizedAmount > 99999999) {
       return res.status(400).json({ success: false, message: 'Thiếu hoặc sai định dạng bookingId/amount' });
     }
 
     try {
-      const summary = await getPaymentSummary(bookingId);
-      if (normalizedAmount > summary.remaining) {
-        return res.status(400).json({ success: false, message: 'Số tiền vượt quá số dư cần thanh toán của booking' });
-      }
+      const scope = await getHotelAccess(req.user);
       const { paymentUrl, txnRef } = createVNPayURL({
         amount: normalizedAmount,
         orderId: bookingId,
@@ -42,11 +40,14 @@ class VNPayController {
       });
       await paymentService.createPayment({
         bookingId, amount: normalizedAmount, method: 'VNPAY', transactionRef: txnRef
-      });
+      }, scope);
       return res.json({ success: true, paymentUrl });
     } catch (err) {
       console.error('[VNPAY_CREATE]', err.message);
-      return res.status(500).json({ success: false, message: err.message });
+      return res.status(err.status || 500).json({
+        success: false, code: err.code,
+        message: err.status ? err.message : 'Không thể tạo liên kết VNPay. Vui lòng kiểm tra cấu hình thanh toán.'
+      });
     }
   }
 

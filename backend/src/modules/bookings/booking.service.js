@@ -13,7 +13,7 @@ import HotelItem from '../hotel-items/hotel-item.model.js';
 import SupplyItem from '../supply-items/supply-item.model.js';
 import Inventory from '../inventories/inventory.model.js';
 import InventoryTransaction from '../inventory-transactions/inventory-transaction.model.js';
-import { getPaymentSummary } from '../payments/payment-summary.service.js';
+import { getPaymentSummary, summarizePayments } from '../payments/payment-summary.service.js';
 import paymentService from '../payments/payment.service.js';
 import Payment from '../payments/payment.model.js';
 import Review from '../reviews/review.model.js';
@@ -37,7 +37,8 @@ function bookingDates(checkin, checkout) {
   const checkoutDate = new Date(checkout);
   checkinDate.setMilliseconds(0);
   checkoutDate.setMilliseconds(0);
-  if (!(checkoutDate > checkinDate)) {
+  const nights = (checkoutDate - checkinDate) / 86400000;
+  if (!(nights > 0) || !Number.isInteger(nights)) {
     throw accessError(400, 'INVALID_BOOKING_DATES', 'Check-out date must be after check-in date');
   }
   return { checkinDate, checkoutDate };
@@ -143,11 +144,9 @@ class BookingService {
     if (roomId) whereClause.roomId = roomId;
     const hotelFilter = roomFilter(hotelId, scope);
     if (startDate && endDate) {
-      const endOfDay = new Date(endDate);
-      endOfDay.setHours(23, 59, 59, 999);
       whereClause.createdAt = {
-        [Op.gte]: new Date(startDate),
-        [Op.lte]: endOfDay
+        [Op.gte]: new Date(startDate + 'T00:00:00+07:00'),
+        [Op.lte]: new Date(endDate + 'T23:59:59.999+07:00')
       };
     }
 
@@ -183,18 +182,16 @@ class BookingService {
       ],
       limit: normalizedLimit,
       offset,
-      order: [['createdAt', 'DESC']],
+      order: [['createdAt', 'DESC'], ['id', 'ASC']],
       paranoid: !includeDeleted,
       distinct: true,
       col: 'id',
     });
 
-    const itemsWithPaymentSummary = await Promise.all(
-      rows.map(async (booking) => ({
-        ...booking.toJSON(),
-        paymentSummary: await getPaymentSummary(booking.id)
-      }))
-    );
+    const itemsWithPaymentSummary = rows.map(booking => ({
+      ...booking.toJSON(),
+      paymentSummary: summarizePayments(booking, booking.payments)
+    }));
 
     return {
       items: itemsWithPaymentSummary,
@@ -249,8 +246,31 @@ class BookingService {
 
     return {
       ...booking.toJSON(),
-      paymentSummary: await getPaymentSummary(booking.id)
+      paymentSummary: summarizePayments(booking, booking.payments)
     };
+  }
+
+  async voucherDiscount(voucherId, hotelId, customerId, roomTotal, extra, transaction, excludeId) {
+    if (!voucherId) return 0;
+    const voucher = await Voucher.findByPk(voucherId, { transaction, lock: transaction.LOCK.UPDATE });
+    const now = new Date();
+    const invalid = message => accessError(400, 'INVALID_VOUCHER', message);
+    if (!voucher?.isActive || (voucher.hotelId && voucher.hotelId !== hotelId) ||
+        (voucher.startAt && voucher.startAt > now) || (voucher.endAt && voucher.endAt < now)) {
+      throw invalid('Mã giảm giá không áp dụng tại khách sạn này hoặc đã hết hạn');
+    }
+    const where = { voucherId, status: { [Op.ne]: 'CANCELLED' } };
+    if (excludeId) where.id = { [Op.ne]: excludeId };
+    if ((voucher.usageLimit && await Booking.count({ where, transaction }) >= voucher.usageLimit) ||
+        (voucher.perUserLimit && await Booking.count({ where: { ...where, customerId }, transaction }) >= voucher.perUserLimit)) {
+      throw invalid('Đã hết lượt sử dụng mã giảm giá');
+    }
+    const base = voucher.appliesTo === 'EXTRA' ? extra : voucher.appliesTo === 'ROOM' ? roomTotal : roomTotal + extra;
+    if (base <= 0 || base < Number(voucher.minOrderAmount || 0)) throw invalid('Đơn chưa đủ điều kiện áp dụng mã giảm giá');
+    const discount = voucher.discountType === 'PERCENT'
+      ? Math.min(base * Number(voucher.discountValue) / 100, Number(voucher.maxDiscount) || Infinity)
+      : Number(voucher.discountValue);
+    return Math.min(base, Math.round(discount));
   }
 
   async createBooking(data, scope = {}) {
@@ -264,75 +284,16 @@ class BookingService {
       if (!room || room.deletedAt) throw accessError(404, 'ROOM_NOT_FOUND', 'Room not found');
       assertBookingScope(scope, data, room);
       if (occupyingStatuses.includes(status)) {
+        if (room.status !== 'AVAILABLE') throw accessError(400, 'ROOM_UNAVAILABLE', 'Phòng đang khóa');
         await assertRoomAvailable(room.id, dates, transaction);
       }
 
       const type = await RoomType.findByPk(room.typeId, { transaction });
       if (!type) throw accessError(404, 'ROOM_TYPE_NOT_FOUND', 'Room type not found');
       const pricePerNight = parseFloat(type.pricePerNight);
-      const extraAmount = 0;
-      let discountAmount = 0;
-
-      if (data.voucherId) {
-        const voucher = await Voucher.findOne({
-          where: { id: data.voucherId, isActive: true },
-          transaction
-        });
-
-        if (!voucher) {
-          throw new Error('Voucher not found or inactive');
-        }
-
-        const now = new Date();
-        if (voucher.startAt && new Date(voucher.startAt) > now) {
-          throw new Error('Voucher is not yet valid');
-        }
-        if (voucher.endAt && new Date(voucher.endAt) < now) {
-          throw new Error('Voucher has expired');
-        }
-
-        if (voucher.usageLimit) {
-          const usageCount = await Booking.count({
-            where: { voucherId: voucher.id },
-            transaction
-          });
-          if (usageCount >= voucher.usageLimit) {
-            throw new Error('Voucher usage limit reached');
-          }
-        }
-
-        if (voucher.perUserLimit) {
-          const userUsageCount = await Booking.count({
-            where: {
-              voucherId: voucher.id,
-              customerId: data.customerId
-            },
-            transaction
-          });
-          if (userUsageCount >= voucher.perUserLimit) {
-            throw new Error('User voucher usage limit reached');
-          }
-        }
-
-        const applicableAmount = voucher.appliesTo === 'EXTRA'
-          ? extraAmount
-          : voucher.appliesTo === 'ROOM'
-            ? pricePerNight * rentalDay
-            : (pricePerNight * rentalDay) + extraAmount;
-
-        if (voucher.minOrderAmount && applicableAmount < parseFloat(voucher.minOrderAmount)) {
-          throw new Error(`Minimum order amount of ${voucher.minOrderAmount} required`);
-        }
-
-        if (voucher.discountType === 'PERCENT') {
-          discountAmount = (applicableAmount * parseFloat(voucher.discountValue)) / 100;
-          if (voucher.maxDiscount) {
-            discountAmount = Math.min(discountAmount, parseFloat(voucher.maxDiscount));
-          }
-        } else {
-          discountAmount = parseFloat(voucher.discountValue);
-        }
-      }
+      const extraAmount = scope.customerId ? 0 : Number(data.extraAmount ?? 0);
+      const discountAmount = await this.voucherDiscount(data.voucherId, room.hotelId, data.customerId,
+        pricePerNight * rentalDay, extraAmount, transaction);
 
       const amountData = this.calculateBookingAmount(
         pricePerNight,
@@ -347,7 +308,7 @@ class BookingService {
         ...amountData,
         roomId: room.id,
         status,
-        paymentStatus: 'UNPAID',
+        paymentStatus: amountData.totalPrice === 0 ? 'PAID' : 'UNPAID',
         ...(scope.customerId ? { createdByStaffId: null } : {})
       };
 
@@ -371,6 +332,10 @@ class BookingService {
   }
 
   async updateBooking(id, data, scope = {}) {
+    if (data.status === 'CANCELLED') {
+      await this.cancelBooking(id, null, scope);
+      return this.getBookingById(id, false, scope);
+    }
     return sequelize.transaction(scheduleTransaction, async transaction => {
       const booking = await Booking.findByPk(id, { transaction, lock: transaction.LOCK.UPDATE });
       if (!booking) throw bookingNotFound();
@@ -398,28 +363,38 @@ class BookingService {
         (roomId !== currentRoomId || datesChanged || !occupyingStatuses.includes(booking.status));
       if (claimsSchedule) {
         if (!room || room.deletedAt) throw accessError(404, 'ROOM_NOT_FOUND', 'Room not found');
+        if (room.status !== 'AVAILABLE') throw accessError(400, 'ROOM_UNAVAILABLE', 'Phòng đang khóa');
         await assertRoomAvailable(room.id, bookingDates(dates.checkinDate, dates.checkoutDate), transaction, booking.id);
       }
 
-      if (datesEdited) {
-        Object.assign(changes, dates);
-        if (booking.pricePerNight) {
-          const rentalDay = (dates.checkoutDate - dates.checkinDate) / (1000 * 60 * 60 * 24);
-          Object.assign(changes, this.calculateBookingAmount(
-            changes.pricePerNight ?? booking.pricePerNight,
-            rentalDay,
-            changes.extraAmount ?? booking.extraAmount,
-            changes.discountAmount ?? booking.discountAmount
-          ));
+      if (booking.status === 'CANCELLED') throw accessError(400, 'BOOKING_CANCELLED', 'Đơn đã hủy');
+      const voucherId = changes.voucherId === undefined ? booking.voucherId : changes.voucherId;
+      const extraAmount = Number(changes.extraAmount ?? booking.extraAmount ?? 0);
+      const voucherChanged = voucherId !== booking.voucherId;
+      if (datesEdited) Object.assign(changes, dates);
+      if (datesChanged || roomId !== currentRoomId || voucherChanged || extraAmount !== Number(booking.extraAmount)) {
+        const charges = Number(await BookingCharge.sum('amount', { where: { bookingId: id }, transaction }) || 0);
+        if (charges > extraAmount || (charges && room.hotelId !== currentRoom.hotelId)) {
+          throw accessError(400, 'INVALID_CHARGES', 'Vui lòng kiểm tra dịch vụ đã ghi nhận trước khi đổi phòng hoặc chi phí');
         }
+        const price = roomId === currentRoomId ? Number(booking.pricePerNight)
+          : Number((await RoomType.findByPk(room.typeId, { transaction }))?.pricePerNight);
+        if (!Number.isFinite(price)) throw accessError(400, 'INVALID_PRICE', 'Không tìm thấy giá phòng');
+        const nights = (dates.checkoutDate - dates.checkinDate) / 86400000;
+        const discount = await this.voucherDiscount(voucherId, room.hotelId, booking.customerId, price * nights, extraAmount, transaction, id);
+        Object.assign(changes, this.calculateBookingAmount(price, nights, extraAmount, discount));
       }
-
-      const hadVoucher = !!booking.voucherId;
+      if (voucherChanged) {
+        await VoucherUsage.destroy({ where: { bookingId: id }, transaction });
+        if (voucherId) await VoucherUsage.create({ bookingId: id, voucherId, userId: booking.customerId }, { transaction });
+      }
+      const { totalPaid } = await getPaymentSummary(id, transaction);
+      const due = Number(changes.totalPrice ?? booking.totalPrice) - totalPaid;
+      if (status === 'CHECKED_OUT' && due > 0) {
+        throw accessError(400, 'BALANCE_DUE', 'Cần thanh toán đủ trước khi trả phòng');
+      }
+      changes.paymentStatus = due <= 0 ? 'PAID' : totalPaid > 0 ? 'PARTIALLY_PAID' : 'UNPAID';
       await booking.update(changes, { transaction });
-      if (status === 'CANCELLED' && hadVoucher) {
-        const usage = await VoucherUsage.findOne({ where: { bookingId: id }, transaction });
-        if (usage) await usage.destroy({ transaction });
-      }
       return booking;
     });
   }
@@ -431,6 +406,13 @@ class BookingService {
       if (!booking) throw bookingNotFound();
       const room = await Room.findByPk(booking.roomId, { transaction, paranoid: false });
       assertBookingScope(scope, booking, room);
+      if (booking.status === 'CANCELLED') {
+        await transaction.commit();
+        return true;
+      }
+      if (booking.status === 'CHECKED_OUT' || (scope.customerId && booking.status === 'CHECKED_IN')) {
+        throw accessError(400, 'CANNOT_CANCEL', 'Không thể hủy đơn ở trạng thái này');
+      }
       const hotelId = room.hotelId;
 
       const charges = await BookingCharge.findAll({
@@ -467,7 +449,8 @@ class BookingService {
         await usage.destroy({ transaction });
       }
 
-      if (booking.paymentStatus === 'PAID') {
+      const { totalPaid } = await getPaymentSummary(id, transaction);
+      if (totalPaid > 0) {
         await paymentService.refundPayment(
           booking.id,
           staffId ?? booking.createdByStaffId ?? null,
@@ -480,6 +463,7 @@ class BookingService {
         {
           status: 'CANCELLED',
           totalPrice: 0,
+          discountAmount: 0,
           extraAmount: 0,
           roomSubtotal: 0,
           paymentStatus: 'UNPAID'

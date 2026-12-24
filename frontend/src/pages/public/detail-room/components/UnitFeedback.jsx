@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Card, Typography, Rate, Avatar, Tag, Divider, Empty } from 'antd'
 import { UserOutlined, MessageOutlined, CheckCircleOutlined } from '@ant-design/icons'
@@ -109,7 +109,7 @@ const UnitFeedback = () => {
         }
     }
 
-    const loopedFeedbacks = useMemo(() => mockFeedbacks.concat(mockFeedbacks), [])
+    const loopedFeedbacks = mockFeedbacks.concat(mockFeedbacks)
     const trackRef = useRef(null)
     const [loopDistance, setLoopDistance] = useState(0)
 

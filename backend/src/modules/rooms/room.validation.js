@@ -47,6 +47,7 @@ const roomValidations = {
   delete: [param('id').isUUID().withMessage('Invalid room ID')],
   restore: [param('id').isUUID().withMessage('Invalid room ID')],
   list: [
+    query('capacity').optional().isInt({ min: 1 }),
     query('page').optional().isInt({ min: 1 }),
     query('limit').optional().isInt({ min: 1, max: 100 }),
     query('hotelId').optional().isUUID(),
@@ -80,6 +81,9 @@ const roomValidations = {
     query('includeDeleted').optional().isBoolean()
   ],
   listWithBookings: [
+    query('floor').optional().isInt(),
+    query('status').optional().isIn(['AVAILABLE', 'LOCK']),
+    query('search').optional().isString(),
     query('page').optional().isInt({ min: 1 }),
     query('limit').optional().isInt({ min: 1, max: 100 }),
     query('hotelId').optional().isUUID().withMessage('Invalid hotel ID'),

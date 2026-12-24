@@ -31,12 +31,13 @@ if (clientID && clientSecret && callbackURL) {
       {
         clientID,
         clientSecret,
+        state: true,
         callbackURL
       },
       async (accessToken, refreshToken, profile, done) => {
         try {
           const email = profile.emails?.[0]?.value;
-          if (!email) {
+          if (!email || !(profile.emails[0].verified === true || profile._json?.email_verified === true)) {
             return done(new Error('Google account has no verified email'), false);
           }
           const fullName = profile.displayName || email.split('@')[0];

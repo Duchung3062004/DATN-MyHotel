@@ -1,5 +1,5 @@
 import { Card, Tag } from 'antd'
-import { motion } from 'framer-motion'
+import { motion as Motion } from 'framer-motion'
 import { CalendarOutlined } from '@ant-design/icons'
 
 const statusColors = {
@@ -13,7 +13,7 @@ const BookingCard = ({ booking, onClick }) => {
   const color = statusColors[status] || 'default'
 
   return (
-    <motion.div whileHover={{ y: -2 }}>
+    <Motion.div whileHover={{ y: -2 }}>
       <Card
         hoverable
         className="rounded-xl! border border-gray-200! dark:border-gray-700! bg-white! dark:bg-gray-800!"
@@ -35,7 +35,7 @@ const BookingCard = ({ booking, onClick }) => {
           <Tag color={color}>{status}</Tag>
         </div>
       </Card>
-    </motion.div>
+    </Motion.div>
   )
 }
 

@@ -1,5 +1,7 @@
 // frontend/src/pages/PaymentReturn.jsx
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useSelector } from 'react-redux';
+import { selectRole } from '@/store/slices/authSlice';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 // eslint-disable-next-line no-unused-vars
@@ -126,42 +128,24 @@ const ReceiptLines = () => (
 export default function PaymentReturn() {
     const { t, i18n } = useTranslation();
     const [searchParams] = useSearchParams();
-    const [info, setInfo] = useState({});
     const lang = i18n.language?.startsWith('en') ? 'en' : 'vi';
-
-    useEffect(() => {
-        const amtFE = searchParams.get('amount');
-        const amtVNP = searchParams.get('vnp_Amount');
-        const amount = amtFE || (amtVNP ? Number(amtVNP) / 100 : '');
-        const rc = searchParams.get('responseCode') || searchParams.get('vnp_ResponseCode');
-        const ts = searchParams.get('vnp_TransactionStatus');
-        const status =
-            searchParams.get('status') ||
-            (rc === '00' && (!ts || ts === '00') ? 'success' : 'failed');
-
-        setInfo({
-            bookingId: searchParams.get('bookingId'),
-            status,
-            responseCode: rc,
-            txnRef: searchParams.get('txnRef') || searchParams.get('vnp_TxnRef'),
-            amount,
-            orderInfo: searchParams.get('orderInfo') || searchParams.get('vnp_OrderInfo'),
-            message: searchParams.get('message'),
-        });
-    }, [searchParams]);
-
-    const bookingId = useMemo(() => {
-        if (info.bookingId) return info.bookingId;
-        if (!info.txnRef) return '';
-        return info.txnRef.split('_')[0] || '';
-    }, [info.bookingId, info.txnRef]);
-
+    const role = useSelector(selectRole)?.toLowerCase();
+    const bookingPath = role === 'staff' ? '/staff/bookings' : role === 'admin' ? '/admin/booking' : '/my-bookings';
+    const bookingId = searchParams.get('bookingId');
+    const txnRef = searchParams.get('txnRef');
     const bookingQuery = useGetDetailBooking(bookingId);
     const booking = bookingQuery.data?.data;
-
-    console.log('booking', booking);
-    const isSuccess = info.status === 'success';
-    const vnpCodeMessage = info.responseCode
+    const transaction = txnRef && booking?.paymentSummary?.payments?.find(
+        item => item.method === 'VNPAY' && item.type === 'CHARGE' && item.transactionRef === txnRef
+    );
+    const info = {
+        txnRef, amount: transaction?.amount,
+        orderInfo: searchParams.get('orderInfo'),
+        responseCode: searchParams.get('responseCode'),
+        message: searchParams.get('message'),
+    };
+    const isSuccess = transaction?.status === 'SUCCESS' && searchParams.get('status') === 'success';
+    const vnpCodeMessage = info.responseCode && info.responseCode !== '00'
         ? t(`payment.vnpCodes.${info.responseCode}`, { defaultValue: '' })
         : '';
     const errorMsg = vnpCodeMessage || info.message || t('payment.failed');
@@ -205,6 +189,8 @@ export default function PaymentReturn() {
         const timeoutId = setTimeout(() => { alive = false; cancelAnimationFrame(frame); ctx.clearRect(0, 0, canvas.width, canvas.height); }, 3500);
         return () => { alive = false; cancelAnimationFrame(frame); clearTimeout(timeoutId); };
     }, [isSuccess]);
+
+    if (bookingQuery.isLoading) return <Skeleton active />;
 
     return (
         <div className="relative min-h-screen bg-slate-50 dark:bg-slate-950 overflow-hidden">
@@ -466,8 +452,12 @@ export default function PaymentReturn() {
                         </button>
                     </Link>
 
-                    {!isSuccess && (
-                        <Link to="/booking">
+                    {!isSuccess && booking?.paymentSummary?.remaining > 0 && !['CANCELLED', 'CHECKED_OUT'].includes(booking.status) && (
+                        <Link to="/payment" state={{
+                            bookingId, amount: booking.paymentSummary.remaining,
+                            originalTotalAmount: booking.totalPrice, paymentScope: 'BALANCE_ONLY',
+                            roomName: booking.room?.number, checkIn: booking.checkinDate, checkOut: booking.checkoutDate
+                        }}>
                             <button className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold
                 bg-amber-500 hover:bg-amber-600 text-white transition-all duration-200
                 shadow-sm hover:shadow-md active:scale-95">
@@ -477,12 +467,12 @@ export default function PaymentReturn() {
                         </Link>
                     )}
 
-                    <Link to="/my-bookings">
+                    <Link to={bookingPath}>
                         <button className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold
               border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200
               hover:bg-slate-100 dark:hover:bg-slate-800 transition-all duration-200 active:scale-95">
                             <FiList size={14} />
-                            {t('payment.myBookings')}
+                            {role === 'staff' || role === 'admin' ? t('nav.bookings') : t('payment.myBookings')}
                         </button>
                     </Link>
                 </motion.div>

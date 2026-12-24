@@ -3,7 +3,7 @@ import { accessError } from '../../middlewares/hotel-access.js';
 
 const bookingFields = [
   'roomId', 'customerId', 'checkinDate', 'checkoutDate', 'status', 'voucherId', 'createdByStaffId',
-  'extraAmount', 'pricePerNight', 'discountAmount', 'roomSubtotal', 'totalPrice', 'paymentStatus', 'note'
+  'extraAmount', 'note'
 ];
 
 function bookingFieldsFrom(data) {

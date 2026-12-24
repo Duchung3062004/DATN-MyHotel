@@ -141,9 +141,13 @@ class BookingChargeService {
   }
 
   async createBookingCharge(data) {
-    const transaction = await sequelize.transaction();
-    try {
-      const booking = await Booking.findByPk(data.bookingId, {
+    const { charges, booking } = await this.createBatch(data.bookingId, [data], data.staffId);
+    return { charge: await this.getBookingChargeById(charges[0].id), booking };
+  }
+
+  async createBatch(bookingId, items, staffId) {
+    return sequelize.transaction(async transaction => {
+      const booking = await Booking.findByPk(bookingId, {
         include: [{ model: Room, as: 'room' }],
         transaction,
         lock: transaction.LOCK.UPDATE
@@ -157,73 +161,78 @@ class BookingChargeService {
         throw new BusinessRuleError('Cannot add charges to a checked-out or cancelled booking');
       }
 
-      const hotelItem = await HotelItem.findByPk(data.hotelItemId, {
-        include: [{ model: SupplyItem, as: 'supplyItem', required: false }],
-        transaction
-      });
-
-      if (!hotelItem) {
-        throw new NotFoundError('Hotel item not found');
+      const charges = [];
+      let delta = 0;
+      for (const item of items) {
+        const charge = await this.insertCharge({ ...item, bookingId, staffId }, booking, transaction);
+        charges.push(charge);
+        delta += Number(charge.amount);
       }
+      const updated = await recalculateBookingAmount(bookingId, transaction, delta);
+      return { charges, booking: updated };
+    });
+  }
 
-      if (!hotelItem.isActive) {
-        throw new BusinessRuleError('Hotel item is not active');
-      }
+  async insertCharge(data, booking, transaction) {
+    const hotelItem = await HotelItem.findByPk(data.hotelItemId, {
+      include: [{ model: SupplyItem, as: 'supplyItem', required: false }],
+      transaction
+    });
 
-      const supplyItem = hotelItem.supplyItem;
-      if (supplyItem?.itemType === 'PRODUCT') {
-        if (!data.supplyItemId) {
-          throw new BusinessRuleError('supplyItemId is required for product hotel items');
-        }
-        if (String(data.supplyItemId) !== String(hotelItem.supplyItemId)) {
-          throw new BusinessRuleError('supplyItemId does not match hotel item');
-        }
-      } else if (data.supplyItemId) {
-        throw new BusinessRuleError('supplyItemId is only allowed for product hotel items');
-      }
-
-      const quantity = parseFloat(data.quantity || 1);
-      const unitPrice = parseFloat(hotelItem.sellPrice);
-      const amount = quantity * unitPrice;
-
-      const charge = await BookingCharge.create(
-        {
-          bookingId: data.bookingId,
-          hotelItemId: data.hotelItemId,
-          staffId: data.staffId,
-          quantity,
-          unitPrice,
-          amount,
-          chargedAt: data.chargedAt || new Date()
-        },
-        { transaction }
-      );
-
-      const hotelId = booking.room.hotelId;
-
-      if (supplyItem?.itemType === 'PRODUCT' && data.supplyItemId) {
-        const quantityInt = Math.ceil(quantity);
-        await ensureInventoryDeduct(
-          hotelId,
-          hotelItem.supplyItemId,
-          quantityInt,
-          data.staffId,
-          `Booking charge: ${supplyItem?.name ?? 'Item'}`,
-          transaction,
-          charge.id
-        );
-      }
-
-      const bookingAfter = await recalculateBookingAmount(data.bookingId, transaction);
-
-      await transaction.commit();
-
-      const chargeReloaded = await this.getBookingChargeById(charge.id);
-      return { charge: chargeReloaded, booking: bookingAfter };
-    } catch (error) {
-      await rollbackIfNeeded(transaction);
-      throw error;
+    if (!hotelItem) {
+      throw new NotFoundError('Hotel item not found');
     }
+
+    if (hotelItem.hotelId !== booking.room.hotelId) throw new BusinessRuleError('Dịch vụ không thuộc khách sạn này');
+    if (!hotelItem.isActive) {
+      throw new BusinessRuleError('Hotel item is not active');
+    }
+
+    const supplyItem = hotelItem.supplyItem;
+    if (supplyItem?.itemType === 'PRODUCT') {
+      if (!data.supplyItemId) {
+        throw new BusinessRuleError('supplyItemId is required for product hotel items');
+      }
+      if (String(data.supplyItemId) !== String(hotelItem.supplyItemId)) {
+        throw new BusinessRuleError('supplyItemId does not match hotel item');
+      }
+    } else if (data.supplyItemId) {
+      throw new BusinessRuleError('supplyItemId is only allowed for product hotel items');
+    }
+
+    const quantity = parseFloat(data.quantity || 1);
+    const unitPrice = parseFloat(hotelItem.sellPrice);
+    const amount = quantity * unitPrice;
+
+    const charge = await BookingCharge.create(
+      {
+        bookingId: data.bookingId,
+        hotelItemId: data.hotelItemId,
+        staffId: data.staffId,
+        quantity,
+        unitPrice,
+        amount,
+        chargedAt: data.chargedAt || new Date()
+      },
+      { transaction }
+    );
+
+    const hotelId = booking.room.hotelId;
+
+    if (supplyItem?.itemType === 'PRODUCT' && data.supplyItemId) {
+      const quantityInt = Math.ceil(quantity);
+      await ensureInventoryDeduct(
+        hotelId,
+        hotelItem.supplyItemId,
+        quantityInt,
+        data.staffId,
+        `Booking charge: ${supplyItem?.name ?? 'Item'}`,
+        transaction,
+        charge.id
+      );
+    }
+
+    return charge;
   }
 
   async updateBookingCharge(id, data) {
@@ -250,6 +259,7 @@ class BookingChargeService {
       const unitPrice = parseFloat(hotelItem.sellPrice);
       const amount = quantity * unitPrice;
 
+      const deltaAmount = amount - Number(charge.amount);
       const oldQtyInt = Math.ceil(parseFloat(charge.quantity));
       const newQtyInt = Math.ceil(quantity);
 
@@ -297,7 +307,7 @@ class BookingChargeService {
         }
       }
 
-      const bookingAfter = await recalculateBookingAmount(charge.bookingId, transaction);
+      const bookingAfter = await recalculateBookingAmount(charge.bookingId, transaction, deltaAmount);
 
       await transaction.commit();
 
@@ -348,7 +358,7 @@ class BookingChargeService {
 
       await charge.destroy({ transaction });
 
-      const bookingAfter = await recalculateBookingAmount(charge.bookingId, transaction);
+      const bookingAfter = await recalculateBookingAmount(charge.bookingId, transaction, -Number(charge.amount));
 
       await transaction.commit();
       return { booking: bookingAfter };
@@ -377,6 +387,7 @@ class BookingChargeService {
         throw new NotFoundError('Booking charge not found');
       }
 
+      if (!charge.deletedAt) throw new BusinessRuleError('Dịch vụ chưa bị xóa');
       await charge.restore({ transaction });
 
       const hotelItem = charge.hotelItem;
@@ -400,7 +411,7 @@ class BookingChargeService {
         );
       }
 
-      const bookingAfter = await recalculateBookingAmount(charge.bookingId, transaction);
+      const bookingAfter = await recalculateBookingAmount(charge.bookingId, transaction, Number(charge.amount));
 
       await transaction.commit();
       return charge;

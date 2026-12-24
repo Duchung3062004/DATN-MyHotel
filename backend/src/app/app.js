@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import bodyParser from 'body-parser';
 import session from 'express-session';
+import { randomBytes } from 'node:crypto';
 import passport from 'passport';
 import '../config/passport.config.js';
 import routes from '../routes/index.js';
@@ -31,7 +32,7 @@ class App {
 
     // Session configuration
     this.app.use(session({
-      secret: process.env.SESSION_SECRET || 'your-super-secret-session-key',
+      secret: process.env.SESSION_SECRET || randomBytes(32).toString('hex'),
       resave: false,
       saveUninitialized: false,
       cookie: {

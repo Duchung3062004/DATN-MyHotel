@@ -9,8 +9,16 @@ export const useGetBookingsQuery = () => {
     const userData = useSelector(selectUser)
 
     const fetchBookings = async () => {
-        const response = await apiClient.get(`${API_BASE_URL}/bookings?customerId=${userData?.id}`)
-        return response.data
+        const fetchPage = async page => (await apiClient.get(`${API_BASE_URL}/bookings`, {
+            params: { customerId: userData.id, page, limit: 100 }
+        })).data
+        const response = await fetchPage(1)
+        const pages = response.data?.pagination?.totalPages ?? 1
+        for (let page = 2; page <= pages; page++) {
+            const next = await fetchPage(page)
+            response.data.items.push(...next.data.items)
+        }
+        return response
     }
 
     return useQuery({
